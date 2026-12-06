@@ -26,7 +26,6 @@
       .print-break-inside { break-inside: avoid; }
       .shadow-sm, .shadow-md, .shadow-lg { box-shadow: none !important; }
     }
-    /* Custom scrollbar for clean table & modal scrolling */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
@@ -38,22 +37,24 @@
   <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
 
+  <!-- Hidden File Input for JSON Restore -->
+  <input type="file" id="json-import-input" accept=".json,application/json" class="hidden" onchange="handleImportJSON(event)" />
+
   <!-- Top Header Bar -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
-          <!-- Building / Accommodation Icon -->
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01" />
           </svg>
         </div>
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Ewaa Factory Accommodation</h1>
-            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200">JED Camp</span>
+            <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Ewaa Factory Accommodation Tracker</h1>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200">Jeddah Camp</span>
           </div>
-          <p class="text-xs text-slate-500">Live Bed Allocation, Resident Directory &amp; Movement Log</p>
+          <p class="text-xs text-slate-500">33 Rooms &bull; 99 Bed Slots &bull; Department &amp; Nationality Allocation</p>
         </div>
       </div>
 
@@ -63,24 +64,37 @@
           <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           Room Capacity
         </button>
+
         <button onclick="exportToCSV()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-sm">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
           Export CSV / Excel
         </button>
+
+        <button onclick="exportJSONBackup()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-white text-indigo-700 border border-indigo-200 hover:bg-indigo-50 transition shadow-sm" title="Download full JSON backup">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+          Export JSON
+        </button>
+
+        <button onclick="triggerImportJSON()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition shadow-sm" title="Import JSON backup">
+          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          Import JSON
+        </button>
+
         <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition shadow-sm">
           <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
           Print
         </button>
-        <button onclick="confirmResetData()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-white text-rose-600 border border-rose-200 hover:bg-rose-50 transition shadow-sm" title="Restore initial 87 residents from Accommodation JED.xlsx">
+
+        <button onclick="confirmResetData()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-white text-rose-600 border border-rose-200 hover:bg-rose-50 transition shadow-sm" title="Reset to imported dataset">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-          Reset Data
+          Reset
         </button>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
 
     <!-- KPI Summary Cards -->
     <section aria-label="Accommodation Key Metrics" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
@@ -93,7 +107,7 @@
           </span>
         </div>
         <div id="kpi-total-rooms" class="mt-2 text-2xl font-bold text-slate-900">33</div>
-        <p class="mt-1 text-xs text-slate-500">Ewaa Facility</p>
+        <p class="mt-1 text-xs text-slate-500">Jeddah Facility</p>
       </div>
 
       <!-- Total Bed Capacity -->
@@ -105,7 +119,7 @@
           </span>
         </div>
         <div id="kpi-total-beds" class="mt-2 text-2xl font-bold text-slate-900">99</div>
-        <p class="mt-1 text-xs text-slate-500">Default 3 / room</p>
+        <p class="mt-1 text-xs text-slate-500">3 beds / room</p>
       </div>
 
       <!-- Occupied Beds -->
@@ -146,47 +160,93 @@
         </div>
       </div>
 
-      <!-- Missing IDs Flagged -->
-      <div class="bg-white rounded-xl border border-amber-200 p-4 shadow-sm cursor-pointer hover:bg-amber-50/40 transition" onclick="quickFilterMissingIds()">
+      <!-- Nationalities Count -->
+      <div class="bg-white rounded-xl border border-indigo-200 p-4 shadow-sm cursor-pointer hover:bg-indigo-50/30 transition" onclick="switchTab('directory')">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-amber-800 uppercase tracking-wider">Missing IDs</span>
-          <span class="p-1.5 rounded-lg bg-amber-100 text-amber-700">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          <span class="text-xs font-medium text-indigo-800 uppercase tracking-wider">Nationalities</span>
+          <span class="p-1.5 rounded-lg bg-indigo-100 text-indigo-700">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           </span>
         </div>
         <div class="mt-2 flex items-center gap-2">
-          <span id="kpi-missing-ids" class="text-2xl font-bold text-amber-600">4</span>
-          <span id="kpi-missing-badge" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-amber-100 text-amber-800">Action Needed</span>
+          <span id="kpi-nat-count" class="text-2xl font-bold text-indigo-700">6</span>
+          <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-indigo-100 text-indigo-800">Active Groups</span>
         </div>
-        <p class="mt-1 text-xs text-amber-700 font-medium">Click to inspect &rarr;</p>
+        <p id="kpi-top-nat" class="mt-1 text-xs text-slate-500 truncate">Top: Bangladeshi (50)</p>
       </div>
     </section>
 
-    <!-- Department Breakdown Pill Bar -->
-    <section class="bg-white rounded-xl border border-slate-200 px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2 flex-wrap text-xs">
-        <span class="font-semibold text-slate-600 mr-1">Headcount by Unit:</span>
-        <span id="dept-count-factory" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">
-          <span class="w-2 h-2 rounded-full bg-slate-500"></span> Factory: 81
-        </span>
-        <span id="dept-count-retail" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200 font-medium">
-          <span class="w-2 h-2 rounded-full bg-purple-500"></span> Retail: 3
-        </span>
-        <span id="dept-count-bmd" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 font-medium">
-          <span class="w-2 h-2 rounded-full bg-sky-500"></span> BMD: 2
-        </span>
-        <span id="dept-count-driver" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200 font-medium">
-          <span class="w-2 h-2 rounded-full bg-orange-500"></span> Driver: 2
-        </span>
+    <!-- Live Nationality Headcount Pills Bar -->
+    <section aria-label="Nationality Headcount Pills" class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">Headcount by Nationality</span>
+          <span class="text-[11px] text-slate-400 hidden sm:inline">(Click a nationality pill to filter)</span>
+        </div>
+        <button id="reset-nat-filter-pill" onclick="filterByNationality('ALL')" class="hidden text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 underline no-print">Clear Nationality Filter</button>
       </div>
-      <div class="text-xs text-slate-400 no-print">
-        Auto-saved locally in browser
+      <div id="nationality-pills-bar" class="flex flex-wrap items-center gap-2 text-xs">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Clickable Department & Unit Headcount Breakdown Bar -->
+    <section aria-label="Department Headcount Breakdown" class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">Headcount by Department / Unit</span>
+          <span class="text-[11px] text-slate-400 hidden sm:inline">(Click any badge to filter)</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span id="factory-total-summary" class="font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200">Total Factory: 80</span>
+          <button id="reset-dept-filter-pill" onclick="filterByDept('ALL')" class="hidden text-[11px] font-semibold text-slate-600 hover:text-indigo-700 underline no-print">Show All</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button onclick="filterByDept('Factory (Unassigned Dept)')" id="pill-dept-Factory (Unassigned Dept)" class="dept-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-100 transition font-medium">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span> Factory (Unassigned Dept): <strong id="count-Factory (Unassigned Dept)">80</strong>
+        </button>
+
+        <button onclick="filterByDept('Production')" id="pill-dept-Production" class="dept-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 hover:bg-blue-100 transition font-medium">
+          <span class="w-2 h-2 rounded-full bg-blue-600"></span> Production: <strong id="count-Production">0</strong>
+        </button>
+
+        <button onclick="filterByDept('Packaging')" id="pill-dept-Packaging" class="dept-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 transition font-medium">
+          <span class="w-2 h-2 rounded-full bg-teal-600"></span> Packaging: <strong id="count-Packaging">0</strong>
+        </button>
+
+        <button onclick="filterByDept('Dispatch')" id="pill-dept-Dispatch" class="dept-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition font-medium">
+          <span class="w-2 h-2 rounded-full bg-indigo-600"></span> Dispatch: <strong id="count-Dispatch">0</strong>
+        </button>
+
+        <button onclick="filterByDept('Deco')" id="pill-dept-Deco" class="dept-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-fuchsia-50 text-fuchsia-800 border border-fuchsia-200 hover:bg-fuchsia-100 transition font-medium">
+          <span class="w-2 h-2 rounded-full bg-fuchsia-600"></span> Deco: <strong id="count-Deco">0</strong>
+        </button>
+
+        <button onclick="filterByDept('Cleaner')" id="pill-dept-Cleaner" class="dept-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cyan-50 text-cyan-800 border border-cyan-200 hover:bg-cyan-100 transition font-medium">
+          <span class="w-2 h-2 rounded-full bg-cyan-600"></span> Cleaner: <strong id="count-Cleaner">0</strong>
+        </button>
+
+        <span class="h-4 w-px bg-slate-200 mx-0.5 hidden sm:inline-block"></span>
+
+        <button onclick="filterByDept('Retail')" id="pill-dept-Retail" class="dept-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-purple-50 text-purple-800 border border-purple-200 hover:bg-purple-100 transition font-medium">
+          <span class="w-2 h-2 rounded-full bg-purple-600"></span> Retail: <strong id="count-Retail">3</strong>
+        </button>
+
+        <button onclick="filterByDept('BMD')" id="pill-dept-BMD" class="dept-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 transition font-medium">
+          <span class="w-2 h-2 rounded-full bg-sky-600"></span> BMD: <strong id="count-BMD">2</strong>
+        </button>
+
+        <button onclick="filterByDept('Driver')" id="pill-dept-Driver" class="dept-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-orange-50 text-orange-800 border border-orange-200 hover:bg-orange-100 transition font-medium">
+          <span class="w-2 h-2 rounded-full bg-orange-600"></span> Driver: <strong id="count-Driver">2</strong>
+        </button>
       </div>
     </section>
 
     <!-- Navigation Tabs & Global Filter Bar -->
     <section class="space-y-4">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-200 pb-3 no-print">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-200 pb-3 no-print">
         <!-- Tabs -->
         <nav class="flex space-x-1 bg-slate-200/70 p-1 rounded-xl w-fit" aria-label="Tracker Views">
           <button id="tab-btn-matrix" onclick="switchTab('matrix')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-white text-indigo-700 shadow-sm transition flex items-center gap-2">
@@ -204,20 +264,35 @@
           </button>
         </nav>
 
-        <!-- Search & Filter Controls (Visible on Matrix & Directory) -->
+        <!-- Search & Filter Controls -->
         <div id="filter-controls" class="flex flex-wrap items-center gap-2">
-          <div class="relative flex-1 sm:w-64">
+          <div class="relative flex-1 sm:w-52">
             <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-            <input id="search-input" type="text" placeholder="Search name, ID, room, notes..." oninput="renderActiveView()" class="w-full pl-9 pr-8 py-2 bg-white border border-slate-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+            <input id="search-input" type="text" placeholder="Search name, ID, room..." oninput="renderActiveView()" class="w-full pl-9 pr-8 py-2 bg-white border border-slate-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
             <button id="clear-search-btn" onclick="clearFilters()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold">&times;</button>
           </div>
 
           <select id="filter-dept" onchange="renderActiveView()" class="px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-            <option value="ALL">All Units / Depts</option>
-            <option value="Factory">Factory</option>
-            <option value="Retail">Retail</option>
-            <option value="BMD">BMD</option>
-            <option value="Driver">Driver</option>
+            <option value="ALL">All Departments &amp; Units</option>
+            <option value="ALL_FACTORY">All Factory Staff</option>
+            <optgroup label="Factory Departments">
+              <option value="Factory (Unassigned Dept)">Factory (Unassigned Dept)</option>
+              <option value="Production">Production</option>
+              <option value="Packaging">Packaging</option>
+              <option value="Dispatch">Dispatch</option>
+              <option value="Deco">Deco</option>
+              <option value="Cleaner">Cleaner</option>
+            </optgroup>
+            <optgroup label="Other Units">
+              <option value="Retail">Retail</option>
+              <option value="BMD">BMD</option>
+              <option value="Driver">Driver</option>
+            </optgroup>
+          </select>
+
+          <select id="filter-nationality" onchange="renderActiveView()" class="px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="ALL">All Nationalities</option>
+            <!-- Populated dynamically with active nationalities -->
           </select>
 
           <select id="filter-status" onchange="renderActiveView()" class="px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
@@ -231,8 +306,25 @@
         </div>
       </div>
 
-      <!-- TAB 1: ROOM MATRIX (VISUAL CARDS) -->
-      <div id="view-matrix" class="space-y-4">
+      <!-- TAB 1: ROOM MATRIX (NATIONALITY BREAKDOWN + VISUAL ROOM CARDS) -->
+      <div id="view-matrix" class="space-y-5">
+        <!-- Nationality Breakdown Summary Section -->
+        <div id="nationality-breakdown-panel" class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">Nationality Breakdown &amp; Room Composition</h2>
+              <p class="text-xs text-slate-500">Live distribution across occupied beds and single-nationality vs. mixed-nationality rooms</p>
+            </div>
+            <div id="room-composition-stats" class="flex flex-wrap items-center gap-2 text-xs">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+          <div id="nationality-breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Room Cards Grid -->
         <div id="room-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <!-- Room Cards injected via JS -->
         </div>
@@ -242,8 +334,13 @@
       <div id="view-directory" class="hidden space-y-4">
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-            <span id="directory-result-count" class="text-xs font-semibold text-slate-600">Showing 99 bed slots</span>
-            <button onclick="openAssignModal(null, null)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="directory-result-count" class="text-xs font-semibold text-slate-700">Showing 99 bed slots</span>
+              <span class="text-[11px] text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100 no-print">
+                Use inline Department dropdown for quick assignment
+              </span>
+            </div>
+            <button onclick="openAssignModal(null)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition no-print">
               + Assign Resident to Vacant Bed
             </button>
           </div>
@@ -256,11 +353,11 @@
                   <th class="px-3 py-3 text-left">Status</th>
                   <th class="px-3 py-3 text-left">Emp ID</th>
                   <th class="px-3 py-3 text-left">Full Name</th>
-                  <th class="px-3 py-3 text-left">Unit / Dept</th>
+                  <th class="px-3 py-3 text-left">Department / Unit</th>
                   <th class="px-3 py-3 text-left">Nationality</th>
                   <th class="px-3 py-3 text-left">Check-In</th>
-                  <th class="px-3 py-3 text-left">Mobile / Iqama</th>
-                  <th class="px-3 py-3 text-left">Remarks</th>
+                  <th class="px-3 py-3 text-left">Mobile / Phone</th>
+                  <th class="px-3 py-3 text-left">Notes</th>
                   <th class="px-3 py-3 text-right no-print">Actions</th>
                 </tr>
               </thead>
@@ -284,7 +381,7 @@
               <option value="General Note">General Camp Note</option>
             </select>
             <input id="manual-log-room" type="text" placeholder="Room # (optional)" class="sm:w-36 px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            <input id="manual-log-note" type="text" required placeholder="e.g., Replaced 2 gas cylinders in kitchen, AC filter cleaned in Room 12..." class="flex-1 px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="manual-log-note" type="text" required placeholder="e.g., AC serviced in Room 12, gas cylinder replaced..." class="flex-1 px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-xs font-semibold hover:bg-indigo-700 transition shrink-0">
               Log Entry
             </button>
@@ -320,7 +417,6 @@
       <form onsubmit="saveResidentForm(event)" class="p-5 space-y-4 text-xs">
         <input type="hidden" id="form-original-bed-id" />
 
-        <!-- Target Bed Selector -->
         <div>
           <label class="block font-semibold text-slate-700 mb-1">Room &amp; Bed Slot *</label>
           <select id="form-bed-select" required class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
@@ -332,7 +428,7 @@
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Employee ID</label>
             <input id="form-emp-id" type="text" placeholder="e.g. 9230" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            <span class="text-[11px] text-slate-400">Leave blank if pending</span>
+            <span class="text-[11px] text-slate-400">Optional if pending</span>
           </div>
           <div class="sm:col-span-2">
             <label class="block font-semibold text-slate-700 mb-1">Full Name *</label>
@@ -344,21 +440,31 @@
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Department / Unit *</label>
             <select id="form-dept" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="Factory">Factory</option>
-              <option value="Retail">Retail</option>
-              <option value="BMD">BMD</option>
-              <option value="Driver">Driver</option>
+              <optgroup label="Factory Departments">
+                <option value="Factory (Unassigned Dept)">Factory (Unassigned Dept)</option>
+                <option value="Production">Production</option>
+                <option value="Packaging">Packaging</option>
+                <option value="Dispatch">Dispatch</option>
+                <option value="Deco">Deco</option>
+                <option value="Cleaner">Cleaner</option>
+              </optgroup>
+              <optgroup label="Other Units">
+                <option value="Retail">Retail</option>
+                <option value="BMD">BMD</option>
+                <option value="Driver">Driver</option>
+              </optgroup>
             </select>
           </div>
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">Nationality</label>
-            <input id="form-nationality" type="text" list="nationality-list" placeholder="e.g. Bangladeshi, Indian, Filipino..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <label class="block font-semibold text-slate-700 mb-1">Nationality *</label>
+            <input id="form-nationality" type="text" list="nationality-list" required placeholder="e.g. Bangladeshi, Filipino, Indian..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             <datalist id="nationality-list">
               <option value="Bangladeshi">
+              <option value="Filipino">
               <option value="Indian">
               <option value="Pakistani">
-              <option value="Filipino">
               <option value="Nepali">
+              <option value="Sri Lankan">
               <option value="Sudanese">
               <option value="Yemeni">
             </datalist>
@@ -371,14 +477,14 @@
             <input id="form-checkin" type="date" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">Mobile / Iqama No.</label>
-            <input id="form-contact" type="text" placeholder="05XXXXXXXX / Iqama" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <label class="block font-semibold text-slate-700 mb-1">Mobile / Phone</label>
+            <input id="form-phone" type="text" placeholder="05XXXXXXXX" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
         </div>
 
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">Remarks / Key &amp; Asset Notes</label>
-          <input id="form-remarks" type="text" placeholder="e.g., Missing ID, Key issued, Mattress provided..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <label class="block font-semibold text-slate-700 mb-1">Notes / Remarks</label>
+          <input id="form-notes" type="text" placeholder="e.g., Key issued, mattress OK, shift notes..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
 
         <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
@@ -420,7 +526,7 @@
 
         <div>
           <label class="block font-semibold text-slate-700 mb-1">Reason for Transfer (Optional)</label>
-          <input id="transfer-reason" type="text" placeholder="e.g., Shift change, department grouping, AC maintenance" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="transfer-reason" type="text" placeholder="e.g., Shift change, nationality grouping, room maintenance" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
 
         <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
@@ -496,16 +602,16 @@
   <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full overflow-hidden">
       <div class="px-5 py-4 bg-amber-50 border-b border-amber-100 flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900">Reset to Original Excel Data?</h3>
+        <h3 class="text-base font-bold text-slate-900">Reset to Imported Dataset?</h3>
         <button onclick="closeModal('reset-modal')" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">&times;</button>
       </div>
       <div class="p-5 space-y-4 text-xs">
         <p class="text-slate-600 leading-relaxed">
-          This will overwrite any local edits and restore all <strong>33 rooms</strong>, <strong>99 bed slots</strong>, and <strong>87 residents</strong> directly from <code>Accommodation JED.xlsx</code>.
+          This will overwrite any local browser changes and restore all <strong>33 rooms</strong>, <strong>99 bed slots</strong>, and <strong>87 residents</strong> with their updated nationalities from your exported dataset.
         </p>
         <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
           <button onclick="closeModal('reset-modal')" class="px-4 py-2 rounded-lg font-medium text-slate-600 hover:bg-slate-100">Cancel</button>
-          <button onclick="executeResetData()" class="px-4 py-2 rounded-lg font-semibold bg-rose-600 text-white hover:bg-rose-700">Yes, Restore Original</button>
+          <button onclick="executeResetData()" class="px-4 py-2 rounded-lg font-semibold bg-rose-600 text-white hover:bg-rose-700">Yes, Restore Dataset</button>
         </div>
       </div>
     </div>
@@ -513,224 +619,107 @@
 
   <script>
     // =========================================================================
-    // 1. EXACT INITIAL DATASET FROM ACCOMMODATION JED.XLSX (33 ROOMS, 99 BEDS)
+    // 1. CONSTANTS & EXACT 33-ROOM DATASET WITH UPDATED NATIONALITIES
     // =========================================================================
-    const INITIAL_ROOMS_SEED = [
-      { room: 1, beds: [
-        { empId: "3245", name: "Benjie albaracin dungog", dept: "Factory", remarks: "" },
-        { empId: "9126", name: "Adonis JR Simbol Hipolito", dept: "Factory", remarks: "" },
-        { empId: "9166", name: "John Louie Lacson", dept: "Factory", remarks: "" }
-      ]},
-      { room: 2, beds: [
-        { empId: "9140", name: "Ronnie Bryan Saboya", dept: "Factory", remarks: "" },
-        { empId: "3243", name: "warren cantuba", dept: "Factory", remarks: "" },
-        null
-      ]},
-      { room: 3, beds: [
-        { empId: "20173", name: "Alvin Arceo Dungca", dept: "Factory", remarks: "" },
-        { empId: "3250", name: "Jon Mark Morabe Aquino", dept: "Factory", remarks: "" },
-        { empId: "9165", name: "Mark Rouie Miral", dept: "Factory", remarks: "" }
-      ]},
-      { room: 4, beds: [
-        { empId: "3002", name: "Moeen Ul Islam Amanullah", dept: "Factory", remarks: "" },
-        { empId: "9202", name: "Ifad Bin Ismail", dept: "Factory", remarks: "" },
-        { empId: "2132", name: "Luthfour Rahman Islam uddin", dept: "Factory", remarks: "" }
-      ]},
-      { room: 5, beds: [
-        { empId: "2833", name: "Parvez", dept: "Factory", remarks: "" },
-        { empId: "9159", name: "Nesaar Ahmad", dept: "Factory", remarks: "" },
-        { empId: "9216", name: "Nahid", dept: "Factory", remarks: "" }
-      ]},
-      { room: 6, beds: [
-        { empId: "9222", name: "Eliyas", dept: "Factory", remarks: "" },
-        { empId: "2912", name: "MD Siam Sikder", dept: "Factory", remarks: "" },
-        { empId: "9223", name: "Alameen", dept: "Factory", remarks: "" }
-      ]},
-      { room: 7, beds: [
-        { empId: "9085", name: "Jakaria Ahmad", dept: "Factory", remarks: "" },
-        { empId: "9221", name: "khairul alam", dept: "Factory", remarks: "" },
-        { empId: "9195", name: "ASHISH BISWAS", dept: "Factory", remarks: "" }
-      ]},
-      { room: 8, beds: [
-        { empId: "9102", name: "Rasel khan rohul amin", dept: "Factory", remarks: "" },
-        { empId: "9160", name: "Hafju Rahman", dept: "Factory", remarks: "" },
-        { empId: "9191", name: "Rifat Hossain Talukdar", dept: "Factory", remarks: "" }
-      ]},
-      { room: 9, beds: [
-        { empId: "6011", name: "Shamim", dept: "Factory", remarks: "" },
-        { empId: "9180", name: "Ujjal Fakir", dept: "Factory", remarks: "" },
-        { empId: "9097", name: "Ismail", dept: "Factory", remarks: "" }
-      ]},
-      { room: 10, beds: [
-        { empId: "9087", name: "Sahadat Hossain Mohammed Harun", dept: "Factory", remarks: "" },
-        { empId: "3099", name: "Md zaman Miah Hafej Ahamed", dept: "Factory", remarks: "" },
-        null
-      ]},
-      { room: 11, beds: [
-        { empId: "9103", name: "MD Rezaul Karim", dept: "Factory", remarks: "" },
-        { empId: "9088", name: "MD Shakhawat Hossain", dept: "Factory", remarks: "" },
-        { empId: "9213", name: "Zahid", dept: "Factory", remarks: "" }
-      ]},
-      { room: 12, beds: [
-        { empId: "9143", name: "Bodra Alom Fayhan", dept: "Factory", remarks: "" },
-        { empId: "9101", name: "Rabbi Hossain Talukdar", dept: "Factory", remarks: "" },
-        null
-      ]},
-      { room: 13, beds: [
-        { empId: "53049", name: "Fawsan", dept: "Retail", remarks: "" },
-        { empId: "", name: "Mashhood Ahmed Khan", dept: "BMD", remarks: "Missing ID" },
-        { empId: "", name: "Danish Ali", dept: "BMD", remarks: "Missing ID" }
-      ]},
-      { room: 14, beds: [
-        { empId: "6022", name: "Akhtar", dept: "Factory", remarks: "" },
-        { empId: "9062", name: "Safi Mahamad Miya", dept: "Factory", remarks: "" },
-        null
-      ]},
-      { room: 15, beds: [
-        { empId: "9132", name: "Khursaid Momin", dept: "Factory", remarks: "" },
-        { empId: "9050", name: "Durga Bhadur Sunar", dept: "Factory", remarks: "" },
-        { empId: "9134", name: "Salamat Rain", dept: "Factory", remarks: "" }
-      ]},
-      { room: 16, beds: [
-        { empId: "3005", name: "Helal Shirjuddin", dept: "Factory", remarks: "" },
-        { empId: "9175", name: "Maynul Islam Rayul", dept: "Factory", remarks: "" },
-        { empId: "9104", name: "Md Sohel Chokder", dept: "Factory", remarks: "" }
-      ]},
-      { room: 17, beds: [
-        { empId: "9164", name: "Jonhel Pallasigue", dept: "Factory", remarks: "" },
-        { empId: "3131", name: "Ronaldo Llenza Ocmer", dept: "Factory", remarks: "" },
-        null
-      ]},
-      { room: 18, beds: [
-        { empId: "9167", name: "Edgie Tagalog Pelingon", dept: "Factory", remarks: "" },
-        { empId: "9169", name: "Gilbert Pastiteo", dept: "Factory", remarks: "" },
-        null
-      ]},
-      { room: 19, beds: [
-        { empId: "9040", name: "Shah Burhanuddin Shah Toyob Ali", dept: "Factory", remarks: "" },
-        { empId: "2163", name: "Ripun Sirazul Islam A", dept: "Factory", remarks: "" },
-        { empId: "9182", name: "MD Siam", dept: "Factory", remarks: "" }
-      ]},
-      { room: 20, beds: [
-        { empId: "9176", name: "Saiful Islam", dept: "Factory", remarks: "" },
-        { empId: "9070", name: "Mohammad Jahangir Alam", dept: "Factory", remarks: "" },
-        { empId: "9145", name: "Md Sahin Mia", dept: "Factory", remarks: "" }
-      ]},
-      { room: 21, beds: [
-        { empId: "9206", name: "Habibur Rahman", dept: "Factory", remarks: "" },
-        { empId: "9198", name: "Mehedi Hasan Riyaz", dept: "Factory", remarks: "" },
-        { empId: "9124", name: "Shujon Miah", dept: "Factory", remarks: "" }
-      ]},
-      { room: 22, beds: [
-        { empId: "6025", name: "Babul", dept: "Factory", remarks: "" },
-        { empId: "9181", name: "Asif Md Kurshid", dept: "Factory", remarks: "" },
-        { empId: "9178", name: "Kamrul Hassan", dept: "Factory", remarks: "" }
-      ]},
-      { room: 23, beds: [
-        { empId: "9051", name: "Zahoor Ali Kamal Zai", dept: "Factory", remarks: "" },
-        { empId: "6077", name: "Jahanzaib", dept: "Factory", remarks: "" },
-        { empId: "9142", name: "Mohmmed Awias Gull", dept: "Factory", remarks: "" }
-      ]},
-      { room: 24, beds: [
-        { empId: "6028", name: "Kalam Driver", dept: "Driver", remarks: "" },
-        { empId: "9155", name: "Nur Nobi Karimul Hoqe", dept: "Factory", remarks: "" },
-        { empId: "9156", name: "Md Saleh", dept: "Factory", remarks: "" }
-      ]},
-      { room: 25, beds: [
-        { empId: "53051", name: "Roderick", dept: "Retail", remarks: "" },
-        { empId: "9170", name: "Jeffrey", dept: "Retail", remarks: "" },
-        null
-      ]},
-      { room: 26, beds: [
-        { empId: "9044", name: "Mohammad Zeyarur Rehman", dept: "Factory", remarks: "" },
-        { empId: "9107", name: "Mohammad Kurban Ansari", dept: "Factory", remarks: "" },
-        { empId: "9172", name: "Ishteyaque Ahmed", dept: "Factory", remarks: "" }
-      ]},
-      { room: 27, beds: [
-        { empId: "3244", name: "Arman Hossain", dept: "Factory", remarks: "" },
-        { empId: "9208", name: "Masud Ahmed", dept: "Factory", remarks: "" },
-        { empId: "9210", name: "MD Saleh Ahmed", dept: "Factory", remarks: "" }
-      ]},
-      { room: 28, beds: [
-        { empId: "3122", name: "Md Majim Kawadi", dept: "Factory", remarks: "" },
-        { empId: "9099", name: "Mohammad Jasim", dept: "Factory", remarks: "" },
-        null
-      ]},
-      { room: 29, beds: [
-        { empId: "9030", name: "Dsuza Augustine Innius", dept: "Factory", remarks: "" },
-        { empId: "9105", name: "Abu Talib Abdulsattar", dept: "Factory", remarks: "" },
-        null
-      ]},
-      { room: 30, beds: [
-        { empId: "6037", name: "Muhammed Hajira Beevi Sainuddn", dept: "Factory", remarks: "" },
-        { empId: "9194", name: "Yahya", dept: "Factory", remarks: "" },
-        null
-      ]},
-      { room: 31, beds: [
-        { empId: "9163", name: "Md Rizwan Ansari", dept: "Factory", remarks: "" },
-        { empId: "9100", name: "Mahibul Ansari", dept: "Factory", remarks: "" },
-        null
-      ]},
-      { room: 32, beds: [
-        { empId: "", name: "Lateef driver", dept: "Driver", remarks: "Missing ID" },
-        { empId: "", name: "Junaid", dept: "Factory", remarks: "Missing ID" },
-        { empId: "9224", name: "Saiful Islam", dept: "Factory", remarks: "" }
-      ]},
-      { room: 33, beds: [
-        { empId: "3112", name: "Badrey alam Gulamuddin", dept: "Factory", remarks: "" },
-        { empId: "53018", name: "Sarfaraz Ali Shoukat Ali", dept: "Factory", remarks: "" },
-        null
-      ]}
+    const FACTORY_SUB_DEPTS = ["Production", "Packaging", "Dispatch", "Deco", "Cleaner"];
+    const ALL_FACTORY_DEPTS = ["Factory (Unassigned Dept)", ...FACTORY_SUB_DEPTS];
+    const OTHER_UNITS = ["Retail", "BMD", "Driver"];
+    const STORAGE_KEY_V4 = "ewaa_jed_accommodation_v4";
+
+    const RECONSTRUCTED_ROOMS_DATA = [
+      {"roomNo": 1, "capacity": 3, "beds": [{"slot": 1, "empId": "3245", "name": "Benjie albaracin dungog", "dept": "Factory", "nationality": "Filipino", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "9126", "name": "Adonis JR Simbol Hipolito", "dept": "Factory", "nationality": "Filipino", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "9166", "name": "John Louie Lacson", "dept": "Factory", "nationality": "Filipino", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 2, "capacity": 3, "beds": [{"slot": 1, "empId": "9140", "name": "Ronnie Bryan Saboya", "dept": "Factory", "nationality": "Filipino", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "3243", "name": "warren cantuba", "dept": "Factory", "nationality": "Filipino", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "", "name": "", "dept": "", "nationality": "", "status": "Vacant", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 3, "capacity": 3, "beds": [{"slot": 1, "empId": "20173", "name": "Alvin Arceo Dungca", "dept": "Factory", "nationality": "Filipino", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "3250", "name": "Jon Mark Morabe Aquino", "dept": "Factory", "nationality": "Filipino", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "9165", "name": "Mark Rouie Miral", "dept": "Factory", "nationality": "Filipino", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 4, "capacity": 3, "beds": [{"slot": 1, "empId": "3002", "name": "Moeen Ul Islam Amanullah", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "9202", "name": "Ifad Bin Ismail", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "2132", "name": "Luthfour Rahman Islam uddin", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 5, "capacity": 3, "beds": [{"slot": 1, "empId": "2833", "name": "Parvez", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "9159", "name": "Nesaar Ahmad", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "9216", "name": "Nahid", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 6, "capacity": 3, "beds": [{"slot": 1, "empId": "9222", "name": "Eliyas", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "2912", "name": "MD Siam Sikder", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "9223", "name": "Alameen", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 7, "capacity": 3, "beds": [{"slot": 1, "empId": "9085", "name": "Jakaria Ahmad", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "9221", "name": "khairul alam", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "9195", "name": "ASHISH BISWAS", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 8, "capacity": 3, "beds": [{"slot": 1, "empId": "9102", "name": "Rasel khan rohul amin", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "9160", "name": "Hafju Rahman", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "9191", "name": "Rifat Hossain Talukdar", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 9, "capacity": 3, "beds": [{"slot": 1, "empId": "6011", "name": "Shamim", "dept": "Driver", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "9180", "name": "Ujjal Fakir", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "9097", "name": "Ismail", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 10, "capacity": 3, "beds": [{"slot": 1, "empId": "9087", "name": "Sahadat Hossain Mohammed Harun", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "3099", "name": "Md zaman Miah Hafej Ahamed", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "", "name": "", "dept": "", "nationality": "", "status": "Vacant", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 11, "capacity": 3, "beds": [{"slot": 1, "empId": "9103", "name": "MD Rezaul Karim", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "9088", "name": "MD Shakhawat Hossain", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "9213", "name": "Zahid", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 12, "capacity": 3, "beds": [{"slot": 1, "empId": "9143", "name": "Bodra Alom Fayhan", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "9101", "name": "Rabbi Hossain Talukdar", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "", "name": "", "dept": "", "nationality": "", "status": "Vacant", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 13, "capacity": 3, "beds": [{"slot": 1, "empId": "53049", "name": "Fawsan", "dept": "Retail", "nationality": "Sri Lankan", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "90001", "name": "Mashhood Ahmed Khan", "dept": "BMD", "nationality": "Pakistani", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "90002", "name": "Danish Ali", "dept": "BMD", "nationality": "Pakistani", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 14, "capacity": 3, "beds": [{"slot": 1, "empId": "6022", "name": "Akhtar", "dept": "Factory", "nationality": "Nepali", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "9062", "name": "Safi Mahamad Miya", "dept": "Factory", "nationality": "Nepali", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "", "name": "", "dept": "", "nationality": "", "status": "Vacant", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 15, "capacity": 3, "beds": [{"slot": 1, "empId": "9132", "name": "Khursaid Momin", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "9050", "name": "Durga Bhadur Sunar", "dept": "Factory", "nationality": "Nepali", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "9134", "name": "Salamat Rain", "dept": "Factory", "nationality": "Nepali", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 16, "capacity": 3, "beds": [{"slot": 1, "empId": "3005", "name": "Helal Shirjuddin", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "9175", "name": "Maynul Islam Rayul", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "9104", "name": "Md Sohel Chokder", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 17, "capacity": 3, "beds": [{"slot": 1, "empId": "9164", "name": "Jonhel Pallasigue", "dept": "Factory", "nationality": "Filipino", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "3131", "name": "Ronaldo Llenza Ocmer", "dept": "Factory", "nationality": "Filipino", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "", "name": "", "dept": "", "nationality": "", "status": "Vacant", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 18, "capacity": 3, "beds": [{"slot": 1, "empId": "9167", "name": "Edgie Tagalog Pelingon", "dept": "Factory", "nationality": "Filipino", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "9169", "name": "Gilbert Pastiteo", "dept": "Factory", "nationality": "Filipino", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "", "name": "", "dept": "", "nationality": "", "status": "Vacant", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 19, "capacity": 3, "beds": [{"slot": 1, "empId": "9040", "name": "Shah Burhanuddin Shah Toyob Ali", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "2163", "name": "Ripun Sirazul Islam A", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "9182", "name": "MD Siam", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 20, "capacity": 3, "beds": [{"slot": 1, "empId": "9176", "name": "Saiful Islam", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "9070", "name": "Mohammad Jahangir Alam", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "9145", "name": "Md Sahin Mia", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 21, "capacity": 3, "beds": [{"slot": 1, "empId": "9206", "name": "Habibur Rahman", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "9198", "name": "Mehedi Hasan Riyaz", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "9124", "name": "Shujon Miah", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 22, "capacity": 3, "beds": [{"slot": 1, "empId": "6025", "name": "Babul", "dept": "Driver", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "9181", "name": "Asif Md Kurshid", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "9178", "name": "Kamrul Hassan", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 23, "capacity": 3, "beds": [{"slot": 1, "empId": "9051", "name": "Zahoor Ali Kamal Zai", "dept": "Factory", "nationality": "Pakistani", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "6077", "name": "Jahanzaib", "dept": "Driver", "nationality": "Pakistani", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "9142", "name": "Mohmmed Awias Gull", "dept": "Factory", "nationality": "Pakistani", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 24, "capacity": 3, "beds": [{"slot": 1, "empId": "6028", "name": "Kalam Driver", "dept": "Driver", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "9155", "name": "Nur Nobi Karimul Hoqe", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "9156", "name": "Md Saleh", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 25, "capacity": 3, "beds": [{"slot": 1, "empId": "53051", "name": "Roderick", "dept": "Retail", "nationality": "Filipino", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "9170", "name": "Jeffrey", "dept": "Retail", "nationality": "Filipino", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "", "name": "", "dept": "", "nationality": "", "status": "Vacant", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 26, "capacity": 3, "beds": [{"slot": 1, "empId": "9044", "name": "Mohammad Zeyarur Rehman", "dept": "Factory", "nationality": "Indian", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "9107", "name": "Mohammad Kurban Ansari", "dept": "Factory", "nationality": "Indian", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "9172", "name": "Ishteyaque Ahmed", "dept": "Factory", "nationality": "Indian", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 27, "capacity": 3, "beds": [{"slot": 1, "empId": "3244", "name": "Arman Hossain", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "9208", "name": "Masud Ahmed", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "9210", "name": "MD Saleh Ahmed", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 28, "capacity": 3, "beds": [{"slot": 1, "empId": "3122", "name": "Md Majim Kawadi", "dept": "Factory", "nationality": "Nepali", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "9099", "name": "Mohammad Jasim", "dept": "Factory", "nationality": "Indian", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "", "name": "", "dept": "", "nationality": "", "status": "Vacant", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 29, "capacity": 3, "beds": [{"slot": 1, "empId": "9030", "name": "Dsuza Augustine Innius", "dept": "Factory", "nationality": "Indian", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "9105", "name": "Abu Talib Abdulsattar", "dept": "Factory", "nationality": "Indian", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "", "name": "", "dept": "", "nationality": "", "status": "Vacant", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 30, "capacity": 3, "beds": [{"slot": 1, "empId": "6037", "name": "Muhammed Hajira Beevi Sainuddn", "dept": "Factory", "nationality": "Indian", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "9194", "name": "Yahya", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "", "name": "", "dept": "", "nationality": "", "status": "Vacant", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 31, "capacity": 3, "beds": [{"slot": 1, "empId": "9163", "name": "Md Rizwan Ansari", "dept": "Factory", "nationality": "Indian", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "9100", "name": "Mahibul Ansari", "dept": "Factory", "nationality": "Indian", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "", "name": "", "dept": "", "nationality": "", "status": "Vacant", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 32, "capacity": 3, "beds": [{"slot": 1, "empId": "90000", "name": "Lateef driver", "dept": "Driver", "nationality": "Pakistani", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "90003", "name": "Junaid", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "9224", "name": "Saiful Islam", "dept": "Factory", "nationality": "Bangladeshi", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}]},
+      {"roomNo": 33, "capacity": 3, "beds": [{"slot": 1, "empId": "3112", "name": "Badrey alam Gulamuddin", "dept": "Factory", "nationality": "Indian", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 2, "empId": "53018", "name": "Sarfaraz Ali Shoukat Ali", "dept": "Factory", "nationality": "Indian", "status": "Occupied", "checkIn": "", "phone": "", "notes": ""}, {"slot": 3, "empId": "", "name": "", "dept": "", "nationality": "", "status": "Vacant", "checkIn": "", "phone": "", "notes": ""}]}
     ];
 
-    const STORAGE_KEY = "ewaa_factory_accommodation_v1";
-
-    // Application State
     let state = {
-      slots: [],      // Flat array of bed slots: { bedId, room, bedNum, occupied, empId, name, dept, nationality, checkIn, contact, remarks }
-      logs: [],       // Activity history: { id, timestamp, type, room, summary }
+      slots: [],
+      logs: [],
       activeTab: "matrix"
     };
 
     // =========================================================================
-    // 2. INITIALIZATION & STORAGE PERSISTENCE
+    // 2. INITIALIZATION & STORAGE PERSISTENCE (ewaa_jed_accommodation_v4)
     // =========================================================================
+    function normalizeDeptValue(dept) {
+      if (!dept || dept.trim() === "" || dept === "Factory") return "Factory (Unassigned Dept)";
+      return dept.trim();
+    }
+
     function buildInitialState() {
       const slots = [];
-      INITIAL_ROOMS_SEED.forEach(r => {
-        r.beds.forEach((occupant, idx) => {
-          const bedNum = idx + 1;
-          const bedId = `R${String(r.room).padStart(2, '0')}-B${bedNum}`;
-          if (occupant) {
+      const sortedRooms = [...RECONSTRUCTED_ROOMS_DATA].sort((a, b) => a.roomNo - b.roomNo);
+
+      sortedRooms.forEach(roomObj => {
+        const roomNo = Number(roomObj.roomNo);
+        const cap = Math.max(1, Number(roomObj.capacity) || roomObj.beds.length || 3);
+
+        for (let i = 0; i < cap; i++) {
+          const bed = roomObj.beds[i] || null;
+          const bedNum = i + 1;
+          const bedId = `R${String(roomNo).padStart(2, '0')}-B${bedNum}`;
+          const isOccupied = !!(bed && (bed.status === "Occupied" || (bed.name && bed.name.trim() !== "")));
+
+          if (isOccupied) {
             slots.push({
               bedId,
-              room: r.room,
+              room: roomNo,
               bedNum,
               occupied: true,
-              empId: occupant.empId || "",
-              name: occupant.name,
-              dept: occupant.dept || "Factory",
-              nationality: "",
-              checkIn: "",
-              contact: "",
-              remarks: occupant.remarks || ""
+              empId: (bed.empId || "").trim(),
+              name: (bed.name || "").trim(),
+              dept: normalizeDeptValue(bed.dept),
+              nationality: (bed.nationality || "").trim(),
+              checkIn: (bed.checkIn || "").trim(),
+              phone: (bed.phone || "").trim(),
+              notes: (bed.notes || "").trim()
             });
           } else {
             slots.push({
               bedId,
-              room: r.room,
+              room: roomNo,
               bedNum,
               occupied: false,
               empId: "",
               name: "",
-              dept: "Factory",
+              dept: "Factory (Unassigned Dept)",
               nationality: "",
               checkIn: "",
-              contact: "",
-              remarks: ""
+              phone: "",
+              notes: ""
             });
           }
-        });
+        }
       });
 
       return {
@@ -741,7 +730,7 @@
             timestamp: formatTimestamp(new Date()),
             type: "System",
             room: "All",
-            summary: "Initialized tracker from Accommodation JED.xlsx (33 rooms, 87 active residents, 12 vacant beds)."
+            summary: "Loaded updated 33-room dataset (99 bed slots, 87 occupied, 12 vacant) with nationalities and factory departments."
           }
         ],
         activeTab: "matrix"
@@ -750,26 +739,31 @@
 
     function loadState() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
+        const saved = localStorage.getItem(STORAGE_KEY_V4);
         if (saved) {
           const parsed = JSON.parse(saved);
           if (parsed && Array.isArray(parsed.slots) && parsed.slots.length > 0) {
+            parsed.slots.forEach(s => {
+              s.dept = normalizeDeptValue(s.dept);
+              s.nationality = (s.nationality || "").trim();
+            });
             state = parsed;
             return;
           }
         }
       } catch (e) {
-        console.error("Failed to load state from localStorage:", e);
+        console.error("Error reading v4 storage:", e);
       }
+
       state = buildInitialState();
       saveState();
     }
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(STORAGE_KEY_V4, JSON.stringify(state));
       } catch (e) {
-        console.error("Failed to save state:", e);
+        console.error("Error writing v4 storage:", e);
       }
     }
 
@@ -786,8 +780,74 @@
     }
 
     // =========================================================================
-    // 3. KPI CALCULATIONS & HEADER STATS
+    // 3. KPI CALCULATIONS, NATIONALITY BREAKDOWN & DEPARTMENT COUNTS
     // =========================================================================
+    function getNationalityStats() {
+      const occupiedSlots = state.slots.filter(s => s.occupied);
+      const totalOccupied = occupiedSlots.length;
+      const natMap = new Map();
+
+      occupiedSlots.forEach(s => {
+        const nat = s.nationality && s.nationality.trim() !== "" ? s.nationality.trim() : "Unspecified";
+        natMap.set(nat, (natMap.get(nat) || 0) + 1);
+      });
+
+      // Compute single-nationality vs mixed-nationality rooms among rooms with >= 1 occupant
+      const roomsMap = new Map();
+      state.slots.forEach(s => {
+        if (!roomsMap.has(s.room)) roomsMap.set(s.room, []);
+        roomsMap.get(s.room).push(s);
+      });
+
+      let singleNatRooms = 0;
+      let mixedNatRooms = 0;
+      const roomCountByNat = new Map();
+
+      roomsMap.forEach((beds, roomNum) => {
+        const occBeds = beds.filter(b => b.occupied);
+        if (occBeds.length === 0) return;
+        const distinctNats = new Set(occBeds.map(b => b.nationality && b.nationality.trim() !== "" ? b.nationality.trim() : "Unspecified"));
+        if (distinctNats.size === 1) {
+          singleNatRooms++;
+          const onlyNat = Array.from(distinctNats)[0];
+          roomCountByNat.set(onlyNat, (roomCountByNat.get(onlyNat) || 0) + 1);
+        } else {
+          mixedNatRooms++;
+        }
+      });
+
+      const list = Array.from(natMap.entries())
+        .map(([nationality, count]) => ({
+          nationality,
+          count,
+          pct: totalOccupied > 0 ? ((count / totalOccupied) * 100).toFixed(1) : "0.0",
+          dedicatedRooms: roomCountByNat.get(nationality) || 0
+        }))
+        .sort((a, b) => b.count - a.count || a.nationality.localeCompare(b.nationality));
+
+      return {
+        list,
+        totalOccupied,
+        singleNatRooms,
+        mixedNatRooms
+      };
+    }
+
+    function syncNationalityDropdown(natStatsList) {
+      const select = document.getElementById("filter-nationality");
+      const currentVal = select.value;
+      const names = natStatsList.map(item => item.nationality);
+
+      select.innerHTML = `<option value="ALL">All Nationalities</option>` +
+        names.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+
+      if (currentVal === "ALL" || names.includes(currentVal)) {
+        select.value = currentVal;
+      } else {
+        select.value = "ALL";
+      }
+    }
+
     function updateKPIs() {
       const roomsSet = new Set(state.slots.map(s => s.room));
       const totalRooms = roomsSet.size;
@@ -797,7 +857,6 @@
       const vacantCount = totalBeds - occupiedCount;
       const occupancyRate = totalBeds > 0 ? ((occupiedCount / totalBeds) * 100).toFixed(1) : "0.0";
 
-      // Count rooms that are full vs rooms with at least 1 vacant bed
       let fullRooms = 0;
       let availRooms = 0;
       roomsSet.forEach(roomNum => {
@@ -807,15 +866,31 @@
         if (occInRoom < roomSlots.length) availRooms++;
       });
 
-      // Missing IDs among occupied slots
-      const missingIdCount = occupiedSlots.filter(s => !s.empId || s.empId.trim() === "").length;
+      const deptCounts = {
+        "Factory (Unassigned Dept)": 0,
+        "Production": 0,
+        "Packaging": 0,
+        "Dispatch": 0,
+        "Deco": 0,
+        "Cleaner": 0,
+        "Retail": 0,
+        "BMD": 0,
+        "Driver": 0
+      };
 
-      // Department Counts
-      const deptCounts = { Factory: 0, Retail: 0, BMD: 0, Driver: 0 };
       occupiedSlots.forEach(s => {
-        if (deptCounts[s.dept] !== undefined) deptCounts[s.dept]++;
-        else deptCounts.Factory++;
+        const d = normalizeDeptValue(s.dept);
+        if (deptCounts[d] !== undefined) deptCounts[d]++;
+        else deptCounts["Factory (Unassigned Dept)"]++;
       });
+
+      const totalFactory =
+        deptCounts["Factory (Unassigned Dept)"] +
+        deptCounts["Production"] +
+        deptCounts["Packaging"] +
+        deptCounts["Dispatch"] +
+        deptCounts["Deco"] +
+        deptCounts["Cleaner"];
 
       document.getElementById("kpi-total-rooms").textContent = totalRooms;
       document.getElementById("kpi-total-beds").textContent = totalBeds;
@@ -826,20 +901,90 @@
       document.getElementById("kpi-rate").textContent = `${occupancyRate}%`;
       document.getElementById("kpi-rate-bar").style.width = `${Math.min(100, parseFloat(occupancyRate))}%`;
 
-      document.getElementById("kpi-missing-ids").textContent = missingIdCount;
-      const missingBadge = document.getElementById("kpi-missing-badge");
-      if (missingIdCount > 0) {
-        missingBadge.textContent = "Action Needed";
-        missingBadge.className = "px-2 py-0.5 text-[11px] font-semibold rounded-full bg-amber-100 text-amber-800";
+      const natStats = getNationalityStats();
+      syncNationalityDropdown(natStats.list);
+
+      const activeNatGroups = natStats.list.filter(n => n.nationality !== "Unspecified").length;
+      document.getElementById("kpi-nat-count").textContent = activeNatGroups;
+      if (natStats.list.length > 0) {
+        document.getElementById("kpi-top-nat").textContent = `Top: ${natStats.list[0].nationality} (${natStats.list[0].count})`;
       } else {
-        missingBadge.textContent = "All Verified";
-        missingBadge.className = "px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-100 text-emerald-800";
+        document.getElementById("kpi-top-nat").textContent = "No active residents";
       }
 
-      document.getElementById("dept-count-factory").innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-500"></span> Factory: ${deptCounts.Factory}`;
-      document.getElementById("dept-count-retail").innerHTML = `<span class="w-2 h-2 rounded-full bg-purple-500"></span> Retail: ${deptCounts.Retail}`;
-      document.getElementById("dept-count-bmd").innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-500"></span> BMD: ${deptCounts.BMD}`;
-      document.getElementById("dept-count-driver").innerHTML = `<span class="w-2 h-2 rounded-full bg-orange-500"></span> Driver: ${deptCounts.Driver}`;
+      // Render Nationality Pills Bar
+      const currentNatFilter = document.getElementById("filter-nationality").value;
+      const pillsBar = document.getElementById("nationality-pills-bar");
+      const pillColors = [
+        "bg-indigo-50 text-indigo-800 border-indigo-200 hover:bg-indigo-100",
+        "bg-blue-50 text-blue-800 border-blue-200 hover:bg-blue-100",
+        "bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100",
+        "bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100",
+        "bg-purple-50 text-purple-800 border-purple-200 hover:bg-purple-100",
+        "bg-rose-50 text-rose-800 border-rose-200 hover:bg-rose-100"
+      ];
+
+      pillsBar.innerHTML = natStats.list.map((item, idx) => {
+        const cls = pillColors[idx % pillColors.length];
+        const isSelected = currentNatFilter === item.nationality;
+        return `
+          <button onclick="filterByNationality('${escapeJs(item.nationality)}')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border ${cls} ${isSelected ? 'ring-2 ring-indigo-600 ring-offset-1 font-semibold' : 'font-medium'} transition">
+            <span>${escapeHtml(item.nationality)}:</span>
+            <strong>${item.count}</strong>
+            <span class="text-[10px] opacity-75">(${item.pct}%)</span>
+          </button>
+        `;
+      }).join("");
+
+      const resetNatBtn = document.getElementById("reset-nat-filter-pill");
+      if (currentNatFilter !== "ALL") resetNatBtn.classList.remove("hidden");
+      else resetNatBtn.classList.add("hidden");
+
+      // Render Nationality Breakdown Panel in Matrix View
+      document.getElementById("room-composition-stats").innerHTML = `
+        <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold">Single-Nationality Rooms: <strong>${natStats.singleNatRooms}</strong></span>
+        <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-semibold">Mixed-Nationality Rooms: <strong>${natStats.mixedNatRooms}</strong></span>
+      `;
+
+      const barPalette = ["bg-indigo-600", "bg-blue-600", "bg-emerald-600", "bg-amber-500", "bg-purple-600", "bg-rose-500"];
+      document.getElementById("nationality-breakdown-grid").innerHTML = natStats.list.map((item, idx) => {
+        const barCls = barPalette[idx % barPalette.length];
+        const isSelected = currentNatFilter === item.nationality;
+        return `
+          <div onclick="filterByNationality('${escapeJs(item.nationality)}')" class="p-3 rounded-xl border ${isSelected ? 'border-indigo-500 bg-indigo-50/40 ring-1 ring-indigo-500' : 'border-slate-200 bg-slate-50/50 hover:border-slate-300'} transition cursor-pointer">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-900">${escapeHtml(item.nationality)}</span>
+              <span class="font-semibold text-slate-700">${item.count} residents <span class="text-slate-500 font-normal">(${item.pct}%)</span></span>
+            </div>
+            <div class="mt-2 w-full bg-slate-200/80 rounded-full h-1.5 overflow-hidden">
+              <div class="${barCls} h-1.5 rounded-full" style="width: ${Math.min(100, parseFloat(item.pct))}%"></div>
+            </div>
+            <div class="mt-1.5 text-[11px] text-slate-500 flex items-center justify-between">
+              <span>Dedicated rooms: <strong class="text-slate-700">${item.dedicatedRooms}</strong></span>
+              <span class="text-indigo-600 font-medium no-print">Filter &rarr;</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Update Department Pills
+      document.getElementById("factory-total-summary").textContent = `Total Factory: ${totalFactory}`;
+      Object.keys(deptCounts).forEach(deptName => {
+        const el = document.getElementById(`count-${deptName}`);
+        if (el) el.textContent = deptCounts[deptName];
+      });
+
+      const currentFilterDept = document.getElementById("filter-dept").value;
+      document.querySelectorAll(".dept-pill").forEach(btn => {
+        btn.classList.remove("ring-2", "ring-indigo-500", "ring-offset-1");
+      });
+      const activePill = document.getElementById(`pill-dept-${currentFilterDept}`);
+      if (activePill) {
+        activePill.classList.add("ring-2", "ring-indigo-500", "ring-offset-1");
+      }
+      const resetDeptBtn = document.getElementById("reset-dept-filter-pill");
+      if (currentFilterDept !== "ALL") resetDeptBtn.classList.remove("hidden");
+      else resetDeptBtn.classList.add("hidden");
 
       updateLogBadge();
     }
@@ -854,8 +999,7 @@
     function switchTab(tabName) {
       state.activeTab = tabName;
 
-      const tabs = ["matrix", "directory", "logs"];
-      tabs.forEach(t => {
+      ["matrix", "directory", "logs"].forEach(t => {
         const btn = document.getElementById(`tab-btn-${t}`);
         const view = document.getElementById(`view-${t}`);
         if (t === tabName) {
@@ -877,24 +1021,53 @@
       renderActiveView();
     }
 
+    function filterByDept(deptValue) {
+      document.getElementById("filter-dept").value = deptValue;
+      if (state.activeTab === "logs") switchTab("directory");
+      else renderActiveView();
+    }
+
+    function filterByNationality(natValue) {
+      document.getElementById("filter-nationality").value = natValue;
+      if (state.activeTab === "logs") switchTab("directory");
+      else renderActiveView();
+    }
+
     function getFilterCriteria() {
       const search = document.getElementById("search-input").value.trim().toLowerCase();
       const dept = document.getElementById("filter-dept").value;
+      const nationality = document.getElementById("filter-nationality").value;
       const status = document.getElementById("filter-status").value;
 
       const clearBtn = document.getElementById("clear-search-btn");
-      if (search || dept !== "ALL" || status !== "ALL") {
+      if (search || dept !== "ALL" || nationality !== "ALL" || status !== "ALL") {
         clearBtn.classList.remove("hidden");
       } else {
         clearBtn.classList.add("hidden");
       }
 
-      return { search, dept, status };
+      return { search, dept, nationality, status };
+    }
+
+    function matchesDeptFilter(slotDept, filterDept) {
+      if (filterDept === "ALL") return true;
+      const normalized = normalizeDeptValue(slotDept);
+      if (filterDept === "ALL_FACTORY") {
+        return ALL_FACTORY_DEPTS.includes(normalized);
+      }
+      return normalized === filterDept;
+    }
+
+    function matchesNationalityFilter(slotNat, filterNat) {
+      if (filterNat === "ALL") return true;
+      const normalized = slotNat && slotNat.trim() !== "" ? slotNat.trim() : "Unspecified";
+      return normalized === filterNat;
     }
 
     function clearFilters() {
       document.getElementById("search-input").value = "";
       document.getElementById("filter-dept").value = "ALL";
+      document.getElementById("filter-nationality").value = "ALL";
       document.getElementById("filter-status").value = "ALL";
       renderActiveView();
     }
@@ -902,17 +1075,10 @@
     function quickFilterVacant() {
       document.getElementById("search-input").value = "";
       document.getElementById("filter-dept").value = "ALL";
+      document.getElementById("filter-nationality").value = "ALL";
       document.getElementById("filter-status").value = state.activeTab === "directory" ? "VACANT_SLOTS" : "AVAILABLE";
       renderActiveView();
       showToast("Filtered to show rooms with vacant beds");
-    }
-
-    function quickFilterMissingIds() {
-      document.getElementById("search-input").value = "";
-      document.getElementById("filter-dept").value = "ALL";
-      document.getElementById("filter-status").value = "MISSING_ID";
-      renderActiveView();
-      showToast("Showing residents missing an Employee ID");
     }
 
     function renderActiveView() {
@@ -927,9 +1093,8 @@
     // =========================================================================
     function renderRoomMatrix() {
       const grid = document.getElementById("room-grid");
-      const { search, dept, status } = getFilterCriteria();
+      const { search, dept, nationality, status } = getFilterCriteria();
 
-      // Group slots by room number
       const roomsMap = new Map();
       state.slots.forEach(slot => {
         if (!roomsMap.has(slot.room)) roomsMap.set(slot.room, []);
@@ -946,14 +1111,14 @@
         const occCount = beds.filter(b => b.occupied).length;
         const vacCount = totalCap - occCount;
 
-        // Filter checks at room level
         if (status === "AVAILABLE" && vacCount === 0) return;
         if (status === "FULL" && vacCount > 0) return;
         if (status === "VACANT_SLOTS" && vacCount === 0) return;
         if (status === "OCCUPIED_SLOTS" && occCount === 0) return;
         if (status === "MISSING_ID" && !beds.some(b => b.occupied && !b.empId.trim())) return;
 
-        if (dept !== "ALL" && !beds.some(b => b.occupied && b.dept === dept)) return;
+        if (dept !== "ALL" && !beds.some(b => b.occupied && matchesDeptFilter(b.dept, dept))) return;
+        if (nationality !== "ALL" && !beds.some(b => b.occupied && matchesNationalityFilter(b.nationality, nationality))) return;
 
         if (search) {
           const roomLabel = `room ${roomNum} room ${String(roomNum).padStart(2, '0')}`;
@@ -962,9 +1127,9 @@
             b.occupied && (
               b.name.toLowerCase().includes(search) ||
               b.empId.toLowerCase().includes(search) ||
-              b.dept.toLowerCase().includes(search) ||
-              (b.remarks && b.remarks.toLowerCase().includes(search)) ||
-              (b.nationality && b.nationality.toLowerCase().includes(search))
+              normalizeDeptValue(b.dept).toLowerCase().includes(search) ||
+              (b.nationality && b.nationality.toLowerCase().includes(search)) ||
+              (b.notes && b.notes.toLowerCase().includes(search))
             )
           );
           if (!matchesRoom && !matchesBed) return;
@@ -972,15 +1137,13 @@
 
         visibleRoomCount++;
 
-        // Card header badge styling
         const isFull = vacCount === 0;
         const cardBorder = isFull ? "border-slate-200" : "border-emerald-300 ring-1 ring-emerald-500/10";
         const headerBg = isFull ? "bg-slate-50/90" : "bg-emerald-50/60";
         const badgeHtml = isFull
-          ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200/80 text-slate-700">${occCount} / ${totalCap} Full</span>`
-          : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">${occCount} / ${totalCap} (${vacCount} Vacant)</span>`;
+          ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200/80 text-slate-700">${occCount}/${totalCap} Full</span>`
+          : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">${occCount}/${totalCap} — ${vacCount} Free</span>`;
 
-        // Render bed slots inside the card
         const bedsHtml = beds.map(bed => {
           if (!bed.occupied) {
             return `
@@ -997,28 +1160,27 @@
           }
 
           const hasMissingId = !bed.empId || bed.empId.trim() === "";
-          const isHighlighted = search && (
-            bed.name.toLowerCase().includes(search) ||
-            bed.empId.toLowerCase().includes(search)
-          );
+          const normalizedDept = normalizeDeptValue(bed.dept);
+          const natLabel = bed.nationality && bed.nationality.trim() !== "" ? bed.nationality.trim() : "Unspecified";
 
           const idBadge = hasMissingId
-            ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300" title="Employee ID missing in Excel">Missing ID</span>`
+            ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">Missing ID</span>`
             : `<span class="font-mono text-[11px] font-semibold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">#${escapeHtml(bed.empId)}</span>`;
 
           return `
-            <div class="p-2.5 rounded-lg border ${isHighlighted ? 'border-indigo-400 bg-indigo-50/40' : hasMissingId ? 'border-amber-200 bg-amber-50/30' : 'border-slate-200/90 bg-white'} hover:border-slate-300 transition group">
+            <div class="p-2.5 rounded-lg border border-slate-200/90 bg-white hover:border-slate-300 transition group">
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-bold flex items-center justify-center shrink-0">B${bed.bedNum}</span>
                     ${idBadge}
-                    ${getDeptBadge(bed.dept)}
+                    ${getDeptBadge(normalizedDept)}
+                    <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-700 border border-slate-200">${escapeHtml(natLabel)}</span>
                   </div>
                   <div class="mt-1 text-xs font-semibold text-slate-900 truncate" title="${escapeHtml(bed.name)}">
                     ${escapeHtml(bed.name)}
                   </div>
-                  ${bed.remarks ? `<div class="mt-0.5 text-[11px] text-slate-500 truncate" title="${escapeHtml(bed.remarks)}">Note: ${escapeHtml(bed.remarks)}</div>` : ''}
+                  ${bed.notes ? `<div class="mt-0.5 text-[11px] text-slate-500 truncate" title="${escapeHtml(bed.notes)}">Note: ${escapeHtml(bed.notes)}</div>` : ''}
                 </div>
 
                 <!-- Quick Action Icons -->
@@ -1041,9 +1203,7 @@
         html += `
           <div class="bg-white rounded-xl border ${cardBorder} shadow-sm overflow-hidden flex flex-col print-break-inside">
             <div class="px-4 py-2.5 ${headerBg} border-b border-slate-200/80 flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="text-sm font-bold text-slate-900">Room ${String(roomNum).padStart(2, '0')}</span>
-              </div>
+              <span class="text-sm font-bold text-slate-900">Room ${String(roomNum).padStart(2, '0')}</span>
               ${badgeHtml}
             </div>
             <div class="p-3 space-y-2 flex-1">
@@ -1066,11 +1226,59 @@
     }
 
     // =========================================================================
-    // 6. RENDER TAB 2: RESIDENT MASTER DIRECTORY (TABLE)
+    // 6. RENDER TAB 2: RESIDENT MASTER DIRECTORY (INLINE DEPT DROPDOWN)
     // =========================================================================
+    function buildInlineDeptSelect(bedId, currentDept) {
+      const normalized = normalizeDeptValue(currentDept);
+      const colorBorders = {
+        "Factory (Unassigned Dept)": "border-amber-300 bg-amber-50/70 text-amber-900",
+        "Production": "border-blue-300 bg-blue-50/70 text-blue-900",
+        "Packaging": "border-teal-300 bg-teal-50/70 text-teal-900",
+        "Dispatch": "border-indigo-300 bg-indigo-50/70 text-indigo-900",
+        "Deco": "border-fuchsia-300 bg-fuchsia-50/70 text-fuchsia-900",
+        "Cleaner": "border-cyan-300 bg-cyan-50/70 text-cyan-900",
+        "Retail": "border-purple-300 bg-purple-50/70 text-purple-900",
+        "BMD": "border-sky-300 bg-sky-50/70 text-sky-900",
+        "Driver": "border-orange-300 bg-orange-50/70 text-orange-900"
+      };
+      const styleCls = colorBorders[normalized] || "border-slate-300 bg-white text-slate-800";
+
+      return `
+        <select onchange="quickUpdateDept('${bedId}', this.value)" aria-label="Department for ${bedId}" class="px-2 py-1 rounded-md text-[11px] font-semibold border ${styleCls} focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+          <optgroup label="Factory Departments">
+            <option value="Factory (Unassigned Dept)" ${normalized === "Factory (Unassigned Dept)" ? "selected" : ""}>Factory (Unassigned Dept)</option>
+            <option value="Production" ${normalized === "Production" ? "selected" : ""}>Production</option>
+            <option value="Packaging" ${normalized === "Packaging" ? "selected" : ""}>Packaging</option>
+            <option value="Dispatch" ${normalized === "Dispatch" ? "selected" : ""}>Dispatch</option>
+            <option value="Deco" ${normalized === "Deco" ? "selected" : ""}>Deco</option>
+            <option value="Cleaner" ${normalized === "Cleaner" ? "selected" : ""}>Cleaner</option>
+          </optgroup>
+          <optgroup label="Other Units">
+            <option value="Retail" ${normalized === "Retail" ? "selected" : ""}>Retail</option>
+            <option value="BMD" ${normalized === "BMD" ? "selected" : ""}>BMD</option>
+            <option value="Driver" ${normalized === "Driver" ? "selected" : ""}>Driver</option>
+          </optgroup>
+        </select>
+      `;
+    }
+
+    function quickUpdateDept(bedId, newDept) {
+      const slot = state.slots.find(s => s.bedId === bedId);
+      if (!slot || !slot.occupied) return;
+
+      const oldDept = normalizeDeptValue(slot.dept);
+      if (oldDept === newDept) return;
+
+      slot.dept = newDept;
+      addLog("Dept Tag", slot.room, `Updated ${slot.name} (${slot.bedId}) department: ${oldDept} → ${newDept}.`);
+      saveState();
+      renderActiveView();
+      showToast(`${slot.name} → ${newDept}`);
+    }
+
     function renderDirectoryTable() {
       const tbody = document.getElementById("directory-tbody");
-      const { search, dept, status } = getFilterCriteria();
+      const { search, dept, nationality, status } = getFilterCriteria();
 
       const filtered = state.slots.filter(slot => {
         if (status === "VACANT_SLOTS" && slot.occupied) return false;
@@ -1080,12 +1288,16 @@
         if (status === "MISSING_ID" && (!slot.occupied || (slot.empId && slot.empId.trim() !== ""))) return false;
 
         if (dept !== "ALL") {
-          if (!slot.occupied || slot.dept !== dept) return false;
+          if (!slot.occupied || !matchesDeptFilter(slot.dept, dept)) return false;
+        }
+
+        if (nationality !== "ALL") {
+          if (!slot.occupied || !matchesNationalityFilter(slot.nationality, nationality)) return false;
         }
 
         if (search) {
           const roomStr = `room ${slot.room} ${slot.bedId.toLowerCase()}`;
-          const hay = `${roomStr} ${slot.empId} ${slot.name} ${slot.dept} ${slot.nationality} ${slot.contact} ${slot.remarks}`.toLowerCase();
+          const hay = `${roomStr} ${slot.empId} ${slot.name} ${normalizeDeptValue(slot.dept)} ${slot.nationality} ${slot.phone} ${slot.notes}`.toLowerCase();
           if (!hay.includes(search)) return false;
         }
         return true;
@@ -1114,7 +1326,7 @@
                 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Vacant</span>
               </td>
               <td class="px-3 py-2.5 text-slate-400">—</td>
-              <td class="px-3 py-2.5 text-emerald-700 font-medium italic">Available Bed Slot</td>
+              <td class="px-3 py-2.5 text-emerald-700 font-medium italic">Vacant Bed Slot</td>
               <td class="px-3 py-2.5 text-slate-400">—</td>
               <td class="px-3 py-2.5 text-slate-400">—</td>
               <td class="px-3 py-2.5 text-slate-400">—</td>
@@ -1143,11 +1355,16 @@
                 : `<span class="font-mono font-semibold text-slate-700">${escapeHtml(slot.empId)}</span>`}
             </td>
             <td class="px-3 py-2.5 font-semibold text-slate-900">${escapeHtml(slot.name)}</td>
-            <td class="px-3 py-2.5">${getDeptBadge(slot.dept)}</td>
-            <td class="px-3 py-2.5 text-slate-600">${slot.nationality ? escapeHtml(slot.nationality) : '<span class="text-slate-400">—</span>'}</td>
+            <td class="px-3 py-2.5">
+              <span class="no-print">${buildInlineDeptSelect(slot.bedId, slot.dept)}</span>
+              <span class="hidden print:inline">${escapeHtml(normalizeDeptValue(slot.dept))}</span>
+            </td>
+            <td class="px-3 py-2.5">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-700">${slot.nationality ? escapeHtml(slot.nationality) : 'Unspecified'}</span>
+            </td>
             <td class="px-3 py-2.5 text-slate-600">${slot.checkIn ? escapeHtml(slot.checkIn) : '<span class="text-slate-400">—</span>'}</td>
-            <td class="px-3 py-2.5 text-slate-600">${slot.contact ? escapeHtml(slot.contact) : '<span class="text-slate-400">—</span>'}</td>
-            <td class="px-3 py-2.5 text-slate-600 max-w-[180px] truncate" title="${escapeHtml(slot.remarks || '')}">${slot.remarks ? escapeHtml(slot.remarks) : '<span class="text-slate-400">—</span>'}</td>
+            <td class="px-3 py-2.5 text-slate-600">${slot.phone ? escapeHtml(slot.phone) : '<span class="text-slate-400">—</span>'}</td>
+            <td class="px-3 py-2.5 text-slate-600 max-w-[160px] truncate" title="${escapeHtml(slot.notes || '')}">${slot.notes ? escapeHtml(slot.notes) : '<span class="text-slate-400">—</span>'}</td>
             <td class="px-3 py-2.5 text-right whitespace-nowrap no-print">
               <div class="inline-flex items-center gap-1">
                 <button onclick="openEditModal('${slot.bedId}')" class="px-2 py-1 rounded text-[11px] font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition">Edit</button>
@@ -1174,6 +1391,7 @@
         "Check-In": "bg-emerald-100 text-emerald-800",
         "Check-Out": "bg-rose-100 text-rose-800",
         "Transfer": "bg-blue-100 text-blue-800",
+        "Dept Tag": "bg-indigo-100 text-indigo-800",
         "Edit": "bg-indigo-100 text-indigo-800",
         "Maintenance": "bg-amber-100 text-amber-800",
         "Utilities": "bg-purple-100 text-purple-800",
@@ -1224,7 +1442,7 @@
     function openAssignModal(preselectedBedId) {
       const vacantSlots = state.slots.filter(s => !s.occupied);
       if (vacantSlots.length === 0) {
-        showToast("All beds are currently occupied! Increase room capacity or check out a resident first.", "amber");
+        showToast("All beds are currently occupied!", "amber");
         return;
       }
 
@@ -1239,11 +1457,11 @@
 
       document.getElementById("form-emp-id").value = "";
       document.getElementById("form-name").value = "";
-      document.getElementById("form-dept").value = "Factory";
+      document.getElementById("form-dept").value = "Factory (Unassigned Dept)";
       document.getElementById("form-nationality").value = "";
       document.getElementById("form-checkin").value = new Date().toISOString().split("T")[0];
-      document.getElementById("form-contact").value = "";
-      document.getElementById("form-remarks").value = "";
+      document.getElementById("form-phone").value = "";
+      document.getElementById("form-notes").value = "";
 
       openModal("resident-modal");
     }
@@ -1253,10 +1471,9 @@
       if (!slot) return;
 
       document.getElementById("resident-modal-title").textContent = `Edit Resident — ${slot.bedId}`;
-      document.getElementById("resident-modal-subtitle").textContent = `Update employee ID, department, or accommodation notes`;
+      document.getElementById("resident-modal-subtitle").textContent = `Update resident details, department, or nationality`;
       document.getElementById("form-original-bed-id").value = slot.bedId;
 
-      // Allow keeping current bed or moving to any vacant bed
       const availableOptions = state.slots.filter(s => s.bedId === slot.bedId || !s.occupied);
       const select = document.getElementById("form-bed-select");
       select.innerHTML = availableOptions.map(s =>
@@ -1265,11 +1482,11 @@
 
       document.getElementById("form-emp-id").value = slot.empId || "";
       document.getElementById("form-name").value = slot.name || "";
-      document.getElementById("form-dept").value = slot.dept || "Factory";
+      document.getElementById("form-dept").value = normalizeDeptValue(slot.dept);
       document.getElementById("form-nationality").value = slot.nationality || "";
       document.getElementById("form-checkin").value = slot.checkIn || "";
-      document.getElementById("form-contact").value = slot.contact || "";
-      document.getElementById("form-remarks").value = slot.remarks || "";
+      document.getElementById("form-phone").value = slot.phone || "";
+      document.getElementById("form-notes").value = slot.notes || "";
 
       openModal("resident-modal");
     }
@@ -1283,59 +1500,37 @@
       const dept = document.getElementById("form-dept").value;
       const nationality = document.getElementById("form-nationality").value.trim();
       const checkIn = document.getElementById("form-checkin").value;
-      const contact = document.getElementById("form-contact").value.trim();
-      let remarks = document.getElementById("form-remarks").value.trim();
+      const phone = document.getElementById("form-phone").value.trim();
+      const notes = document.getElementById("form-notes").value.trim();
 
       if (!name) return;
-
-      // Auto-clean "Missing ID" remark if ID was just added
-      if (empId && remarks.toLowerCase() === "missing id") {
-        remarks = "";
-      }
 
       const targetSlot = state.slots.find(s => s.bedId === targetBedId);
       if (!targetSlot) return;
 
       if (!originalBedId) {
-        // New Check-In
         Object.assign(targetSlot, {
-          occupied: true,
-          empId,
-          name,
-          dept,
-          nationality,
-          checkIn,
-          contact,
-          remarks
+          occupied: true, empId, name, dept, nationality, checkIn, phone, notes
         });
-        addLog("Check-In", targetSlot.room, `Assigned ${name} ${empId ? `(ID: ${empId})` : '(No ID)'} to ${targetSlot.bedId} (${dept}).`);
+        addLog("Check-In", targetSlot.room, `Assigned ${name} (${nationality || 'Unspecified'}) to ${targetSlot.bedId} [${dept}].`);
         showToast(`Assigned ${name} to Room ${targetSlot.room}`);
       } else if (originalBedId === targetBedId) {
-        // In-place Edit
         Object.assign(targetSlot, {
-          occupied: true,
-          empId,
-          name,
-          dept,
-          nationality,
-          checkIn,
-          contact,
-          remarks
+          occupied: true, empId, name, dept, nationality, checkIn, phone, notes
         });
-        addLog("Edit", targetSlot.room, `Updated details for ${name} ${empId ? `(ID: ${empId})` : '(No ID)'} in ${targetSlot.bedId}.`);
+        addLog("Edit", targetSlot.room, `Updated ${name} in ${targetSlot.bedId} [${dept}, ${nationality || 'Unspecified'}].`);
         showToast(`Updated ${name}`);
       } else {
-        // Moved bed during Edit
         const oldSlot = state.slots.find(s => s.bedId === originalBedId);
         if (oldSlot) {
           Object.assign(oldSlot, {
-            occupied: false, empId: "", name: "", dept: "Factory", nationality: "", checkIn: "", contact: "", remarks: ""
+            occupied: false, empId: "", name: "", dept: "Factory (Unassigned Dept)", nationality: "", checkIn: "", phone: "", notes: ""
           });
         }
         Object.assign(targetSlot, {
-          occupied: true, empId, name, dept, nationality, checkIn, contact, remarks
+          occupied: true, empId, name, dept, nationality, checkIn, phone, notes
         });
-        addLog("Transfer", `${oldSlot ? oldSlot.room : '?'} → ${targetSlot.room}`, `Moved ${name} from ${originalBedId} to ${targetBedId}.`);
+        addLog("Transfer", `${oldSlot ? oldSlot.room : '?'} → ${targetSlot.room}`, `Moved ${name} from ${originalBedId} to ${targetSlot.bedId}.`);
         showToast(`Moved ${name} to Room ${targetSlot.room}`);
       }
 
@@ -1355,8 +1550,8 @@
       }
 
       document.getElementById("transfer-source-bed-id").value = slot.bedId;
-      document.getElementById("transfer-resident-info").textContent = `${slot.name} ${slot.empId ? `(ID: ${slot.empId})` : '(Missing ID)'}`;
-      document.getElementById("transfer-current-location").textContent = `Currently in Room ${String(slot.room).padStart(2, '0')} — Bed ${slot.bedNum} (${slot.dept})`;
+      document.getElementById("transfer-resident-info").textContent = `${slot.name} ${slot.empId ? `(ID: ${slot.empId})` : ''}`;
+      document.getElementById("transfer-current-location").textContent = `Currently in Room ${String(slot.room).padStart(2, '0')} — Bed ${slot.bedNum} (${normalizeDeptValue(slot.dept)} • ${slot.nationality || 'Unspecified'})`;
 
       const select = document.getElementById("transfer-target-bed");
       select.innerHTML = vacantSlots.map(s =>
@@ -1377,7 +1572,6 @@
       const targetSlot = state.slots.find(s => s.bedId === targetId);
       if (!sourceSlot || !targetSlot) return;
 
-      // Copy resident data to destination
       Object.assign(targetSlot, {
         occupied: true,
         empId: sourceSlot.empId,
@@ -1385,13 +1579,12 @@
         dept: sourceSlot.dept,
         nationality: sourceSlot.nationality,
         checkIn: sourceSlot.checkIn,
-        contact: sourceSlot.contact,
-        remarks: sourceSlot.remarks
+        phone: sourceSlot.phone,
+        notes: sourceSlot.notes
       });
 
-      // Clear source slot
       Object.assign(sourceSlot, {
-        occupied: false, empId: "", name: "", dept: "Factory", nationality: "", checkIn: "", contact: "", remarks: ""
+        occupied: false, empId: "", name: "", dept: "Factory (Unassigned Dept)", nationality: "", checkIn: "", phone: "", notes: ""
       });
 
       addLog(
@@ -1428,14 +1621,7 @@
       const roomNum = slot.room;
 
       Object.assign(slot, {
-        occupied: false,
-        empId: "",
-        name: "",
-        dept: "Factory",
-        nationality: "",
-        checkIn: "",
-        contact: "",
-        remarks: ""
+        occupied: false, empId: "", name: "", dept: "Factory (Unassigned Dept)", nationality: "", checkIn: "", phone: "", notes: ""
       });
 
       addLog("Check-Out", roomNum, `Checked out ${departingName} ${departingId ? `(ID: ${departingId})` : ''} from ${bedId} (${reason}).`);
@@ -1446,7 +1632,7 @@
     }
 
     // =========================================================================
-    // 9. ROOM CAPACITY MANAGEMENT
+    // 9. ROOM CAPACITY MANAGEMENT (1–6 BEDS)
     // =========================================================================
     function openAddRoomModal() {
       const container = document.getElementById("capacity-list");
@@ -1495,20 +1681,18 @@
           occupied: false,
           empId: "",
           name: "",
-          dept: "Factory",
+          dept: "Factory (Unassigned Dept)",
           nationality: "",
           checkIn: "",
-          contact: "",
-          remarks: ""
+          phone: "",
+          notes: ""
         });
         addLog("Edit", roomNum, `Increased Room ${roomNum} capacity to ${newCap} beds.`);
       } else {
-        // Remove last vacant bed
         const vacantBeds = roomBeds.filter(b => !b.occupied);
         if (vacantBeds.length === 0) return;
         const toRemove = vacantBeds[vacantBeds.length - 1];
         state.slots = state.slots.filter(s => s.bedId !== toRemove.bedId);
-        // Re-number remaining beds in that room cleanly
         const remaining = state.slots.filter(s => s.room === roomNum).sort((a, b) => a.bedNum - b.bedNum);
         remaining.forEach((b, idx) => {
           b.bedNum = idx + 1;
@@ -1517,7 +1701,6 @@
         addLog("Edit", roomNum, `Reduced Room ${roomNum} capacity to ${newCap} beds.`);
       }
 
-      // Sort all slots by room then bedNum
       state.slots.sort((a, b) => (a.room - b.room) || (a.bedNum - b.bedNum));
       saveState();
       openAddRoomModal();
@@ -1525,7 +1708,7 @@
     }
 
     // =========================================================================
-    // 10. EXPORT TO CSV / EXCEL & RESET
+    // 10. EXPORT CSV / EXCEL, EXPORT/IMPORT JSON & RESET
     // =========================================================================
     function exportToCSV() {
       const headers = [
@@ -1538,8 +1721,8 @@
         "Department / Unit",
         "Nationality",
         "Check-In Date",
-        "Mobile / Iqama",
-        "Remarks"
+        "Mobile / Phone",
+        "Notes"
       ];
 
       const rows = state.slots.map(s => [
@@ -1549,11 +1732,11 @@
         s.occupied ? "Occupied" : "Vacant",
         s.empId || "",
         s.name || "",
-        s.occupied ? s.dept : "",
+        s.occupied ? normalizeDeptValue(s.dept) : "",
         s.nationality || "",
         s.checkIn || "",
-        s.contact || "",
-        s.remarks || ""
+        s.phone || "",
+        s.notes || ""
       ]);
 
       const csvContent = "\uFEFF" + [
@@ -1572,7 +1755,66 @@
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
 
-      showToast("Downloaded updated accommodation tracker (.csv)");
+      showToast("Downloaded updated CSV / Excel file");
+    }
+
+    function exportJSONBackup() {
+      const payload = {
+        app: "Ewaa Factory Accommodation Tracker",
+        storageKey: STORAGE_KEY_V4,
+        exportedAt: new Date().toISOString(),
+        slots: state.slots,
+        logs: state.logs
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const dateStr = new Date().toISOString().split("T")[0];
+      link.href = url;
+      link.download = `Ewaa_Accommodation_Backup_${dateStr}.json`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast("Downloaded JSON backup");
+    }
+
+    function triggerImportJSON() {
+      document.getElementById("json-import-input").click();
+    }
+
+    function handleImportJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || !Array.isArray(parsed.slots) || parsed.slots.length === 0) {
+            showToast("Invalid JSON backup file.", "amber");
+            return;
+          }
+          parsed.slots.forEach(s => {
+            s.dept = normalizeDeptValue(s.dept);
+            s.nationality = (s.nationality || "").trim();
+          });
+          state.slots = parsed.slots;
+          state.logs = Array.isArray(parsed.logs) ? parsed.logs : [];
+          addLog("System", "All", `Imported backup from ${file.name}.`);
+          saveState();
+          clearFilters();
+          showToast("Restored data from JSON backup");
+        } catch (err) {
+          console.error(err);
+          showToast("Failed to parse JSON file.", "amber");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
     }
 
     function confirmResetData() {
@@ -1580,26 +1822,32 @@
     }
 
     function executeResetData() {
-      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(STORAGE_KEY_V4);
       state = buildInitialState();
       saveState();
       closeModal("reset-modal");
       clearFilters();
-      showToast("Restored original 33 rooms & 87 residents from Excel");
+      showToast("Reset to imported 33-room dataset");
     }
 
     // =========================================================================
     // 11. UI HELPERS
     // =========================================================================
     function getDeptBadge(dept) {
+      const normalized = normalizeDeptValue(dept);
       const styles = {
-        "Factory": "bg-slate-100 text-slate-700 border-slate-200",
+        "Factory (Unassigned Dept)": "bg-amber-50 text-amber-800 border-amber-200",
+        "Production": "bg-blue-50 text-blue-700 border-blue-200",
+        "Packaging": "bg-teal-50 text-teal-700 border-teal-200",
+        "Dispatch": "bg-indigo-50 text-indigo-700 border-indigo-200",
+        "Deco": "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200",
+        "Cleaner": "bg-cyan-50 text-cyan-700 border-cyan-200",
         "Retail": "bg-purple-50 text-purple-700 border-purple-200",
         "BMD": "bg-sky-50 text-sky-700 border-sky-200",
         "Driver": "bg-orange-50 text-orange-700 border-orange-200"
       };
-      const cls = styles[dept] || styles["Factory"];
-      return `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold border ${cls}">${escapeHtml(dept)}</span>`;
+      const cls = styles[normalized] || "bg-slate-100 text-slate-700 border-slate-200";
+      return `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold border ${cls}">${escapeHtml(normalized)}</span>`;
     }
 
     function openModal(id) {
@@ -1640,6 +1888,12 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#039;");
+    }
+
+    function escapeJs(str) {
+      return String(str)
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'");
     }
 
     // Boot Application
