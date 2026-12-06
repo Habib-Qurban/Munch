@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ewaa Factory Accommodation Tracker</title>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --secondary: #0f172a;
+            --accent: #10b981;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-hover: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 36v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 6V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 1rem;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 1.25rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-card {
+            padding: 1rem;
+            background: var(--bg);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--primary-light);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .stat-value.accent {
+            color: var(--accent);
+        }
+
+        /* Search & Filter */
+        .controls {
+            max-width: 1200px;
+            margin: 1.5rem auto;
+            padding: 0 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .search-wrapper {
+            flex: 1;
+            min-width: 280px;
+            position: relative;
+        }
+
+        .search-wrapper svg {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 3rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 0.95rem;
+            background: var(--card-bg);
+            transition: all 0.2s ease;
+            color: var(--text);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.15);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.625rem 1.25rem;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .export-btn {
+            margin-left: auto;
+            padding: 0.75rem 1.5rem;
+            background: var(--accent);
+            border: none;
+            border-radius: var(--radius-sm);
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .export-btn:hover {
+            background: #059669;
+            transform: translateY(-1px);
+        }
+
+        /* Room Grid */
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem 2.5rem;
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .room-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: all 0.25s ease;
+        }
+
+        .room-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+            border-color: var(--primary-light);
+        }
+
+        .room-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .room-number {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .room-occupancy {
+            background: rgba(255,255,255,0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .room-body {
+            padding: 1.25rem;
+        }
+
+        .occupant {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            padding: 0.875rem;
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            margin-bottom: 0.75rem;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .occupant:last-child {
+            margin-bottom: 0;
+        }
+
+        .occupant:hover {
+            background: #eff6ff;
+            border-color: var(--primary-light);
+        }
+
+        .occupant-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            flex-shrink: 0;
+            box-shadow: 0 2px 4px rgba(30, 64, 175, 0.3);
+        }
+
+        .occupant-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .occupant-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .occupant-id {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .empty-slot {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.875rem;
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            border: 2px dashed var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-size: 1.25rem;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--card-bg);
+            border-top: 1px solid var(--border);
+            padding: 1.5rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .filter-group {
+                justify-content: center;
+            }
+            .export-btn {
+                margin-left: 0;
+                justify-content: center;
+            }
+            .rooms-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .room-card {
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .room-card:nth-child(1) { animation-delay: 0.05s; }
+        .room-card:nth-child(2) { animation-delay: 0.1s; }
+        .room-card:nth-child(3) { animation-delay: 0.15s; }
+        .room-card:nth-child(4) { animation-delay: 0.2s; }
+        .room-card:nth-child(5) { animation-delay: 0.25s; }
+        .room-card:nth-child(6) { animation-delay: 0.3s; }
+        .room-card:nth-child(7) { animation-delay: 0.35s; }
+        .room-card:nth-child(8) { animation-delay: 0.4s; }
+        .room-card:nth-child(9) { animation-delay: 0.45s; }
+        .room-card:nth-child(10) { animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>Ewaa Factory Accommodation</h1>
+            <p>Staff Housing Tracker & Room Management</p>
+            <span class="badge" id="lastUpdated">Last updated: Today</span>
+        </div>
+    </header>
+
+    <div class="stats-bar">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Rooms</div>
+                <div class="stat-value" id="statRooms">33</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Occupants</div>
+                <div class="stat-value accent" id="statOccupants">84</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Avg. per Room</div>
+                <div class="stat-value" id="statAvg">2.5</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Occupancy Rate</div>
+                <div class="stat-value" id="statRate">84%</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <div class="search-wrapper">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+            </svg>
+            <input type="text" class="search-input" id="searchInput" placeholder="Search by name, ID, or room number...">
+        </div>
+        <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">All Rooms</button>
+            <button class="filter-btn" data-filter="full">Full (3)</button>
+            <button class="filter-btn" data-filter="partial">Partial (2)</button>
+            <button class="filter-btn" data-filter="single">Single (1)</button>
+        </div>
+        <button class="export-btn" id="exportBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Export CSV
+        </button>
+    </div>
+
+    <main class="main">
+        <div class="rooms-grid" id="roomsGrid">
+            <!-- Rooms will be rendered here -->
+        </div>
+
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 12.517-7.5 7.423a24.008 24.008 0 0 1-10.023-7.121 23.474 23.474 0 0 1 4.656-11.26 23.49 23.49 0 0 1 13.527 0 23.474 23.474 0 0 1 4.656 11.26 24.01 24.01 0 0 1-5.15 7.198Z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+            </svg>
+            <h3>No rooms found</h3>
+            <p>Try adjusting your search or filter criteria</p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Ewaa Factory Accommodation Tracker &copy; 2026 &mdash; Data as of December 2026</p>
+    </footer>
+
+    <script>
+        // ========== DATA ==========
+        const rawData = [
+            { room: 1, occupants: [
+                { id: "3245", name: "Benjie albaracin dungog" },
+                { id: "9126", name: "Adonis JR Simbol Hipolito" },
+                { id: "9166", name: "John Louie Lacson" }
+            ]},
+            { room: 2, occupants: [
+                { id: "9140", name: "Ronnie Bryan Saboya" },
+                { id: "3243", name: "warren cantuba" }
+            ]},
+            { room: 3, occupants: [
+                { id: "20173", name: "Alvin Arceo Dungca" },
+                { id: "3250", name: "Jon Mark Morabe Aquino" },
+                { id: "9165", name: "Mark Rouie Miral" }
+            ]},
+            { room: 4, occupants: [
+                { id: "3002", name: "Moeen Ul Islam Amanullah" },
+                { id: "9202", name: "Ifad Bin Ismail" },
+                { id: "2132", name: "Luthfour Rahman Islam uddin" }
+            ]},
+            { room: 5, occupants: [
+                { id: "2833", name: "Parvez" },
+                { id: "9159", name: "Nesaar Ahmad" },
+                { id: "9216", name: "Nahid" }
+            ]},
+            { room: 6, occupants: [
+                { id: "9222", name: "Eliyas" },
+                { id: "2912", name: "MD Siam Sikder" },
+                { id: "Alameen", name: "Alameen" }
+            ]},
+            { room: 7, occupants: [
+                { id: "9085", name: "Jakaria Ahmad" },
+                { id: "9221", name: "khairul alam" },
+                { id: "9195", name: "ASHISH BISWAS" }
+            ]},
+            { room: 8, occupants: [
+                { id: "9102", name: "Rasel khan rohul amin" },
+                { id: "9160", name: "Hafju Rahman" },
+                { id: "9191", name: "Rifat Hossain Talukdar" }
+            ]},
+            { room: 9, occupants: [
+                { id: "6011", name: "Shamim" },
+                { id: "9180", name: "Ujjal Fakir" },
+                { id: "9097", name: "Ismail" }
+            ]},
+            { room: 10, occupants: [
+                { id: "9087", name: "Sahadat Hossain Mohammed Harun" },
+                { id: "3099", name: "Md zaman Miah Hafej Ahamed" }
+            ]},
+            { room: 11, occupants: [
+                { id: "9103", name: "MD Rezaul Karim" },
+                { id: "9088", name: "MD Shakhawat Hossain" },
+                { id: "9213", name: "Zahid" }
+            ]},
+            { room: 12, occupants: [
+                { id: "9143", name: "Bodra Alom Fayhan" },
+                { id: "9101", name: "Rabbi Hossain Talukdar" }
+            ]},
+            { room: 13, occupants: [
+                { id: "53049", name: "Fawsan" }
+            ]},
+            { room: 14, occupants: [
+                { id: "6022", name: "Akhtar" },
+                { id: "9062", name: "Safi Mahamad Miya" }
+            ]},
+            { room: 15, occupants: [
+                { id: "9132", name: "Khursaid Momin" },
+                { id: "9050", name: "Durga Bhadur Sunar" },
+                { id: "9134", name: "Salamat Rain" }
+            ]},
+            { room: 16, occupants: [
+                { id: "3005", name: "Helal Shirjuddin" },
+                { id: "9175", name: "Maynul Islam Rayul" },
+                { id: "9104", name: "Md Sohel Chokder" }
+            ]},
+            { room: 17, occupants: [
+                { id: "9164", name: "Jonhel Pallasigue" },
+                { id: "3131", name: "Ronaldo Llenza Ocmer" }
+            ]},
+            { room: 18, occupants: [
+                { id: "9167", name: "Edgie Tagalog Pelingon" },
+                { id: "9169", name: "Gilbert Pastiteo" }
+            ]},
+            { room: 19, occupants: [
+                { id: "9040", name: "Shah Burhanuddin Shah Toyob Ali" },
+                { id: "2163", name: "Ripun Sirazul Islam A" },
+                { id: "9182", name: "MD Siam" }
+            ]},
+            { room: 20, occupants: [
+                { id: "9176", name: "Saiful Islam" },
+                { id: "9070", name: "Mohammad Jahangir Alam" },
+                { id: "9145", name: "Md Sahin Mia" }
+            ]},
+            { room: 21, occupants: [
+                { id: "9206", name: "Habibur Rahman" },
+                { id: "9198", name: "Mehedi Hasan Riyaz" },
+                { id: "9124", name: "Shujon Miah" }
+            ]},
+            { room: 22, occupants: [
+                { id: "6025", name: "Babul" },
+                { id: "9181", name: "Asif Md Kurshid" },
+                { id: "9178", name: "Kamrul Hassan" }
+            ]},
+            { room: 23, occupants: [
+                { id: "9051", name: "Zahoor Ali Kamal Zai" },
+                { id: "6077", name: "Jahanzaib" },
+                { id: "9142", name: "Mohmmed Awias Gull" }
+            ]},
+            { room: 24, occupants: [
+                { id: "6028", name: "Kalam Driver" },
+                { id: "9155", name: "Nur Nobi Karimul Hoqe" },
+                { id: "9156", name: "Md Saleh" }
+            ]},
+            { room: 25, occupants: [
+                { id: "53051", name: "Roderick" },
+                { id: "9170", name: "Jeffrey" }
+            ]},
+            { room: 26, occupants: [
+                { id: "9044", name: "Mohammad Zeyarur Rehman" },
+                { id: "9107", name: "Mohammad Kurban Ansari" },
+                { id: "9172", name: "Ishteyaque Ahmed" }
+            ]},
+            { room: 27, occupants: [
+                { id: "3244", name: "Arman Hossain" },
+                { id: "9208", name: "Masud Ahmed" },
+                { id: "9210", name: "MD Saleh Ahmed" }
+            ]},
+            { room: 28, occupants: [
+                { id: "3122", name: "Md Majim Kawadi" },
+                { id: "9099", name: "Mohammad Jasim" }
+            ]},
+            { room: 29, occupants: [
+                { id: "9030", name: "Dsuza Augustine Innius" },
+                { id: "9105", name: "Abu Talib Abdulsattar" }
+            ]},
+            { room: 30, occupants: [
+                { id: "6037", name: "Muhammed Hajira Beevi Sainuddn" },
+                { id: "9194", name: "Yahya" }
+            ]},
+            { room: 31, occupants: [
+                { id: "9163", name: "Md Rizwan Ansari" },
+                { id: "9100", name: "Mahibul Ansari" }
+            ]},
+            { room: 32, occupants: [
+                { id: "Lateef", name: "Lateef driver" },
+                { id: "Junaid", name: "Junaid" }
+            ]},
+            { room: 33, occupants: [
+                { id: "3112", name: "Badrey alam Gulamuddin" },
+                { id: "53018", name: "Sarfaraz Ali Shoukat Ali" }
+            ]}
+        ];
+
+        // ========== STATE ==========
+        let currentFilter = 'all';
+        let searchQuery = '';
+
+        // ========== UTILITIES ==========
+        function getInitials(name) {
+            return name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+        }
+
+        function formatName(name) {
+            // Proper case for names
+            return name.split(' ').map(w =>
+                w.length > 2 ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : w.toUpperCase()
+            ).join(' ');
+        }
+
+        function filterRooms(rooms) {
+            return rooms.filter(room => {
+                // Filter by occupancy
+                if (currentFilter === 'full' && room.occupants.length !== 3) return false;
+                if (currentFilter === 'partial' && room.occupants.length !== 2) return false;
+                if (currentFilter === 'single' && room.occupants.length !== 1) return false;
+
+                // Search filter
+                if (searchQuery) {
+                    const query = searchQuery.toLowerCase();
+                    const roomMatch = room.room.toString().includes(query);
+                    const occupantMatch = room.occupants.some(o =>
+                        o.name.toLowerCase().includes(query) ||
+                        o.id.toLowerCase().includes(query)
+                    );
+                    if (!roomMatch && !occupantMatch) return false;
+                }
+                return true;
+            });
+        }
+
+        function updateStats(rooms) {
+            const filtered = filterRooms(rooms);
+            const totalRooms = filtered.length;
+            const totalOccupants = filtered.reduce((sum, r) => sum + r.occupants.length, 0);
+            const avg = totalRooms > 0 ? (totalOccupants / totalRooms).toFixed(1) : 0;
+            const maxCapacity = totalRooms * 3;
+            const rate = maxCapacity > 0 ? Math.round((totalOccupants / maxCapacity) * 100) : 0;
+
+            document.getElementById('statRooms').textContent = totalRooms;
+            document.getElementById('statOccupants').textContent = totalOccupants;
+            document.getElementById('statAvg').textContent = avg;
+            document.getElementById('statRate').textContent = rate + '%';
+        }
+
+        function renderRooms(rooms) {
+            const grid = document.getElementById('roomsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const filtered = filterRooms(rooms);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            grid.innerHTML = filtered.map((room, index) => `
+                <article class="room-card" style="animation-delay: ${index * 0.05}s">
+                    <div class="room-header">
+                        <span class="room-number">Room ${room.room}</span>
+                        <span class="room-occupancy">${room.occupants.length} / 3</span>
+                    </div>
+                    <div class="room-body">
+                        ${room.occupants.map(occ => `
+                            <div class="occupant">
+                                <div class="occupant-avatar">${getInitials(occ.name)}</div>
+                                <div class="occupant-info">
+                                    <div class="occupant-name">${formatName(occ.name)}</div>
+                                    <div class="occupant-id">ID: ${occ.id}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                        ${room.occupants.length < 3 ? `
+                            <div class="empty-slot">Empty bed available</div>
+                        `.repeat(3 - room.occupants.length) : ''}
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function exportCSV() {
+            const filtered = filterRooms(rawData);
+            const rows = [['Room', 'Occupant ID', 'Occupant Name']];
+
+            filtered.forEach(room => {
+                room.occupants.forEach(occ => {
+                    rows.push([room.room, occ.id, formatName(occ.name)]);
+                });
+                // Add empty slots
+                for (let i = room.occupants.length; i < 3; i++) {
+                    rows.push([room.room, '', '(Empty)']);
+                }
+            });
+
+            const csv = rows.map(r => r.map(c => `"${c}"`).join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `ewaa-accommodation-${new Date().toISOString().split('T')[0]}.csv`;
+            link.click();
+        }
+
+        // ========== EVENT LISTENERS ==========
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim();
+            renderRooms(rawData);
+            updateStats(rawData);
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderRooms(rawData);
+                updateStats(rawData);
+            });
+        });
+
+        document.getElementById('exportBtn').addEventListener('click', exportCSV);
+
+        // ========== INIT ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            renderRooms(rawData);
+            updateStats(rawData);
+            document.getElementById('lastUpdated').textContent =
+                `Last updated: ${new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}`;
+        });
+    </script>
+</body>
+</html>
