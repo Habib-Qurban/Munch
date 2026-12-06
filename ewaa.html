@@ -262,19 +262,19 @@
     <section aria-label="Headcount Summary and Quick Filters" class="bg-white rounded-xl border border-slate-200/90 p-4 shadow-2xs space-y-3 print-shadow-none">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
         <div class="flex items-center gap-2 flex-wrap">
-          <span id="total-factory-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs tabular-nums">
+          <button id="total-factory-badge" type="button" onclick="filterByGroup('FACTORY')" title="Filter Resident Directory by Factory departments" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-xs transition cursor-pointer tabular-nums">
             Total Factory: 82 Staff
-          </span>
-          <span id="total-retail-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs tabular-nums">
+          </button>
+          <button id="total-retail-badge" type="button" onclick="filterByGroup('Retail')" title="Filter Resident Directory by Retail" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-xs transition cursor-pointer tabular-nums">
             Total Retail: 3 Staff
-          </span>
-          <span id="total-bmd-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs tabular-nums">
+          </button>
+          <button id="total-bmd-badge" type="button" onclick="filterByGroup('BMD')" title="Filter Resident Directory by BMD" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-xs transition cursor-pointer tabular-nums">
             Total BMD: 2 Staff
-          </span>
-          <span id="total-outside-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-teal-600 text-white shadow-xs tabular-nums">
+          </button>
+          <button id="total-outside-badge" type="button" onclick="filterByGroup('OUTSIDE')" title="View staff living outside camp" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-teal-600 text-white hover:bg-teal-700 shadow-xs transition cursor-pointer tabular-nums">
             Living Outside: 0 Staff
-          </span>
-          <span class="text-xs text-slate-500">Click any department or nationality pill to filter</span>
+          </button>
+          <span class="text-xs text-slate-500">Click any badge or pill to view in Resident Directory</span>
         </div>
         <button id="clear-pills-btn" type="button" onclick="resetAllFilters()" class="hidden self-start md:self-auto text-xs font-semibold text-indigo-600 hover:text-indigo-800 underline cursor-pointer no-print">
           Reset Active Filters
@@ -296,14 +296,14 @@
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 no-print">
         <!-- 4 Tabs -->
         <div class="inline-flex flex-wrap rounded-xl bg-slate-200/80 p-1 self-start" role="tablist" aria-label="Accommodation Views">
-          <button id="tab-matrix" type="button" role="tab" aria-selected="true" onclick="switchTab('matrix')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-indigo-700 shadow-2xs transition cursor-pointer">
+          <button id="tab-matrix" type="button" role="tab" aria-selected="true" onclick="switchTab('matrix')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-indigo-700 shadow-2xs transition cursor-pointer flex items-center gap-1.5">
             Room Matrix
           </button>
           <button id="tab-outside" type="button" role="tab" aria-selected="false" onclick="switchTab('outside')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-1.5">
             <span>Outside Staff</span>
             <span id="outside-badge-count" class="px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800 tabular-nums">0</span>
           </button>
-          <button id="tab-directory" type="button" role="tab" aria-selected="false" onclick="switchTab('directory')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+          <button id="tab-directory" type="button" role="tab" aria-selected="false" onclick="switchTab('directory')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-1.5">
             Resident Directory
           </button>
           <button id="tab-logs" type="button" role="tab" aria-selected="false" onclick="switchTab('logs')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-1.5">
@@ -319,139 +319,138 @@
             <svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
           </div>
 
-          <select id="filter-dept" onchange="renderActiveTab()" aria-label="Filter by Department" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <select id="filter-dept" onchange="renderActiveTab()" aria-label="Filter by Department" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
             <option value="ALL">All Departments</option>
+            <option value="FACTORY">All Factory Depts</option>
             <option value="Production">Production</option>
             <option value="Packaging">Packaging</option>
             <option value="Dispatch">Dispatch</option>
             <option value="Deco">Deco</option>
             <option value="Cleaner">Cleaner</option>
-            <option value="WH">WH</option>
             <option value="Driver">Driver</option>
+            <option value="WH">WH</option>
             <option value="Retail">Retail</option>
             <option value="BMD">BMD</option>
           </select>
 
-          <select id="filter-nationality" onchange="renderActiveTab()" aria-label="Filter by Nationality" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <select id="filter-nationality" onchange="renderActiveTab()" aria-label="Filter by Nationality" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
             <option value="ALL">All Nationalities</option>
           </select>
 
-          <select id="filter-status" onchange="renderActiveTab()" aria-label="Filter by Occupancy Status" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-            <option value="ALL">All Statuses</option>
-            <option value="HAS_VACANCY">Has Vacant Bed</option>
+          <select id="filter-status" onchange="renderActiveTab()" aria-label="Filter by Occupancy Status" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+            <option value="ALL">All Beds &amp; Rooms</option>
+            <option value="HAS_VACANCY">Rooms with Vacancy</option>
+            <option value="FULL">Full Rooms</option>
             <option value="VACANT">Vacant Beds Only</option>
             <option value="OCCUPIED">Occupied Beds Only</option>
-            <option value="FULL">Full Rooms Only</option>
           </select>
         </div>
       </div>
 
-      <!-- TAB 1: ROOM MATRIX -->
-      <div id="panel-matrix" class="space-y-4">
+      <!-- Panel 1: Room Matrix -->
+      <div id="panel-matrix" role="tabpanel" aria-labelledby="tab-matrix">
         <div id="room-matrix-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
       </div>
 
-      <!-- TAB: OUTSIDE / OFF-CAMP STAFF -->
-      <div id="panel-outside" class="hidden space-y-4">
+      <!-- Panel 2: Outside Staff -->
+      <div id="panel-outside" role="tabpanel" aria-labelledby="tab-outside" class="hidden space-y-3">
         <div class="bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden print-shadow-none">
-          <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/60">
+          <div class="px-4 py-3 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50/60">
             <div>
-              <h2 class="text-sm font-bold text-slate-900">Factory Staff Living Outside Camp</h2>
-              <p class="text-xs text-slate-500">Tracked separately from camp bed capacity; included in department headcounts</p>
+              <h2 class="text-sm font-bold text-slate-900">Outside / Off-Camp Factory Staff</h2>
+              <p class="text-xs text-slate-500">Tracked separately from the 99 camp bed slots while included in department totals and exports.</p>
             </div>
-            <button type="button" onclick="openExternalModal(null)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-600 text-white hover:bg-teal-700 transition cursor-pointer no-print">
+            <button type="button" onclick="openExternalModal(null)" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-600 text-white hover:bg-teal-700 transition cursor-pointer no-print">
               + Add Outside Staff
             </button>
           </div>
           <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
-              <thead class="bg-slate-50 text-slate-600 text-xs font-semibold uppercase tracking-wider">
+            <table class="min-w-full divide-y divide-slate-200 text-left">
+              <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 <tr>
-                  <th class="px-3.5 py-3 text-left">Employee ID</th>
-                  <th class="px-3.5 py-3 text-left">Staff Name</th>
-                  <th class="px-3.5 py-3 text-left">Department</th>
-                  <th class="px-3.5 py-3 text-left">Nationality</th>
-                  <th class="px-3.5 py-3 text-left">Housing / District</th>
-                  <th class="px-3.5 py-3 text-left">Phone</th>
-                  <th class="px-3.5 py-3 text-left">Notes</th>
-                  <th class="px-3.5 py-3 text-right no-print">Actions</th>
+                  <th class="px-3.5 py-2.5">Emp ID</th>
+                  <th class="px-3.5 py-2.5">Full Name</th>
+                  <th class="px-3.5 py-2.5">Department</th>
+                  <th class="px-3.5 py-2.5">Nationality</th>
+                  <th class="px-3.5 py-2.5">Housing / Area</th>
+                  <th class="px-3.5 py-2.5">Phone</th>
+                  <th class="px-3.5 py-2.5">Notes</th>
+                  <th class="px-3.5 py-2.5 text-right no-print">Actions</th>
                 </tr>
               </thead>
-              <tbody id="outside-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+              <tbody id="outside-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- TAB 2: RESIDENT DIRECTORY (NO BED ID COLUMN) -->
-      <div id="panel-directory" class="hidden">
+      <!-- Panel 3: Resident Directory (No Bed ID column) -->
+      <div id="panel-directory" role="tabpanel" aria-labelledby="tab-directory" class="hidden">
         <div class="bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden print-shadow-none">
-          <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/60">
-            <div class="text-xs font-semibold text-slate-600 tabular-nums">
-              Showing <span id="directory-count" class="text-slate-900 font-bold">99</span> bed slots
+          <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2 bg-slate-50/60">
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm font-bold text-slate-900">Resident Directory</h2>
+              <span id="directory-count" class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 tabular-nums">0</span>
             </div>
-            <button type="button" onclick="openAssignModal(null)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition cursor-pointer no-print">
-              + Assign to Open Bed
-            </button>
+            <span class="text-xs text-slate-500">Inline department &amp; nationality selectors update live</span>
           </div>
           <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
-              <thead class="bg-slate-50 text-slate-600 text-xs font-semibold uppercase tracking-wider">
+            <table class="min-w-full divide-y divide-slate-200 text-left">
+              <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 <tr>
-                  <th class="px-3.5 py-3 text-left">Room</th>
-                  <th class="px-3.5 py-3 text-left">Bed</th>
-                  <th class="px-3.5 py-3 text-left">Status</th>
-                  <th class="px-3.5 py-3 text-left">Employee ID</th>
-                  <th class="px-3.5 py-3 text-left">Resident Name</th>
-                  <th class="px-3.5 py-3 text-left">Department</th>
-                  <th class="px-3.5 py-3 text-left">Nationality</th>
-                  <th class="px-3.5 py-3 text-left">Check-In</th>
-                  <th class="px-3.5 py-3 text-left">Phone</th>
-                  <th class="px-3.5 py-3 text-left">Notes</th>
-                  <th class="px-3.5 py-3 text-right no-print">Actions</th>
+                  <th class="px-3.5 py-2.5">Room</th>
+                  <th class="px-3.5 py-2.5">Bed</th>
+                  <th class="px-3.5 py-2.5">Status</th>
+                  <th class="px-3.5 py-2.5">Employee ID</th>
+                  <th class="px-3.5 py-2.5">Resident Name</th>
+                  <th class="px-3.5 py-2.5">Department</th>
+                  <th class="px-3.5 py-2.5">Nationality</th>
+                  <th class="px-3.5 py-2.5">Check-In</th>
+                  <th class="px-3.5 py-2.5">Phone</th>
+                  <th class="px-3.5 py-2.5">Notes</th>
+                  <th class="px-3.5 py-2.5 text-right no-print">Actions</th>
                 </tr>
               </thead>
-              <tbody id="directory-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+              <tbody id="directory-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- TAB 3: ACTIVITY LOG -->
-      <div id="panel-logs" class="hidden space-y-4">
-        <div class="bg-white rounded-xl border border-slate-200/90 p-4 shadow-2xs no-print">
-          <h2 class="text-sm font-bold text-slate-900 mb-3">Add Camp Operation or Facility Note</h2>
-          <form id="manual-log-form" onsubmit="handleAddManualLog(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+      <!-- Panel 4: Activity Log -->
+      <div id="panel-logs" role="tabpanel" aria-labelledby="tab-logs" class="hidden space-y-4">
+        <div class="bg-white rounded-xl border border-slate-200/90 p-4 shadow-2xs print-shadow-none no-print">
+          <form onsubmit="handleAddManualLog(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
             <div class="sm:col-span-3">
-              <label for="log-category" class="sr-only">Category</label>
-              <select id="log-category" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <label for="log-category" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Category</label>
+              <select id="log-category" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="Camp Note">Camp Note</option>
                 <option value="Maintenance">Maintenance</option>
                 <option value="Utility">Utility</option>
                 <option value="Inspection">Inspection</option>
-                <option value="Camp Note">Camp Note</option>
               </select>
             </div>
             <div class="sm:col-span-2">
-              <label for="log-room" class="sr-only">Room Number</label>
-              <input id="log-room" type="text" placeholder="Room (e.g. 12)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <label for="log-room" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Room (Optional)</label>
+              <input id="log-room" type="text" placeholder="e.g. 12 or All" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
             <div class="sm:col-span-5">
-              <label for="log-note" class="sr-only">Note details</label>
-              <input id="log-note" type="text" required placeholder="Describe maintenance, utility, inspection, or camp note..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <label for="log-note" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Log Entry</label>
+              <input id="log-note" type="text" required placeholder="Write maintenance, inspection, or camp note..." class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
-            <div class="sm:col-span-2">
-              <button type="submit" class="w-full px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition cursor-pointer">
-                Add Log
+            <div class="sm:col-span-2 flex items-end">
+              <button type="submit" class="w-full px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition cursor-pointer">
+                Add Note
               </button>
             </div>
           </form>
         </div>
 
         <div class="bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden print-shadow-none">
-          <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
-            <h2 class="text-sm font-bold text-slate-900">Movement &amp; Operations Audit Trail</h2>
+          <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2 bg-slate-50/60">
+            <h2 class="text-sm font-bold text-slate-900">Movement &amp; Camp Activity Log</h2>
             <button type="button" onclick="clearActivityLogs()" class="text-xs font-semibold text-rose-600 hover:text-rose-800 cursor-pointer no-print">
-              Clear Log History
+              Clear Log
             </button>
           </div>
           <div id="activity-log-list" class="divide-y divide-slate-100"></div>
@@ -460,90 +459,84 @@
     </section>
   </main>
 
-  <!-- MODAL: ASSIGN / EDIT RESIDENT -->
-  <div id="resident-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-2xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="resident-modal-title">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden my-auto">
-      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between shrink-0">
-        <h2 id="resident-modal-title" class="text-base font-bold text-slate-900">Assign Resident</h2>
-        <button type="button" onclick="closeModal('resident-modal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none px-1 cursor-pointer">&times;</button>
+  <!-- Modal 1: Assign / Edit Resident -->
+  <div id="resident-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-2xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="resident-modal-title">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+        <h2 id="resident-modal-title" class="text-base font-bold text-slate-900">Assign Resident to Vacant Bed</h2>
+        <button type="button" onclick="closeModal('resident-modal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none px-1 cursor-pointer" aria-label="Close modal">&times;</button>
       </div>
-      <form id="resident-form" onsubmit="handleSaveResident(event)" class="p-4 sm:p-5 space-y-3 text-xs sm:text-sm overflow-y-auto flex-1">
-        <input type="hidden" id="resident-edit-slot-key" />
 
+      <form id="resident-form" onsubmit="handleSaveResident(event)" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+        <input id="resident-edit-slot-key" type="hidden" />
+
+        <!-- Clickable Vacant Beds Quick Picker -->
         <div id="vacant-quick-picker-wrap" class="space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="block text-xs font-semibold text-emerald-800">Available Vacant Beds (Click to select)</span>
-            <span id="vacant-quick-picker-count" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full tabular-nums">0 vacant</span>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-700">Available Vacant Beds (Click to select)</span>
+            <span id="vacant-quick-picker-count" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums">12 vacant</span>
           </div>
-          <div id="vacant-quick-picker-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-28 overflow-y-auto p-2 rounded-xl bg-emerald-50/50 border border-emerald-200/80"></div>
+          <div id="vacant-quick-picker-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-28 overflow-y-auto p-2 rounded-xl border border-emerald-200/80 bg-emerald-50/30"></div>
         </div>
 
         <div>
           <label for="resident-slot-select" class="block text-xs font-semibold text-slate-700 mb-1">Room &amp; Bed Slot</label>
-          <select id="resident-slot-select" onchange="syncVacantPickerSelection()" required class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          <select id="resident-slot-select" onchange="syncVacantPickerSelection()" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="resident-emp-id" class="block text-xs font-semibold text-slate-700 mb-1">Employee ID</label>
-            <input id="resident-emp-id" type="text" placeholder="e.g. 9250" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="resident-emp-id" type="text" placeholder="e.g. 9250" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
-          <div class="sm:col-span-2">
+          <div>
             <label for="resident-name" class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
-            <input id="resident-name" type="text" required placeholder="Resident full name" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="resident-name" type="text" required placeholder="Resident full name" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="resident-dept" class="block text-xs font-semibold text-slate-700 mb-1">Department</label>
-            <select id="resident-dept" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <select id="resident-dept" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="Production">Production</option>
               <option value="Packaging">Packaging</option>
               <option value="Dispatch">Dispatch</option>
               <option value="Deco">Deco</option>
               <option value="Cleaner">Cleaner</option>
-              <option value="WH">WH</option>
               <option value="Driver">Driver</option>
+              <option value="WH">WH</option>
               <option value="Retail">Retail</option>
               <option value="BMD">BMD</option>
             </select>
           </div>
           <div>
             <label for="resident-nationality" class="block text-xs font-semibold text-slate-700 mb-1">Nationality</label>
-            <input id="resident-nationality" list="nationality-suggestions" type="text" placeholder="e.g. Bangladeshi" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            <datalist id="nationality-suggestions">
-              <option value="Bangladeshi"></option>
-              <option value="Filipino"></option>
-              <option value="Indian"></option>
-              <option value="Pakistani"></option>
-              <option value="Nepali"></option>
-              <option value="Sri Lankan"></option>
-            </datalist>
+            <input id="resident-nationality" type="text" list="nationality-suggestions" placeholder="e.g. Bangladeshi" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="resident-checkin" class="block text-xs font-semibold text-slate-700 mb-1">Check-In Date</label>
-            <input id="resident-checkin" type="date" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="resident-checkin" type="date" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
           <div>
             <label for="resident-phone" class="block text-xs font-semibold text-slate-700 mb-1">Phone</label>
-            <input id="resident-phone" type="text" placeholder="05XXXXXXXX" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="resident-phone" type="text" placeholder="05XXXXXXXX" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
         </div>
 
         <div>
           <label for="resident-notes" class="block text-xs font-semibold text-slate-700 mb-1">Notes</label>
-          <input id="resident-notes" type="text" placeholder="Optional remarks" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="resident-notes" type="text" placeholder="Optional remarks" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
 
-        <div class="pt-3 flex items-center justify-end gap-2 border-t border-slate-100 sticky bottom-0 bg-white">
-          <button type="button" onclick="closeModal('resident-modal')" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeModal('resident-modal')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
             Cancel
           </button>
-          <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition cursor-pointer">
+          <button type="submit" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition cursor-pointer">
             Save Resident
           </button>
         </div>
@@ -551,69 +544,70 @@
     </div>
   </div>
 
-  <!-- MODAL: ADD / EDIT EXTERNAL (LIVING OUTSIDE) STAFF -->
-  <div id="external-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-2xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="external-modal-title">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full overflow-hidden my-auto">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+  <!-- Modal 2: Add / Edit Outside Staff -->
+  <div id="external-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-2xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="external-modal-title">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
         <h2 id="external-modal-title" class="text-base font-bold text-slate-900">Add Outside Staff</h2>
-        <button type="button" onclick="closeModal('external-modal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none px-1 cursor-pointer">&times;</button>
+        <button type="button" onclick="closeModal('external-modal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none px-1 cursor-pointer" aria-label="Close modal">&times;</button>
       </div>
-      <form id="external-form" onsubmit="handleSaveExternalStaff(event)" class="p-5 space-y-3.5 text-xs sm:text-sm">
-        <input type="hidden" id="external-edit-id" />
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <form onsubmit="handleSaveExternalStaff(event)" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+        <input id="external-edit-id" type="hidden" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="external-emp-id" class="block text-xs font-semibold text-slate-700 mb-1">Employee ID</label>
-            <input id="external-emp-id" type="text" placeholder="e.g. 9301" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <input id="external-emp-id" type="text" placeholder="e.g. 9301" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
           </div>
-          <div class="sm:col-span-2">
+          <div>
             <label for="external-name" class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
-            <input id="external-name" type="text" required placeholder="Staff full name" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <input id="external-name" type="text" required placeholder="Staff full name" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="external-dept" class="block text-xs font-semibold text-slate-700 mb-1">Department</label>
-            <select id="external-dept" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <select id="external-dept" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500">
               <option value="Production">Production</option>
               <option value="Packaging">Packaging</option>
               <option value="Dispatch">Dispatch</option>
               <option value="Deco">Deco</option>
               <option value="Cleaner">Cleaner</option>
-              <option value="WH">WH</option>
               <option value="Driver">Driver</option>
+              <option value="WH">WH</option>
               <option value="Retail">Retail</option>
               <option value="BMD">BMD</option>
             </select>
           </div>
           <div>
             <label for="external-nationality" class="block text-xs font-semibold text-slate-700 mb-1">Nationality</label>
-            <input id="external-nationality" list="nationality-suggestions" type="text" placeholder="e.g. Bangladeshi" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <input id="external-nationality" type="text" list="nationality-suggestions" placeholder="e.g. Bangladeshi" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="external-housing" class="block text-xs font-semibold text-slate-700 mb-1">Housing / District</label>
-            <input id="external-housing" type="text" placeholder="e.g. Al-Safa, Jeddah / Own Housing" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <label for="external-housing" class="block text-xs font-semibold text-slate-700 mb-1">Housing / Area</label>
+            <input id="external-housing" type="text" placeholder="e.g. Al-Safa, Jeddah" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
           </div>
           <div>
             <label for="external-phone" class="block text-xs font-semibold text-slate-700 mb-1">Phone</label>
-            <input id="external-phone" type="text" placeholder="05XXXXXXXX" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <input id="external-phone" type="text" placeholder="05XXXXXXXX" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
           </div>
         </div>
 
         <div>
           <label for="external-notes" class="block text-xs font-semibold text-slate-700 mb-1">Notes</label>
-          <input id="external-notes" type="text" placeholder="Optional remarks" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <input id="external-notes" type="text" placeholder="Optional remarks" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
         </div>
 
-        <div class="pt-3 flex items-center justify-end gap-2 border-t border-slate-100">
-          <button type="button" onclick="closeModal('external-modal')" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeModal('external-modal')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
             Cancel
           </button>
-          <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold bg-teal-600 text-white hover:bg-teal-700 transition cursor-pointer">
+          <button type="submit" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-teal-600 text-white hover:bg-teal-700 transition cursor-pointer">
             Save Outside Staff
           </button>
         </div>
@@ -621,32 +615,36 @@
     </div>
   </div>
 
-  <!-- MODAL: TRANSFER RESIDENT -->
-  <div id="transfer-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-2xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="transfer-modal-title">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full overflow-hidden">
+  <!-- Modal 3: Transfer Bed -->
+  <div id="transfer-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-2xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="transfer-modal-title">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-        <h2 id="transfer-modal-title" class="text-base font-bold text-slate-900">Transfer Resident</h2>
-        <button type="button" onclick="closeModal('transfer-modal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none px-1 cursor-pointer">&times;</button>
+        <h2 id="transfer-modal-title" class="text-base font-bold text-slate-900">Transfer Resident Bed</h2>
+        <button type="button" onclick="closeModal('transfer-modal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none px-1 cursor-pointer" aria-label="Close modal">&times;</button>
       </div>
-      <form id="transfer-form" onsubmit="handleTransferResident(event)" class="p-5 space-y-3.5 text-xs sm:text-sm">
-        <input type="hidden" id="transfer-source-key" />
+
+      <form onsubmit="handleTransferResident(event)" class="p-5 space-y-3.5">
+        <input id="transfer-source-key" type="hidden" />
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-          <div id="transfer-resident-summary" class="font-bold text-slate-900"></div>
-          <div id="transfer-current-bed" class="text-xs text-slate-500 mt-0.5"></div>
+          <div id="transfer-resident-summary" class="text-sm font-bold text-slate-900"></div>
+          <div id="transfer-current-bed" class="text-xs text-slate-600 mt-0.5"></div>
         </div>
+
         <div>
           <label for="transfer-target-select" class="block text-xs font-semibold text-slate-700 mb-1">Destination Vacant Bed</label>
-          <select id="transfer-target-select" required class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          <select id="transfer-target-select" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
         </div>
+
         <div>
-          <label for="transfer-reason" class="block text-xs font-semibold text-slate-700 mb-1">Transfer Reason (Optional)</label>
-          <input id="transfer-reason" type="text" placeholder="e.g. Room consolidation, department alignment" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <label for="transfer-reason" class="block text-xs font-semibold text-slate-700 mb-1">Transfer Note (Optional)</label>
+          <input id="transfer-reason" type="text" placeholder="e.g. Department shift or room adjustment" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
-        <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
-          <button type="button" onclick="closeModal('transfer-modal')" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeModal('transfer-modal')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
             Cancel
           </button>
-          <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition cursor-pointer">
+          <button type="submit" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition cursor-pointer">
             Confirm Transfer
           </button>
         </div>
@@ -654,84 +652,102 @@
     </div>
   </div>
 
-  <!-- MODAL: CHECK-OUT RESIDENT -->
-  <div id="checkout-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-2xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full overflow-hidden">
+  <!-- Modal 4: Check-Out Resident -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-2xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <h2 id="checkout-modal-title" class="text-base font-bold text-slate-900">Check-Out Resident</h2>
-        <button type="button" onclick="closeModal('checkout-modal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none px-1 cursor-pointer">&times;</button>
+        <button type="button" onclick="closeModal('checkout-modal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none px-1 cursor-pointer" aria-label="Close modal">&times;</button>
       </div>
-      <form id="checkout-form" onsubmit="handleCheckoutResident(event)" class="p-5 space-y-3.5 text-xs sm:text-sm">
-        <input type="hidden" id="checkout-slot-key" />
-        <p id="checkout-description" class="text-slate-600"></p>
+
+      <form onsubmit="handleCheckoutResident(event)" class="p-5 space-y-3.5">
+        <input id="checkout-slot-key" type="hidden" />
+        <p id="checkout-description" class="text-sm text-slate-700"></p>
+
         <div>
           <label for="checkout-reason" class="block text-xs font-semibold text-slate-700 mb-1">Check-Out Reason</label>
-          <select id="checkout-reason" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <select id="checkout-reason" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500">
             <option value="Final Exit / Resignation">Final Exit / Resignation</option>
             <option value="Vacation / Leave">Vacation / Leave</option>
-            <option value="External Accommodation">External Accommodation</option>
+            <option value="Moved Outside Camp">Moved Outside Camp</option>
             <option value="Other">Other</option>
           </select>
         </div>
-        <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
-          <button type="button" onclick="closeModal('checkout-modal')" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeModal('checkout-modal')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
             Cancel
           </button>
-          <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700 transition cursor-pointer">
-            Vacate Bed
+          <button type="submit" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 transition cursor-pointer">
+            Check Out
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL: ROOM CAPACITY MANAGER -->
-  <div id="capacity-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-2xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="capacity-modal-title">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+  <!-- Modal 5: Room Capacity -->
+  <div id="capacity-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-2xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="capacity-modal-title">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
         <div>
-          <h2 id="capacity-modal-title" class="text-base font-bold text-slate-900">Manage Room Bed Capacities</h2>
-          <p class="text-xs text-slate-500">Adjust bed slots per room (1 to 6 beds; cannot go below occupied beds)</p>
+          <h2 id="capacity-modal-title" class="text-base font-bold text-slate-900">Room Bed Capacity (1–6 Beds)</h2>
+          <p class="text-xs text-slate-500">Adjust bed counts per room; rooms cannot drop below their current occupied beds.</p>
         </div>
-        <button type="button" onclick="closeModal('capacity-modal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none px-1 cursor-pointer">&times;</button>
+        <button type="button" onclick="closeModal('capacity-modal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none px-1 cursor-pointer" aria-label="Close modal">&times;</button>
       </div>
+
       <div id="capacity-modal-body" class="p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
-      <div class="px-5 py-3 border-t border-slate-100 bg-slate-50 flex justify-end">
-        <button type="button" onclick="closeModal('capacity-modal')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition cursor-pointer">
+
+      <div class="px-5 py-3.5 border-t border-slate-100 flex justify-end shrink-0">
+        <button type="button" onclick="closeModal('capacity-modal')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition cursor-pointer">
           Done
         </button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: RESET DATA CONFIRMATION -->
-  <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-2xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full overflow-hidden">
+  <!-- Modal 6: Reset Data Confirmation -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-2xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-        <h2 id="reset-modal-title" class="text-base font-bold text-slate-900">Reset to Original Dataset?</h2>
-        <button type="button" onclick="closeModal('reset-modal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none px-1 cursor-pointer">&times;</button>
+        <h2 id="reset-modal-title" class="text-base font-bold text-slate-900">Reset Accommodation Data</h2>
+        <button type="button" onclick="closeModal('reset-modal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none px-1 cursor-pointer" aria-label="Close modal">&times;</button>
       </div>
-      <div class="p-5 space-y-4 text-xs sm:text-sm">
-        <p class="text-slate-600 leading-relaxed">
-          This will replace current browser data with the original 33 rooms, 99 bed slots, and 87 occupied residents (Total Factory: 82 Staff).
+      <div class="p-5 space-y-4">
+        <p class="text-sm text-slate-600">
+          This will restore the default 33 rooms, 99 bed slots, 87 occupied beds, and clear custom edits, outside staff, and logs. Export a JSON backup first if you want to keep your changes.
         </p>
-        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
-          <button type="button" onclick="closeModal('reset-modal')" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+        <div class="flex items-center justify-end gap-2">
+          <button type="button" onclick="closeModal('reset-modal')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
             Cancel
           </button>
-          <button type="button" onclick="confirmResetData()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700 transition cursor-pointer">
-            Confirm Reset
+          <button type="button" onclick="confirmResetData()" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 transition cursor-pointer">
+            Reset to Default
           </button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Shared Nationality Datalist -->
+  <datalist id="nationality-suggestions">
+    <option value="Bangladeshi"></option>
+    <option value="Filipino"></option>
+    <option value="Indian"></option>
+    <option value="Pakistani"></option>
+    <option value="Nepali"></option>
+    <option value="Sri Lankan"></option>
+    <option value="Egyptian"></option>
+    <option value="Sudanese"></option>
+    <option value="Yemeni"></option>
+  </datalist>
+
   <script>
     // =========================================================================
-    // 1. CONSTANTS, DEPARTMENT COLORS & INITIAL 33-ROOM / 99-BED DATASET
+    // 1. CONSTANTS & INITIAL DATASET (33 ROOMS / 99 BEDS / 87 OCCUPIED)
     // =========================================================================
-    const STORAGE_KEY = "ewaa_jed_accommodation_v16";
+    const STORAGE_KEY = "ewaa_jed_accommodation_v19";
 
     const DEPARTMENTS = [
       "Production",
@@ -739,8 +755,8 @@
       "Dispatch",
       "Deco",
       "Cleaner",
-      "WH",
       "Driver",
+      "WH",
       "Retail",
       "BMD"
     ];
@@ -751,65 +767,63 @@
       "Dispatch",
       "Deco",
       "Cleaner",
-      "WH",
-      "Driver"
+      "Driver",
+      "WH"
     ];
 
-    // Distinct styling per department:
-    // Cleaner = cool sky blue; Packaging = warm amber/gold
     const DEPT_STYLES = {
       Production: {
-        badgeClass: "bg-indigo-100 text-indigo-800 border-indigo-200",
-        pillClass: "bg-indigo-50 text-indigo-800 border-indigo-200 hover:bg-indigo-100",
-        dotClass: "bg-indigo-600",
-        selectClass: "bg-indigo-50 text-indigo-900 border-indigo-300"
+        dotClass: "bg-indigo-500",
+        pillClass: "bg-indigo-50/90 text-indigo-800 border-indigo-200 hover:bg-indigo-100",
+        badgeClass: "bg-indigo-50 text-indigo-800 border-indigo-200",
+        selectClass: "bg-indigo-50 text-indigo-900 border-indigo-200"
       },
       Packaging: {
-        badgeClass: "bg-amber-100 text-amber-900 border-amber-300",
-        pillClass: "bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100",
         dotClass: "bg-amber-500",
-        selectClass: "bg-amber-50 text-amber-950 border-amber-300"
+        pillClass: "bg-amber-50/90 text-amber-900 border-amber-200 hover:bg-amber-100",
+        badgeClass: "bg-amber-50 text-amber-900 border-amber-200",
+        selectClass: "bg-amber-50 text-amber-950 border-amber-200"
       },
       Dispatch: {
-        badgeClass: "bg-violet-100 text-violet-800 border-violet-200",
-        pillClass: "bg-violet-50 text-violet-800 border-violet-200 hover:bg-violet-100",
-        dotClass: "bg-violet-600",
-        selectClass: "bg-violet-50 text-violet-900 border-violet-300"
+        dotClass: "bg-violet-500",
+        pillClass: "bg-violet-50/90 text-violet-800 border-violet-200 hover:bg-violet-100",
+        badgeClass: "bg-violet-50 text-violet-800 border-violet-200",
+        selectClass: "bg-violet-50 text-violet-900 border-violet-200"
       },
       Deco: {
-        badgeClass: "bg-rose-100 text-rose-800 border-rose-200",
-        pillClass: "bg-rose-50 text-rose-800 border-rose-200 hover:bg-rose-100",
-        dotClass: "bg-rose-600",
-        selectClass: "bg-rose-50 text-rose-900 border-rose-300"
+        dotClass: "bg-rose-500",
+        pillClass: "bg-rose-50/90 text-rose-800 border-rose-200 hover:bg-rose-100",
+        badgeClass: "bg-rose-50 text-rose-800 border-rose-200",
+        selectClass: "bg-rose-50 text-rose-900 border-rose-200"
       },
       Cleaner: {
-        badgeClass: "bg-sky-100 text-sky-800 border-sky-200",
-        pillClass: "bg-sky-50 text-sky-800 border-sky-200 hover:bg-sky-100",
         dotClass: "bg-sky-500",
-        selectClass: "bg-sky-50 text-sky-900 border-sky-300"
-      },
-      WH: {
-        badgeClass: "bg-cyan-100 text-cyan-900 border-cyan-200",
-        pillClass: "bg-cyan-50 text-cyan-900 border-cyan-200 hover:bg-cyan-100",
-        dotClass: "bg-cyan-600",
-        selectClass: "bg-cyan-50 text-cyan-950 border-cyan-300"
+        pillClass: "bg-sky-50/90 text-sky-800 border-sky-200 hover:bg-sky-100",
+        badgeClass: "bg-sky-50 text-sky-800 border-sky-200",
+        selectClass: "bg-sky-50 text-sky-900 border-sky-200"
       },
       Driver: {
-        badgeClass: "bg-orange-100 text-orange-800 border-orange-200",
-        pillClass: "bg-orange-50 text-orange-800 border-orange-200 hover:bg-orange-100",
-        dotClass: "bg-orange-600",
-        selectClass: "bg-orange-50 text-orange-900 border-orange-300"
+        dotClass: "bg-emerald-600",
+        pillClass: "bg-emerald-50/90 text-emerald-800 border-emerald-200 hover:bg-emerald-100",
+        badgeClass: "bg-emerald-50 text-emerald-800 border-emerald-200",
+        selectClass: "bg-emerald-50 text-emerald-900 border-emerald-200"
+      },
+      WH: {
+        dotClass: "bg-cyan-600",
+        pillClass: "bg-cyan-50/90 text-cyan-900 border-cyan-200 hover:bg-cyan-100",
+        badgeClass: "bg-cyan-50 text-cyan-900 border-cyan-200",
+        selectClass: "bg-cyan-50 text-cyan-950 border-cyan-200"
       },
       Retail: {
-        badgeClass: "bg-emerald-100 text-emerald-800 border-emerald-200",
-        pillClass: "bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100",
-        dotClass: "bg-emerald-600",
-        selectClass: "bg-emerald-50 text-emerald-900 border-emerald-300"
+        dotClass: "bg-fuchsia-600",
+        pillClass: "bg-fuchsia-50/90 text-fuchsia-800 border-fuchsia-200 hover:bg-fuchsia-100",
+        badgeClass: "bg-fuchsia-50 text-fuchsia-800 border-fuchsia-200",
+        selectClass: "bg-fuchsia-50 text-fuchsia-900 border-fuchsia-200"
       },
       BMD: {
-        badgeClass: "bg-slate-200 text-slate-800 border-slate-300",
-        pillClass: "bg-slate-100 text-slate-800 border-slate-300 hover:bg-slate-200",
         dotClass: "bg-slate-600",
+        pillClass: "bg-slate-100 text-slate-800 border-slate-300 hover:bg-slate-200",
+        badgeClass: "bg-slate-100 text-slate-800 border-slate-300",
         selectClass: "bg-slate-100 text-slate-900 border-slate-300"
       }
     };
@@ -861,7 +875,7 @@
       { room: 11, bed: 3, occupied: true, empId: "9213", name: "Zahid", dept: "Production", nationality: "Bangladeshi", checkIn: "", phone: "", notes: "" },
       // Room 12
       { room: 12, bed: 1, occupied: true, empId: "9143", name: "Bodra Alom Fayhan", dept: "Production", nationality: "Bangladeshi", checkIn: "", phone: "", notes: "" },
-      { room: 12, bed: 2, occupied: true, empId: "9101", name: "Rabbi Hossain Talukdar", dept: "Production", nationality: "Bangladeshi", checkIn: "", phone: "", notes: "" },
+      { room: 12, bed: 2, occupied: true, empId: "9101", name: "Rabbi Hossain Talukdar", dept: "WH", nationality: "Bangladeshi", checkIn: "", phone: "", notes: "" },
       { room: 12, bed: 3, occupied: false, empId: "", name: "", dept: "", nationality: "", checkIn: "", phone: "", notes: "" },
       // Room 13
       { room: 13, bed: 1, occupied: true, empId: "53049", name: "Fawsan", dept: "Retail", nationality: "Sri Lankan", checkIn: "", phone: "", notes: "" },
@@ -904,7 +918,7 @@
       { room: 22, bed: 2, occupied: true, empId: "9181", name: "Asif Md Kurshid", dept: "Production", nationality: "Bangladeshi", checkIn: "", phone: "", notes: "" },
       { room: 22, bed: 3, occupied: true, empId: "9178", name: "Kamrul Hassan", dept: "Packaging", nationality: "Bangladeshi", checkIn: "", phone: "", notes: "" },
       // Room 23
-      { room: 23, bed: 1, occupied: true, empId: "9051", name: "Zahoor Ali Kamal Zai", dept: "Production", nationality: "Pakistani", checkIn: "", phone: "", notes: "" },
+      { room: 23, bed: 1, occupied: true, empId: "9051", name: "Zahoor Ali Kamal Zai", dept: "WH", nationality: "Pakistani", checkIn: "", phone: "", notes: "" },
       { room: 23, bed: 2, occupied: true, empId: "6077", name: "Jahanzaib", dept: "Driver", nationality: "Pakistani", checkIn: "", phone: "", notes: "" },
       { room: 23, bed: 3, occupied: true, empId: "9142", name: "Mohmmed Awias Gull", dept: "Production", nationality: "Pakistani", checkIn: "", phone: "", notes: "" },
       // Room 24
@@ -947,6 +961,84 @@
       { room: 33, bed: 1, occupied: true, empId: "3112", name: "Badrey alam Gulamuddin", dept: "Production", nationality: "Indian", checkIn: "", phone: "", notes: "" },
       { room: 33, bed: 2, occupied: true, empId: "53018", name: "Sarfaraz Ali Shoukat Ali", dept: "Production", nationality: "Indian", checkIn: "", phone: "", notes: "" },
       { room: 33, bed: 3, occupied: false, empId: "", name: "", dept: "", nationality: "", checkIn: "", phone: "", notes: "" }
+    ];
+
+    const INITIAL_EXTERNAL_STAFF = [
+      {
+        id: "ext-1796574373322-0a7g",
+        empId: "9185",
+        name: "Mohamed NaseerMohamed Nafaz",
+        dept: "Production",
+        nationality: "Sri Lankan",
+        housing: "",
+        phone: "",
+        notes: ""
+      },
+      {
+        id: "ext-1796574356169-ae2i",
+        empId: "53029",
+        name: "Giash Uddin Abdul Karim",
+        dept: "Production",
+        nationality: "Bangladeshi",
+        housing: "",
+        phone: "",
+        notes: ""
+      },
+      {
+        id: "ext-1796574343746-tynw",
+        empId: "2003",
+        name: "Jashimuddin Bhuiyan Bhuiyan",
+        dept: "Production",
+        nationality: "Bangladeshi",
+        housing: "",
+        phone: "",
+        notes: ""
+      }
+    ];
+
+    const INITIAL_LOGS = [
+      {
+        id: "log-1796574397810-rjurf",
+        timestamp: "06 Dec 2026, 19:26",
+        category: "Update",
+        room: "23",
+        message: "Updated Zahoor Ali Kamal Zai in Bed 1 [WH, Pakistani]."
+      },
+      {
+        id: "log-1796574388597-1wke5",
+        timestamp: "06 Dec 2026, 19:26",
+        category: "Update",
+        room: "12",
+        message: "Updated Rabbi Hossain Talukdar in Bed 2 [WH, Bangladeshi]."
+      },
+      {
+        id: "log-1796574373322-a48rc",
+        timestamp: "06 Dec 2026, 19:26",
+        category: "Check-In",
+        room: "Outside",
+        message: "Added outside staff Mohamed NaseerMohamed Nafaz (#9185) [Production, Sri Lankan]."
+      },
+      {
+        id: "log-1796574356169-2jrkg",
+        timestamp: "06 Dec 2026, 19:25",
+        category: "Check-In",
+        room: "Outside",
+        message: "Added outside staff Giash Uddin Abdul Karim (#53029) [Production, Bangladeshi]."
+      },
+      {
+        id: "log-1796574343746-zjzzi",
+        timestamp: "06 Dec 2026, 19:25",
+        category: "Check-In",
+        room: "Outside",
+        message: "Added outside staff Jashimuddin Bhuiyan Bhuiyan (#2003) [Production, Bangladeshi]."
+      },
+      {
+        id: "log-init-v18",
+        timestamp: "06 Dec 2026, 19:38",
+        category: "System",
+        room: "All",
+        message: "Updated Ewaa Factory Accommodation (JED Camp) v18 with latest backup: 33 rooms, 99 bed slots, 87 occupied, 12 vacant, and 3 outside staff."
+      }
     ];
 
     // =========================================================================
@@ -1013,19 +1105,19 @@
 
       const logs = [
         {
-          id: "log-init-v13",
+          id: "log-init-v17",
           timestamp: formatTimestamp(new Date()),
           category: "System",
           room: "All",
-          message: "Initialized Ewaa Factory Accommodation (JED Camp) v13: 33 rooms, 99 bed slots, 87 occupied, 12 vacant (Total Factory: 82 Staff)."
+          message: "Initialized Ewaa Factory Accommodation (JED Camp) v17: 33 rooms, 99 bed slots, 87 occupied, 12 vacant (Total Factory: 82 Staff)."
         }
       ];
 
       return {
         activeTab: "matrix",
         slots,
-        externalStaff: [],
-        logs
+        externalStaff: sanitizeExternalStaffList(INITIAL_EXTERNAL_STAFF),
+        logs: INITIAL_LOGS.map(item => ({ ...item }))
       };
     }
 
@@ -1142,6 +1234,16 @@
     function hideBanner() {
       const banner = document.getElementById("status-banner");
       if (banner) banner.classList.add("hidden");
+    }
+
+    function setText(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    }
+
+    function setInputValue(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.value = val;
     }
 
     // =========================================================================
@@ -1263,11 +1365,45 @@
       }
 
       // Total Factory, Retail, BMD & Outside live badges
+      const activeDeptForBadge = getSelectedDept();
+      const isOutsideTab = appState.activeTab === "outside";
       setText("total-factory-badge", `Total Factory: ${totalFactoryStaff} Staff`);
       setText("total-retail-badge", `Total Retail: ${totalRetailStaff} Staff`);
       setText("total-bmd-badge", `Total BMD: ${totalBmdStaff} Staff`);
       setText("total-outside-badge", `Living Outside: ${totalOutsideStaff} Staff`);
       setText("outside-badge-count", String(totalOutsideStaff));
+
+      const factoryBadgeEl = document.getElementById("total-factory-badge");
+      if (factoryBadgeEl) {
+        const on = !isOutsideTab && activeDeptForBadge === "FACTORY";
+        factoryBadgeEl.classList.toggle("ring-2", on);
+        factoryBadgeEl.classList.toggle("ring-amber-300", on);
+        factoryBadgeEl.classList.toggle("ring-offset-1", on);
+      }
+
+      const retailBadgeEl = document.getElementById("total-retail-badge");
+      if (retailBadgeEl) {
+        const on = !isOutsideTab && activeDeptForBadge === "Retail";
+        retailBadgeEl.classList.toggle("ring-2", on);
+        retailBadgeEl.classList.toggle("ring-amber-300", on);
+        retailBadgeEl.classList.toggle("ring-offset-1", on);
+      }
+
+      const bmdBadgeEl = document.getElementById("total-bmd-badge");
+      if (bmdBadgeEl) {
+        const on = !isOutsideTab && activeDeptForBadge === "BMD";
+        bmdBadgeEl.classList.toggle("ring-2", on);
+        bmdBadgeEl.classList.toggle("ring-amber-300", on);
+        bmdBadgeEl.classList.toggle("ring-offset-1", on);
+      }
+
+      const outsideBadgeEl = document.getElementById("total-outside-badge");
+      if (outsideBadgeEl) {
+        const on = isOutsideTab;
+        outsideBadgeEl.classList.toggle("ring-2", on);
+        outsideBadgeEl.classList.toggle("ring-amber-200", on);
+        outsideBadgeEl.classList.toggle("ring-offset-1", on);
+      }
 
       // Render Department Pills
       const activeDeptFilter = getSelectedDept();
@@ -1280,6 +1416,7 @@
 
           const btn = document.createElement("button");
           btn.type = "button";
+          btn.title = `Filter Resident Directory by ${deptName}`;
           btn.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-semibold transition cursor-pointer tabular-nums ${style.pillClass} ${isSelected ? "ring-2 ring-indigo-600 ring-offset-1" : ""}`;
           btn.onclick = () => selectDeptPill(deptName);
 
@@ -1328,6 +1465,7 @@
           const isSelected = activeNatFilter === natName;
           const btn = document.createElement("button");
           btn.type = "button";
+          btn.title = `Filter Resident Directory by ${natName}`;
           btn.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-semibold transition cursor-pointer tabular-nums ${
             isSelected
               ? "bg-indigo-600 text-white border-indigo-600 ring-2 ring-indigo-300"
@@ -1364,11 +1502,6 @@
       setText("log-badge-count", String(appState.logs.length));
     }
 
-    function setText(id, val) {
-      const el = document.getElementById(id);
-      if (el) el.textContent = val;
-    }
-
     // =========================================================================
     // 4. FILTERING & TAB NAVIGATION
     // =========================================================================
@@ -1392,49 +1525,61 @@
       return el ? el.value : "ALL";
     }
 
+    function resetAllFilters() {
+      setInputValue("filter-search", "");
+      setInputValue("filter-dept", "ALL");
+      setInputValue("filter-nationality", "ALL");
+      setInputValue("filter-status", "ALL");
+      renderActiveTab();
+    }
+
+    function jumpToVacantBeds() {
+      setInputValue("filter-status", "HAS_VACANCY");
+      switchTab("matrix");
+    }
+
+    function inspectAlerts() {
+      const searchEl = document.getElementById("filter-search");
+      if (searchEl) searchEl.value = "";
+      setInputValue("filter-dept", "ALL");
+      setInputValue("filter-nationality", "ALL");
+      setInputValue("filter-status", "OCCUPIED");
+      switchTab("directory");
+    }
+
     function selectDeptPill(deptName) {
       const deptSelect = document.getElementById("filter-dept");
       if (!deptSelect) return;
       deptSelect.value = deptSelect.value === deptName ? "ALL" : deptName;
-      renderActiveTab();
+      if (deptSelect.value !== "ALL") {
+        switchTab("directory");
+      } else {
+        renderActiveTab();
+      }
     }
 
     function selectNationalityPill(natName) {
       const natSelect = document.getElementById("filter-nationality");
       if (!natSelect) return;
       natSelect.value = natSelect.value === natName ? "ALL" : natName;
-      renderActiveTab();
-    }
-
-    function resetAllFilters() {
-      const searchEl = document.getElementById("filter-search");
-      const deptEl = document.getElementById("filter-dept");
-      const natEl = document.getElementById("filter-nationality");
-      const statusEl = document.getElementById("filter-status");
-      if (searchEl) searchEl.value = "";
-      if (deptEl) deptEl.value = "ALL";
-      if (natEl) natEl.value = "ALL";
-      if (statusEl) statusEl.value = "ALL";
-      renderActiveTab();
-    }
-
-    function jumpToVacantBeds() {
-      const statusEl = document.getElementById("filter-status");
-      if (statusEl) {
-        statusEl.value = appState.activeTab === "directory" ? "VACANT" : "HAS_VACANCY";
+      if (natSelect.value !== "ALL") {
+        switchTab("directory");
+      } else {
+        renderActiveTab();
       }
-      renderActiveTab();
-      showBanner("Showing beds and rooms with vacant slots.", "emerald");
     }
 
-    function inspectAlerts() {
-      const alerts = computeAlerts();
-      if (alerts.missingIdCount > 0) {
-        const searchEl = document.getElementById("filter-search");
-        const statusEl = document.getElementById("filter-status");
-        if (searchEl) searchEl.value = "";
-        if (statusEl) statusEl.value = "OCCUPIED";
+    function filterByGroup(groupKey) {
+      if (groupKey === "OUTSIDE") {
+        setInputValue("filter-dept", "ALL");
+        setInputValue("filter-nationality", "ALL");
+        setInputValue("filter-status", "ALL");
+        switchTab("outside");
+        return;
       }
+      const deptSelect = document.getElementById("filter-dept");
+      if (!deptSelect) return;
+      deptSelect.value = deptSelect.value === groupKey ? "ALL" : groupKey;
       switchTab("directory");
     }
 
@@ -1492,7 +1637,13 @@
       if (statusFilter === "FULL" && roomObj && !roomObj.isFull) return false;
 
       if (deptFilter !== "ALL") {
-        if (!slot.occupied || normalizeDept(slot.dept) !== deptFilter) return false;
+        if (!slot.occupied) return false;
+        const slotDept = normalizeDept(slot.dept);
+        if (deptFilter === "FACTORY") {
+          if (!FACTORY_DEPTS.includes(slotDept)) return false;
+        } else if (slotDept !== deptFilter) {
+          return false;
+        }
       }
 
       if (natFilter !== "ALL") {
@@ -1775,12 +1926,17 @@
       const natFilter = getSelectedNationality();
       const statusFilter = getSelectedStatus();
 
-      if (statusFilter === "VACANT" || statusFilter === "HAS_VACANCY" || statusFilter === "FULL") {
+      if (appState.activeTab !== "outside" && (statusFilter === "VACANT" || statusFilter === "HAS_VACANCY" || statusFilter === "FULL")) {
         return false;
       }
 
-      if (deptFilter !== "ALL" && normalizeDept(ext.dept) !== deptFilter) {
-        return false;
+      if (deptFilter !== "ALL") {
+        const extDept = normalizeDept(ext.dept);
+        if (deptFilter === "FACTORY") {
+          if (!FACTORY_DEPTS.includes(extDept)) return false;
+        } else if (extDept !== deptFilter) {
+          return false;
+        }
       }
 
       if (natFilter !== "ALL") {
@@ -2656,11 +2812,6 @@
       closeModal("checkout-modal");
       renderActiveTab();
       showBanner(`Checked out ${departingName} from Room ${roomNum}, Bed ${bedNum}.`, "emerald");
-    }
-
-    function setInputValue(id, val) {
-      const el = document.getElementById(id);
-      if (el) el.value = val;
     }
 
     // =========================================================================
