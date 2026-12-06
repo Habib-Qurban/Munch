@@ -295,20 +295,20 @@
     <section class="space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 no-print">
         <!-- 4 Tabs -->
-        <div class="inline-flex flex-wrap rounded-xl bg-slate-200/80 p-1 self-start" role="tablist" aria-label="Accommodation Views">
-          <button id="tab-matrix" type="button" role="tab" aria-selected="true" onclick="switchTab('matrix')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-indigo-700 shadow-2xs transition cursor-pointer flex items-center gap-1.5">
-            Room Matrix
+        <div class="flex items-center gap-1 overflow-x-auto max-w-full rounded-xl bg-slate-200/80 p-1 shrink-0" role="tablist" aria-label="Accommodation Views">
+          <button id="tab-matrix" type="button" role="tab" aria-selected="true" onclick="switchTab('matrix')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 bg-white text-indigo-700 shadow-2xs transition cursor-pointer flex items-center gap-1.5">
+            <span>Room Matrix</span>
           </button>
-          <button id="tab-outside" type="button" role="tab" aria-selected="false" onclick="switchTab('outside')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-1.5">
+          <button id="tab-outside" type="button" role="tab" aria-selected="false" onclick="switchTab('outside')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 text-slate-600 hover:text-slate-900 hover:bg-white/50 transition cursor-pointer flex items-center gap-1.5">
             <span>Outside Staff</span>
-            <span id="outside-badge-count" class="px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800 tabular-nums">0</span>
+            <span id="outside-badge-count" class="px-1.5 py-0.5 leading-none rounded-full text-[11px] font-bold bg-teal-100 text-teal-800 tabular-nums">0</span>
           </button>
-          <button id="tab-directory" type="button" role="tab" aria-selected="false" onclick="switchTab('directory')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-1.5">
-            Resident Directory
+          <button id="tab-directory" type="button" role="tab" aria-selected="false" onclick="switchTab('directory')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 text-slate-600 hover:text-slate-900 hover:bg-white/50 transition cursor-pointer flex items-center gap-1.5">
+            <span>Resident Directory</span>
           </button>
-          <button id="tab-logs" type="button" role="tab" aria-selected="false" onclick="switchTab('logs')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-1.5">
+          <button id="tab-logs" type="button" role="tab" aria-selected="false" onclick="switchTab('logs')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 text-slate-600 hover:text-slate-900 hover:bg-white/50 transition cursor-pointer flex items-center gap-1.5">
             <span>Activity Log</span>
-            <span id="log-badge-count" class="px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-slate-300/80 text-slate-700 tabular-nums">1</span>
+            <span id="log-badge-count" class="px-1.5 py-0.5 leading-none rounded-full text-[11px] font-bold bg-slate-300/90 text-slate-700 tabular-nums">1</span>
           </button>
         </div>
 
@@ -1596,8 +1596,8 @@
         if (btn) {
           btn.setAttribute("aria-selected", isActive ? "true" : "false");
           btn.className = isActive
-            ? "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-indigo-700 shadow-2xs transition cursor-pointer flex items-center gap-1.5"
-            : "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-1.5";
+            ? "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 bg-white text-indigo-700 shadow-2xs transition cursor-pointer flex items-center gap-1.5"
+            : "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 text-slate-600 hover:text-slate-900 hover:bg-white/50 transition cursor-pointer flex items-center gap-1.5";
         }
         if (panel) {
           panel.classList.toggle("hidden", !isActive);
