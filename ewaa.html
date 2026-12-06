@@ -392,7 +392,8 @@
               <h2 class="text-sm font-bold text-slate-900">Resident Directory</h2>
               <span id="directory-count" class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 tabular-nums">0</span>
             </div>
-            <span class="text-xs text-slate-500">Inline department &amp; nationality selectors update live</span>
+            <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 tabular-nums">0</span>
+            <span class="text-xs text-slate-500">Inline department &amp; nationality selectors update live (includes matching outside staff)</span>
           </div>
           <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-slate-200 text-left">
@@ -405,7 +406,6 @@
                   <th class="px-3.5 py-2.5">Resident Name</th>
                   <th class="px-3.5 py-2.5">Department</th>
                   <th class="px-3.5 py-2.5">Nationality</th>
-                  <th class="px-3.5 py-2.5">Check-In</th>
                   <th class="px-3.5 py-2.5">Phone</th>
                   <th class="px-3.5 py-2.5">Notes</th>
                   <th class="px-3.5 py-2.5 text-right no-print">Actions</th>
@@ -2143,7 +2143,7 @@
       if (matchingSlots.length === 0) {
         const tr = document.createElement("tr");
         const td = document.createElement("td");
-        td.colSpan = 11;
+        td.colSpan = 10;
         td.className = "px-4 py-8 text-center text-sm text-slate-500";
         td.textContent = "No bed slots match the selected filters.";
         tr.appendChild(td);
@@ -2269,23 +2269,18 @@
           tdNat.textContent = "—";
         }
 
-        // 8. Check-In
-        const tdCheckIn = document.createElement("td");
-        tdCheckIn.className = "px-3.5 py-2.5 text-xs text-slate-600 whitespace-nowrap tabular-nums";
-        tdCheckIn.textContent = slot.occupied && slot.checkIn ? slot.checkIn : "—";
-
-        // 9. Phone
+        // 8. Phone
         const tdPhone = document.createElement("td");
         tdPhone.className = "px-3.5 py-2.5 text-xs text-slate-600 whitespace-nowrap tabular-nums";
         tdPhone.textContent = slot.occupied && slot.phone ? slot.phone : "—";
 
-        // 10. Notes
+        // 9. Notes
         const tdNotes = document.createElement("td");
         tdNotes.className = "px-3.5 py-2.5 text-xs text-slate-600 max-w-xs truncate";
         tdNotes.textContent = slot.occupied && slot.notes ? slot.notes : "—";
         if (slot.occupied && slot.notes) tdNotes.title = slot.notes;
 
-        // 11. Actions
+        // 10. Actions
         const tdActions = document.createElement("td");
         tdActions.className = "px-3.5 py-2.5 text-right whitespace-nowrap no-print";
 
@@ -2322,7 +2317,81 @@
           tdActions.appendChild(btnGroup);
         }
 
-        tr.append(tdRoom, tdBed, tdStatus, tdId, tdName, tdDept, tdNat, tdCheckIn, tdPhone, tdNotes, tdActions);
+        tr.append(tdRoom, tdBed, tdStatus, tdId, tdName, tdDept, tdNat, tdPhone, tdNotes, tdActions);
+        tbody.appendChild(tr);
+      });
+
+      // Also show matching Outside Staff when filtering by Department, Nationality, or Search
+      const query = getSearchQuery();
+      const deptFilter = getSelectedDept();
+      const natFilter = getSelectedNationality();
+      const statusFilter = getSelectedStatus();
+      const allowOutsideInDirectory =
+        (deptFilter !== "ALL" || natFilter !== "ALL" || Boolean(query)) &&
+        statusFilter !== "VACANT" &&
+        statusFilter !== "HAS_VACANCY" &&
+        statusFilter !== "FULL";
+
+      const matchingOutside = allowOutsideInDirectory
+        ? (appState.externalStaff || []).filter(externalStaffMatchesFilters)
+        : [];
+
+      setText("directory-count", String(matchingSlots.length + matchingOutside.length));
+
+      matchingOutside.forEach(ext => {
+        const tr = document.createElement("tr");
+        tr.className = "bg-teal-50/35 hover:bg-teal-50/60 transition";
+
+        const tdRoom = document.createElement("td");
+        tdRoom.className = "px-3.5 py-2.5 text-xs font-semibold text-teal-900 whitespace-nowrap";
+        tdRoom.textContent = ext.housing ? `Outside (${ext.housing})` : "Outside Camp";
+
+        const tdBed = document.createElement("td");
+        tdBed.className = "px-3.5 py-2.5 text-xs text-slate-400 whitespace-nowrap";
+        tdBed.textContent = "—";
+
+        const tdStatus = document.createElement("td");
+        tdStatus.className = "px-3.5 py-2.5 whitespace-nowrap";
+        const statusBadge = document.createElement("span");
+        statusBadge.className = "inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-teal-100 text-teal-800 border border-teal-200";
+        statusBadge.textContent = "Living Outside";
+        tdStatus.appendChild(statusBadge);
+
+        const tdId = document.createElement("td");
+        tdId.className = "px-3.5 py-2.5 font-mono text-xs font-semibold text-slate-800 whitespace-nowrap tabular-nums";
+        tdId.textContent = ext.empId || "—";
+
+        const tdName = document.createElement("td");
+        tdName.className = "px-3.5 py-2.5 font-medium text-slate-900";
+        tdName.textContent = ext.name;
+
+        const tdDept = document.createElement("td");
+        tdDept.className = "px-3.5 py-2.5 whitespace-nowrap";
+        tdDept.appendChild(createDeptBadgeElement(ext.dept));
+
+        const tdNat = document.createElement("td");
+        tdNat.className = "px-3.5 py-2.5 text-xs text-slate-700 whitespace-nowrap";
+        tdNat.textContent = ext.nationality || "Unspecified";
+
+        const tdPhone = document.createElement("td");
+        tdPhone.className = "px-3.5 py-2.5 text-xs text-slate-600 whitespace-nowrap tabular-nums";
+        tdPhone.textContent = ext.phone || "—";
+
+        const tdNotes = document.createElement("td");
+        tdNotes.className = "px-3.5 py-2.5 text-xs text-slate-600 max-w-xs truncate";
+        tdNotes.textContent = ext.notes || "—";
+        if (ext.notes) tdNotes.title = ext.notes;
+
+        const tdActions = document.createElement("td");
+        tdActions.className = "px-3.5 py-2.5 text-right whitespace-nowrap no-print";
+        const editExtBtn = document.createElement("button");
+        editExtBtn.type = "button";
+        editExtBtn.className = "px-2 py-1 rounded text-xs font-semibold text-teal-800 bg-teal-100/80 hover:bg-teal-200/80 transition cursor-pointer";
+        editExtBtn.textContent = "Edit Outside";
+        editExtBtn.onclick = () => openExternalModal(ext.id);
+        tdActions.appendChild(editExtBtn);
+
+        tr.append(tdRoom, tdBed, tdStatus, tdId, tdName, tdDept, tdNat, tdPhone, tdNotes, tdActions);
         tbody.appendChild(tr);
       });
     }
@@ -2922,7 +2991,7 @@
     }
 
     function exportCSV() {
-      // Explicitly NO "Bed ID" column
+      // Explicitly NO "Bed ID" or "Check-In" column
       const headers = [
         "Room / Housing",
         "Bed",
@@ -2931,7 +3000,6 @@
         "Resident Name",
         "Department",
         "Nationality",
-        "Check-In",
         "Phone",
         "Notes"
       ];
@@ -2946,7 +3014,6 @@
           s.occupied ? s.name : "",
           s.occupied ? normalizeDept(s.dept) : "",
           s.occupied ? normalizeNationality(s.nationality) : "",
-          s.occupied ? s.checkIn : "",
           s.occupied ? s.phone : "",
           s.occupied ? s.notes : ""
         ].map(csvEscape).join(","));
@@ -2961,7 +3028,6 @@
           ext.name,
           normalizeDept(ext.dept),
           normalizeNationality(ext.nationality),
-          "",
           ext.phone,
           ext.notes
         ].map(csvEscape).join(","));
