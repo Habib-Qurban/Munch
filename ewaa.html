@@ -67,7 +67,7 @@
             </span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Live Bed Allocation, Resident Directory &amp; Movement Log
+            Live Bed Allocation, Off-Camp Staff, Resident Directory &amp; Movement Log
           </p>
         </div>
       </div>
@@ -78,6 +78,13 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
           </svg>
           + New Resident
+        </button>
+
+        <button type="button" onclick="openExternalModal(null)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-600 text-white hover:bg-teal-700 shadow-2xs transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          + Outside Staff
         </button>
 
         <button type="button" onclick="openCapacityModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 hover:border-slate-400 transition cursor-pointer">
@@ -264,6 +271,9 @@
           <span id="total-bmd-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs tabular-nums">
             Total BMD: 2 Staff
           </span>
+          <span id="total-outside-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-teal-600 text-white shadow-xs tabular-nums">
+            Living Outside: 0 Staff
+          </span>
           <span class="text-xs text-slate-500">Click any department or nationality pill to filter</span>
         </div>
         <button id="clear-pills-btn" type="button" onclick="resetAllFilters()" class="hidden self-start md:self-auto text-xs font-semibold text-indigo-600 hover:text-indigo-800 underline cursor-pointer no-print">
@@ -284,10 +294,14 @@
     <!-- Navigation Tabs & Filter Bar -->
     <section class="space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 no-print">
-        <!-- 3 Tabs -->
-        <div class="inline-flex rounded-xl bg-slate-200/80 p-1 self-start" role="tablist" aria-label="Accommodation Views">
+        <!-- 4 Tabs -->
+        <div class="inline-flex flex-wrap rounded-xl bg-slate-200/80 p-1 self-start" role="tablist" aria-label="Accommodation Views">
           <button id="tab-matrix" type="button" role="tab" aria-selected="true" onclick="switchTab('matrix')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-indigo-700 shadow-2xs transition cursor-pointer">
             Room Matrix
+          </button>
+          <button id="tab-outside" type="button" role="tab" aria-selected="false" onclick="switchTab('outside')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-1.5">
+            <span>Outside Staff</span>
+            <span id="outside-badge-count" class="px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800 tabular-nums">0</span>
           </button>
           <button id="tab-directory" type="button" role="tab" aria-selected="false" onclick="switchTab('directory')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
             Resident Directory
@@ -335,6 +349,38 @@
       <!-- TAB 1: ROOM MATRIX -->
       <div id="panel-matrix" class="space-y-4">
         <div id="room-matrix-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- TAB: OUTSIDE / OFF-CAMP STAFF -->
+      <div id="panel-outside" class="hidden space-y-4">
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden print-shadow-none">
+          <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/60">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">Factory Staff Living Outside Camp</h2>
+              <p class="text-xs text-slate-500">Tracked separately from camp bed capacity; included in department headcounts</p>
+            </div>
+            <button type="button" onclick="openExternalModal(null)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-600 text-white hover:bg-teal-700 transition cursor-pointer no-print">
+              + Add Outside Staff
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+              <thead class="bg-slate-50 text-slate-600 text-xs font-semibold uppercase tracking-wider">
+                <tr>
+                  <th class="px-3.5 py-3 text-left">Employee ID</th>
+                  <th class="px-3.5 py-3 text-left">Staff Name</th>
+                  <th class="px-3.5 py-3 text-left">Department</th>
+                  <th class="px-3.5 py-3 text-left">Nationality</th>
+                  <th class="px-3.5 py-3 text-left">Housing / District</th>
+                  <th class="px-3.5 py-3 text-left">Phone</th>
+                  <th class="px-3.5 py-3 text-left">Notes</th>
+                  <th class="px-3.5 py-3 text-right no-print">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="outside-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
 
       <!-- TAB 2: RESIDENT DIRECTORY (NO BED ID COLUMN) -->
@@ -505,6 +551,76 @@
     </div>
   </div>
 
+  <!-- MODAL: ADD / EDIT EXTERNAL (LIVING OUTSIDE) STAFF -->
+  <div id="external-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-2xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="external-modal-title">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full overflow-hidden my-auto">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h2 id="external-modal-title" class="text-base font-bold text-slate-900">Add Outside Staff</h2>
+        <button type="button" onclick="closeModal('external-modal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none px-1 cursor-pointer">&times;</button>
+      </div>
+      <form id="external-form" onsubmit="handleSaveExternalStaff(event)" class="p-5 space-y-3.5 text-xs sm:text-sm">
+        <input type="hidden" id="external-edit-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="external-emp-id" class="block text-xs font-semibold text-slate-700 mb-1">Employee ID</label>
+            <input id="external-emp-id" type="text" placeholder="e.g. 9301" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="external-name" class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+            <input id="external-name" type="text" required placeholder="Staff full name" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="external-dept" class="block text-xs font-semibold text-slate-700 mb-1">Department</label>
+            <select id="external-dept" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="Production">Production</option>
+              <option value="Packaging">Packaging</option>
+              <option value="Dispatch">Dispatch</option>
+              <option value="Deco">Deco</option>
+              <option value="Cleaner">Cleaner</option>
+              <option value="WH">WH</option>
+              <option value="Driver">Driver</option>
+              <option value="Retail">Retail</option>
+              <option value="BMD">BMD</option>
+            </select>
+          </div>
+          <div>
+            <label for="external-nationality" class="block text-xs font-semibold text-slate-700 mb-1">Nationality</label>
+            <input id="external-nationality" list="nationality-suggestions" type="text" placeholder="e.g. Bangladeshi" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="external-housing" class="block text-xs font-semibold text-slate-700 mb-1">Housing / District</label>
+            <input id="external-housing" type="text" placeholder="e.g. Al-Safa, Jeddah / Own Housing" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div>
+            <label for="external-phone" class="block text-xs font-semibold text-slate-700 mb-1">Phone</label>
+            <input id="external-phone" type="text" placeholder="05XXXXXXXX" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+        </div>
+
+        <div>
+          <label for="external-notes" class="block text-xs font-semibold text-slate-700 mb-1">Notes</label>
+          <input id="external-notes" type="text" placeholder="Optional remarks" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+
+        <div class="pt-3 flex items-center justify-end gap-2 border-t border-slate-100">
+          <button type="button" onclick="closeModal('external-modal')" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold bg-teal-600 text-white hover:bg-teal-700 transition cursor-pointer">
+            Save Outside Staff
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL: TRANSFER RESIDENT -->
   <div id="transfer-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-2xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="transfer-modal-title">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full overflow-hidden">
@@ -615,7 +731,7 @@
     // =========================================================================
     // 1. CONSTANTS, DEPARTMENT COLORS & INITIAL 33-ROOM / 99-BED DATASET
     // =========================================================================
-    const STORAGE_KEY = "ewaa_jed_accommodation_v15";
+    const STORAGE_KEY = "ewaa_jed_accommodation_v16";
 
     const DEPARTMENTS = [
       "Production",
@@ -839,6 +955,7 @@
     let appState = {
       activeTab: "matrix",
       slots: [],
+      externalStaff: [],
       logs: []
     };
 
@@ -860,6 +977,22 @@
       const trimmed = String(nat).trim();
       if (!trimmed) return "";
       return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+    }
+
+    function sanitizeExternalStaffList(rawList) {
+      if (!Array.isArray(rawList)) return [];
+      return rawList
+        .filter(item => item && String(item.name || "").trim())
+        .map((item, idx) => ({
+          id: String(item.id || `ext-${Date.now()}-${idx}`),
+          empId: String(item.empId || "").trim(),
+          name: String(item.name || "").trim(),
+          dept: normalizeDept(item.dept),
+          nationality: normalizeNationality(item.nationality),
+          housing: String(item.housing || item.location || "").trim(),
+          phone: String(item.phone || "").trim(),
+          notes: String(item.notes || "").trim()
+        }));
     }
 
     function cloneInitialData() {
@@ -891,6 +1024,7 @@
       return {
         activeTab: "matrix",
         slots,
+        externalStaff: [],
         logs
       };
     }
@@ -921,13 +1055,14 @@
             });
             sanitizedSlots.sort((a, b) => (a.room - b.room) || (a.bed - b.bed));
 
-            const validTab = ["matrix", "directory", "logs"].includes(parsed.activeTab)
+            const validTab = ["matrix", "outside", "directory", "logs"].includes(parsed.activeTab)
               ? parsed.activeTab
               : "matrix";
 
             appState = {
               activeTab: validTab,
               slots: sanitizedSlots,
+              externalStaff: sanitizeExternalStaffList(parsed.externalStaff),
               logs: Array.isArray(parsed.logs) ? parsed.logs : []
             };
             return;
@@ -1067,22 +1202,32 @@
       const roomsWithVacancyCount = rooms.filter(r => r.vacantCount > 0).length;
       const occPct = totalBeds > 0 ? ((occupiedCount / totalBeds) * 100).toFixed(1) : "0.0";
 
-      // Department counts
+      // Department counts (camp residents + outside staff)
       const deptCounts = {};
       DEPARTMENTS.forEach(d => { deptCounts[d] = 0; });
       occupiedSlots.forEach(s => {
         const d = normalizeDept(s.dept);
         deptCounts[d] = (deptCounts[d] || 0) + 1;
       });
+      const outsideList = Array.isArray(appState.externalStaff) ? appState.externalStaff : [];
+      outsideList.forEach(ext => {
+        const d = normalizeDept(ext.dept);
+        deptCounts[d] = (deptCounts[d] || 0) + 1;
+      });
 
       const totalFactoryStaff = FACTORY_DEPTS.reduce((sum, d) => sum + (deptCounts[d] || 0), 0);
       const totalRetailStaff = deptCounts["Retail"] || 0;
       const totalBmdStaff = deptCounts["BMD"] || 0;
+      const totalOutsideStaff = outsideList.length;
 
-      // Nationality counts
+      // Nationality counts (camp residents + outside staff)
       const natMap = new Map();
       occupiedSlots.forEach(s => {
         const nat = normalizeNationality(s.nationality) || "Unspecified";
+        natMap.set(nat, (natMap.get(nat) || 0) + 1);
+      });
+      outsideList.forEach(ext => {
+        const nat = normalizeNationality(ext.nationality) || "Unspecified";
         natMap.set(nat, (natMap.get(nat) || 0) + 1);
       });
       const sortedNats = Array.from(natMap.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
@@ -1117,10 +1262,12 @@
         }
       }
 
-      // Total Factory, Retail & BMD live badges
+      // Total Factory, Retail, BMD & Outside live badges
       setText("total-factory-badge", `Total Factory: ${totalFactoryStaff} Staff`);
       setText("total-retail-badge", `Total Retail: ${totalRetailStaff} Staff`);
       setText("total-bmd-badge", `Total BMD: ${totalBmdStaff} Staff`);
+      setText("total-outside-badge", `Living Outside: ${totalOutsideStaff} Staff`);
+      setText("outside-badge-count", String(totalOutsideStaff));
 
       // Render Department Pills
       const activeDeptFilter = getSelectedDept();
@@ -1292,11 +1439,11 @@
     }
 
     function switchTab(tabName) {
-      if (!["matrix", "directory", "logs"].includes(tabName)) tabName = "matrix";
+      if (!["matrix", "outside", "directory", "logs"].includes(tabName)) tabName = "matrix";
       appState.activeTab = tabName;
       saveState();
 
-      const tabIds = ["matrix", "directory", "logs"];
+      const tabIds = ["matrix", "outside", "directory", "logs"];
       tabIds.forEach(id => {
         const btn = document.getElementById(`tab-${id}`);
         const panel = document.getElementById(`panel-${id}`);
@@ -1304,7 +1451,7 @@
         if (btn) {
           btn.setAttribute("aria-selected", isActive ? "true" : "false");
           btn.className = isActive
-            ? "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-indigo-700 shadow-2xs transition cursor-pointer"
+            ? "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-indigo-700 shadow-2xs transition cursor-pointer flex items-center gap-1.5"
             : "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-1.5";
         }
         if (panel) {
@@ -1324,6 +1471,8 @@
       refreshSummaryAndFilters();
       if (appState.activeTab === "matrix") {
         renderRoomMatrix();
+      } else if (appState.activeTab === "outside") {
+        renderOutsideStaffTable();
       } else if (appState.activeTab === "directory") {
         renderDirectoryTable();
       } else {
@@ -1372,244 +1521,453 @@
     }
 
     // =========================================================================
-    // 5. TAB 1: ROOM MATRIX RENDERING
+    // 5A. TAB 1: ROOM MATRIX
     // =========================================================================
-    function createDeptBadgeElement(deptName) {
-      const norm = normalizeDept(deptName);
-      const st = DEPT_STYLES[norm] || DEPT_STYLES.Production;
-      const span = document.createElement("span");
-      span.className = `inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold border ${st.badgeClass}`;
-      span.textContent = norm;
-      return span;
+    function createDeptBadgeElement(dept) {
+      const normalized = normalizeDept(dept);
+      const style = DEPT_STYLES[normalized] || DEPT_STYLES.Production;
+      const badge = document.createElement("span");
+      badge.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-semibold ${style.badgeClass}`;
+
+      const dot = document.createElement("span");
+      dot.className = `w-1.5 h-1.5 rounded-full ${style.dotClass}`;
+
+      const label = document.createElement("span");
+      label.textContent = normalized;
+
+      badge.append(dot, label);
+      return badge;
+    }
+
+    function createIconButton(titleText, ariaLabel, iconSvgPath, buttonClass, onClickHandler) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.title = titleText;
+      btn.setAttribute("aria-label", ariaLabel);
+      btn.className = `p-1.5 rounded-lg border transition cursor-pointer ${buttonClass}`;
+
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "w-3.5 h-3.5");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "2");
+      svg.setAttribute("viewBox", "0 0 24 24");
+
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("stroke-linecap", "round");
+      path.setAttribute("stroke-linejoin", "round");
+      path.setAttribute("d", iconSvgPath);
+
+      svg.appendChild(path);
+      btn.appendChild(svg);
+      btn.onclick = onClickHandler;
+      return btn;
     }
 
     function renderRoomMatrix() {
-      const container = document.getElementById("room-matrix-grid");
-      if (!container) return;
-      container.replaceChildren();
+      const gridEl = document.getElementById("room-matrix-grid");
+      if (!gridEl) return;
+      gridEl.replaceChildren();
 
       const rooms = groupSlotsByRoom();
-      const query = getSearchQuery();
-      const deptFilter = getSelectedDept();
-      const natFilter = getSelectedNationality();
-      const statusFilter = getSelectedStatus();
+      const matchingRooms = rooms.filter(roomObj => {
+        const query = getSearchQuery();
+        const deptFilter = getSelectedDept();
+        const natFilter = getSelectedNationality();
+        const statusFilter = getSelectedStatus();
 
-      const filteredRooms = rooms.filter(roomObj => {
         if (statusFilter === "HAS_VACANCY" && roomObj.vacantCount === 0) return false;
         if (statusFilter === "FULL" && !roomObj.isFull) return false;
-        if (statusFilter === "VACANT" && roomObj.vacantCount === 0) return false;
-        if (statusFilter === "OCCUPIED" && roomObj.occupiedCount === 0) return false;
 
-        if (deptFilter !== "ALL" || natFilter !== "ALL" || query) {
-          const anySlotMatch = roomObj.beds.some(b => slotMatchesFilters(b, roomObj));
-          const roomNumMatch = query && (`room ${roomObj.room}` === query || String(roomObj.room) === query);
-          if (!anySlotMatch && !roomNumMatch) return false;
+        const hasMatchingBed = roomObj.beds.some(slot => slotMatchesFilters(slot, roomObj));
+        if (hasMatchingBed) return true;
+
+        if (!query && deptFilter === "ALL" && natFilter === "ALL" && (statusFilter === "ALL" || statusFilter === "HAS_VACANCY" || statusFilter === "FULL")) {
+          return true;
         }
-        return true;
+        return false;
       });
 
-      if (filteredRooms.length === 0) {
-        const emptyBox = document.createElement("div");
-        emptyBox.className = "col-span-full bg-white rounded-xl border border-slate-200 p-10 text-center space-y-2";
-        const p = document.createElement("p");
-        p.className = "text-sm font-semibold text-slate-700";
-        p.textContent = "No rooms match the active filters.";
-        const resetBtn = document.createElement("button");
-        resetBtn.type = "button";
-        resetBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition cursor-pointer";
-        resetBtn.textContent = "Reset Filters";
-        resetBtn.onclick = resetAllFilters;
-        emptyBox.append(p, resetBtn);
-        container.appendChild(emptyBox);
+      if (matchingRooms.length === 0) {
+        const emptyCard = document.createElement("div");
+        emptyCard.className = "col-span-full bg-white rounded-xl border border-slate-200 p-8 text-center text-sm text-slate-500";
+        emptyCard.textContent = "No rooms match the active search or filter criteria.";
+        gridEl.appendChild(emptyCard);
         return;
       }
 
-      filteredRooms.forEach(roomObj => {
+      matchingRooms.forEach(roomObj => {
         const card = document.createElement("article");
-        card.className = `bg-white rounded-xl border p-4 shadow-2xs flex flex-col gap-3 print-shadow-none print-break-avoid ${
-          roomObj.vacantCount > 0 ? "border-emerald-200/90" : "border-slate-200/90"
-        }`;
+        card.className = "bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden flex flex-col print-shadow-none print-break-avoid";
 
-        // Header row
+        // Card Header
         const header = document.createElement("div");
-        header.className = "flex items-center justify-between gap-2";
+        header.className = "px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2 bg-slate-50/50";
 
         const titleWrap = document.createElement("div");
         titleWrap.className = "flex items-center gap-2";
 
-        const roomTitle = document.createElement("h3");
-        roomTitle.className = "text-sm font-bold text-slate-900 tabular-nums";
-        roomTitle.textContent = `Room ${roomObj.room}`;
+        const h3 = document.createElement("h3");
+        h3.className = "text-sm font-bold text-slate-900 tabular-nums";
+        h3.textContent = `Room ${roomObj.room}`;
 
         const capBadge = document.createElement("span");
-        capBadge.className = `inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums ${
-          roomObj.vacantCount > 0
-            ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-            : "bg-slate-100 text-slate-700 border border-slate-200"
+        capBadge.className = `px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums ${
+          roomObj.isFull
+            ? "bg-indigo-50 text-indigo-700 border border-indigo-200"
+            : "bg-emerald-50 text-emerald-700 border border-emerald-200"
         }`;
-        capBadge.textContent = `${roomObj.occupiedCount}/${roomObj.capacity} Occupied`;
+        capBadge.textContent = `${roomObj.occupiedCount}/${roomObj.capacity} beds`;
 
-        titleWrap.append(roomTitle, capBadge);
+        titleWrap.append(h3, capBadge);
 
-        const vacLabel = document.createElement("span");
-        vacLabel.className = `text-xs font-semibold tabular-nums ${
-          roomObj.vacantCount > 0 ? "text-emerald-600" : "text-slate-400"
+        const rightMeta = document.createElement("div");
+        rightMeta.className = "flex items-center gap-2";
+
+        const statusLabel = document.createElement("span");
+        statusLabel.className = `text-[11px] font-semibold tabular-nums ${
+          roomObj.vacantCount > 0 ? "text-emerald-700" : "text-slate-500"
         }`;
-        vacLabel.textContent = roomObj.vacantCount > 0 ? `${roomObj.vacantCount} Vacant` : "Full";
+        statusLabel.textContent = roomObj.vacantCount > 0 ? `${roomObj.vacantCount} vacant` : "Full";
 
-        header.append(titleWrap, vacLabel);
+        rightMeta.appendChild(statusLabel);
 
-        // Occupancy progress bar
+        if (roomObj.vacantCount > 0) {
+          const firstVacant = roomObj.beds.find(b => !b.occupied);
+          if (firstVacant) {
+            const quickAssignBtn = document.createElement("button");
+            quickAssignBtn.type = "button";
+            quickAssignBtn.className = "px-2 py-1 rounded-md text-[11px] font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer no-print";
+            quickAssignBtn.textContent = "+ Assign";
+            quickAssignBtn.onclick = () => openAssignModal(firstVacant.key);
+            rightMeta.appendChild(quickAssignBtn);
+          }
+        }
+
+        header.append(titleWrap, rightMeta);
+
+        // Occupancy bar strip
+        const barWrap = document.createElement("div");
+        barWrap.className = "h-1 w-full bg-slate-100";
+        const barFill = document.createElement("div");
         const pct = roomObj.capacity > 0 ? Math.min(100, (roomObj.occupiedCount / roomObj.capacity) * 100) : 0;
-        const progressTrack = document.createElement("div");
-        progressTrack.className = "w-full h-1.5 rounded-full bg-slate-100 overflow-hidden";
-        const progressFill = document.createElement("div");
-        progressFill.className = `h-full rounded-full transition-all duration-300 ${
-          roomObj.occupiedCount > roomObj.capacity
-            ? "bg-rose-500"
-            : roomObj.vacantCount > 0
-            ? "bg-emerald-500"
-            : "bg-indigo-600"
-        }`;
-        progressFill.style.width = `${pct}%`;
-        progressTrack.appendChild(progressFill);
+        barFill.className = `h-full transition-all duration-300 ${roomObj.isFull ? "bg-indigo-600" : "bg-emerald-500"}`;
+        barFill.style.width = `${pct}%`;
+        barWrap.appendChild(barFill);
 
-        // Bed rows
-        const bedsStack = document.createElement("div");
-        bedsStack.className = "space-y-2";
+        // Beds List
+        const bedsContainer = document.createElement("div");
+        bedsContainer.className = "p-3 space-y-2 flex-1";
 
         roomObj.beds.forEach(slot => {
-          const isHighlighted = slotMatchesFilters(slot, roomObj);
-          const row = document.createElement("div");
-
           if (!slot.occupied) {
-            row.className = `flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-dashed ${
-              isHighlighted ? "border-emerald-300 bg-emerald-50/40" : "border-slate-200 bg-slate-50/50 opacity-60"
-            }`;
+            const vacRow = document.createElement("div");
+            vacRow.className = "px-3 py-2 rounded-lg border border-dashed border-emerald-300 bg-emerald-50/40 flex items-center justify-between gap-2";
 
             const left = document.createElement("div");
-            left.className = "flex items-center gap-2 min-w-0";
-
+            left.className = "flex items-center gap-2 text-xs";
             const bedTag = document.createElement("span");
-            bedTag.className = "text-xs font-bold text-emerald-700 tabular-nums shrink-0";
-            bedTag.textContent = `B${slot.bed}`;
-
+            bedTag.className = "font-mono font-bold text-emerald-800 tabular-nums";
+            bedTag.textContent = `Bed ${slot.bed}`;
             const vacText = document.createElement("span");
-            vacText.className = "text-xs font-medium text-emerald-700 truncate";
-            vacText.textContent = "Vacant Bed";
-
+            vacText.className = "font-medium text-emerald-700";
+            vacText.textContent = "Vacant";
             left.append(bedTag, vacText);
 
             const assignBtn = document.createElement("button");
             assignBtn.type = "button";
-            assignBtn.className = "px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition shrink-0 cursor-pointer no-print";
-            assignBtn.textContent = "Assign Bed";
+            assignBtn.className = "px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer no-print";
+            assignBtn.textContent = "Assign";
             assignBtn.onclick = () => openAssignModal(slot.key);
 
-            row.append(left, assignBtn);
+            vacRow.append(left, assignBtn);
+            bedsContainer.appendChild(vacRow);
           } else {
-            row.className = `px-3 py-2 rounded-lg border ${
-              isHighlighted ? "border-slate-200/90 bg-slate-50/60" : "border-slate-100 bg-white opacity-45"
-            } flex items-start justify-between gap-2`;
+            const occRow = document.createElement("div");
+            occRow.className = "px-3 py-2 rounded-lg border border-slate-200/90 bg-slate-50/50 flex items-start justify-between gap-2";
 
             const infoCol = document.createElement("div");
             infoCol.className = "min-w-0 flex-1 space-y-1";
 
             const topLine = document.createElement("div");
-            topLine.className = "flex flex-wrap items-center gap-1.5";
+            topLine.className = "flex items-center gap-1.5 flex-wrap";
 
-            const bedTag = document.createElement("span");
-            bedTag.className = "text-xs font-bold text-indigo-700 tabular-nums";
-            bedTag.textContent = `B${slot.bed}`;
+            const bedNum = document.createElement("span");
+            bedNum.className = "font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-slate-200/80 text-slate-700 tabular-nums";
+            bedNum.textContent = `B${slot.bed}`;
 
-            const idSpan = document.createElement("span");
-            if (slot.empId) {
-              idSpan.className = "text-xs font-mono font-semibold text-slate-600 tabular-nums";
-              idSpan.textContent = `#${slot.empId}`;
-            } else {
-              idSpan.className = "inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300";
-              idSpan.textContent = "Missing ID";
-            }
-
-            const deptBadge = createDeptBadgeElement(slot.dept);
-
-            const natBadge = document.createElement("span");
-            natBadge.className = "inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-200";
-            natBadge.textContent = slot.nationality || "Unspecified";
-
-            topLine.append(bedTag, idSpan, deptBadge, natBadge);
-
-            const nameEl = document.createElement("div");
+            const nameEl = document.createElement("span");
             nameEl.className = "text-xs sm:text-sm font-semibold text-slate-900 truncate";
             nameEl.textContent = slot.name;
 
-            infoCol.append(topLine, nameEl);
+            topLine.append(bedNum, nameEl);
 
-            if (slot.notes) {
-              const noteEl = document.createElement("div");
-              noteEl.className = "text-[11px] text-slate-500 truncate";
-              noteEl.textContent = slot.notes;
-              infoCol.appendChild(noteEl);
+            if (slot.empId) {
+              const idEl = document.createElement("span");
+              idEl.className = "font-mono text-[11px] font-semibold text-slate-500 tabular-nums";
+              idEl.textContent = `#${slot.empId}`;
+              topLine.appendChild(idEl);
+            } else {
+              const warnEl = document.createElement("span");
+              warnEl.className = "text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300";
+              warnEl.textContent = "Missing ID";
+              topLine.appendChild(warnEl);
             }
 
+            const metaLine = document.createElement("div");
+            metaLine.className = "flex items-center gap-1.5 flex-wrap";
+            metaLine.appendChild(createDeptBadgeElement(slot.dept));
+
+            if (slot.nationality) {
+              const natBadge = document.createElement("span");
+              natBadge.className = "inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-white text-slate-700 border border-slate-200";
+              natBadge.textContent = slot.nationality;
+              metaLine.appendChild(natBadge);
+            }
+
+            infoCol.append(topLine, metaLine);
+
+            // Icon Action Buttons (Edit, Transfer, Check-Out)
             const actionsCol = document.createElement("div");
             actionsCol.className = "flex items-center gap-1 shrink-0 no-print";
 
-            const makeActionIconBtn = (titleText, labelText, btnClasses, svgInner, onClickFn) => {
-              const btn = document.createElement("button");
-              btn.type = "button";
-              btn.className = btnClasses;
-              btn.title = titleText;
-              btn.setAttribute("aria-label", labelText);
-              btn.onclick = onClickFn;
-
-              const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-              svg.setAttribute("class", "w-3.5 h-3.5");
-              svg.setAttribute("fill", "none");
-              svg.setAttribute("stroke", "currentColor");
-              svg.setAttribute("stroke-width", "2");
-              svg.setAttribute("viewBox", "0 0 24 24");
-              svg.setAttribute("aria-hidden", "true");
-              svg.innerHTML = svgInner;
-
-              btn.appendChild(svg);
-              return btn;
-            };
-
-            const editBtn = makeActionIconBtn(
+            const editIconBtn = createIconButton(
               "Edit Resident",
               `Edit ${slot.name}`,
-              "p-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 transition cursor-pointer",
-              '<path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />',
+              "M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z",
+              "text-slate-600 bg-white border-slate-200 hover:bg-slate-100 hover:text-slate-900",
               () => openEditModal(slot.key)
             );
 
-            const moveBtn = makeActionIconBtn(
-              "Transfer to Another Bed",
+            const transferIconBtn = createIconButton(
+              "Transfer Bed",
               `Transfer ${slot.name}`,
-              "p-1.5 rounded-md text-indigo-600 hover:text-indigo-800 hover:bg-indigo-100/80 transition cursor-pointer",
-              '<path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />',
+              "M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4",
+              "text-indigo-600 bg-indigo-50/70 border-indigo-200 hover:bg-indigo-100 hover:text-indigo-800",
               () => openTransferModal(slot.key)
             );
 
-            const outBtn = makeActionIconBtn(
+            const checkoutIconBtn = createIconButton(
               "Check-Out Resident",
               `Check out ${slot.name}`,
-              "p-1.5 rounded-md text-rose-600 hover:text-rose-800 hover:bg-rose-100/80 transition cursor-pointer",
-              '<path stroke-linecap="round" stroke-linejoin="round" d="M15 3H6a2 2 0 00-2 2v14a2 2 0 002 2h9m2-12l4 3-4 3m4-3H10" />',
+              "M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1",
+              "text-rose-600 bg-rose-50/70 border-rose-200 hover:bg-rose-100 hover:text-rose-800",
               () => openCheckoutModal(slot.key)
             );
 
-            actionsCol.append(editBtn, moveBtn, outBtn);
-            row.append(infoCol, actionsCol);
+            actionsCol.append(editIconBtn, transferIconBtn, checkoutIconBtn);
+            occRow.append(infoCol, actionsCol);
+            bedsContainer.appendChild(occRow);
           }
-
-          bedsStack.appendChild(row);
         });
 
-        card.append(header, progressTrack, bedsStack);
-        container.appendChild(card);
+        card.append(header, barWrap, bedsContainer);
+        gridEl.appendChild(card);
       });
+    }
+
+    // =========================================================================
+    // 5B. OUTSIDE / OFF-CAMP FACTORY STAFF
+    // =========================================================================
+    function externalStaffMatchesFilters(ext) {
+      const query = getSearchQuery();
+      const deptFilter = getSelectedDept();
+      const natFilter = getSelectedNationality();
+      const statusFilter = getSelectedStatus();
+
+      if (statusFilter === "VACANT" || statusFilter === "HAS_VACANCY" || statusFilter === "FULL") {
+        return false;
+      }
+
+      if (deptFilter !== "ALL" && normalizeDept(ext.dept) !== deptFilter) {
+        return false;
+      }
+
+      if (natFilter !== "ALL") {
+        const extNat = normalizeNationality(ext.nationality) || "Unspecified";
+        if (extNat !== natFilter) return false;
+      }
+
+      if (query) {
+        const hay = [
+          "outside",
+          "off-camp",
+          ext.empId,
+          ext.name,
+          ext.dept,
+          ext.nationality,
+          ext.housing,
+          ext.phone,
+          ext.notes
+        ].join(" ").toLowerCase();
+        if (!hay.includes(query)) return false;
+      }
+
+      return true;
+    }
+
+    function renderOutsideStaffTable() {
+      const tbody = document.getElementById("outside-tbody");
+      if (!tbody) return;
+      tbody.replaceChildren();
+
+      const list = Array.isArray(appState.externalStaff) ? appState.externalStaff : [];
+      const matching = list.filter(externalStaffMatchesFilters);
+
+      if (matching.length === 0) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 8;
+        td.className = "px-4 py-8 text-center text-sm text-slate-500";
+        td.textContent = list.length === 0
+          ? "No outside staff recorded yet. Click '+ Add Outside Staff' to add factory staff living outside."
+          : "No outside staff match the active search or filter.";
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      matching.forEach(ext => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-50/80 transition";
+
+        const tdId = document.createElement("td");
+        tdId.className = "px-3.5 py-2.5 font-mono text-xs font-semibold text-slate-800 whitespace-nowrap tabular-nums";
+        tdId.textContent = ext.empId || "—";
+
+        const tdName = document.createElement("td");
+        tdName.className = "px-3.5 py-2.5 font-semibold text-slate-900";
+        tdName.textContent = ext.name;
+
+        const tdDept = document.createElement("td");
+        tdDept.className = "px-3.5 py-2.5 whitespace-nowrap";
+        tdDept.appendChild(createDeptBadgeElement(ext.dept));
+
+        const tdNat = document.createElement("td");
+        tdNat.className = "px-3.5 py-2.5 text-xs text-slate-700 whitespace-nowrap";
+        tdNat.textContent = ext.nationality || "Unspecified";
+
+        const tdHousing = document.createElement("td");
+        tdHousing.className = "px-3.5 py-2.5 text-xs text-slate-700";
+        tdHousing.textContent = ext.housing || "Outside Camp";
+
+        const tdPhone = document.createElement("td");
+        tdPhone.className = "px-3.5 py-2.5 text-xs text-slate-600 whitespace-nowrap tabular-nums";
+        tdPhone.textContent = ext.phone || "—";
+
+        const tdNotes = document.createElement("td");
+        tdNotes.className = "px-3.5 py-2.5 text-xs text-slate-600 max-w-xs truncate";
+        tdNotes.textContent = ext.notes || "—";
+        if (ext.notes) tdNotes.title = ext.notes;
+
+        const tdActions = document.createElement("td");
+        tdActions.className = "px-3.5 py-2.5 text-right whitespace-nowrap no-print";
+
+        const btnGroup = document.createElement("div");
+        btnGroup.className = "inline-flex items-center gap-1";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "px-2 py-1 rounded text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer";
+        editBtn.textContent = "Edit";
+        editBtn.onclick = () => openExternalModal(ext.id);
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "px-2 py-1 rounded text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 transition cursor-pointer";
+        removeBtn.textContent = "Remove";
+        removeBtn.onclick = () => removeExternalStaff(ext.id);
+
+        btnGroup.append(editBtn, removeBtn);
+        tdActions.appendChild(btnGroup);
+
+        tr.append(tdId, tdName, tdDept, tdNat, tdHousing, tdPhone, tdNotes, tdActions);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openExternalModal(staffId) {
+      const existing = staffId
+        ? (appState.externalStaff || []).find(item => item.id === staffId)
+        : null;
+
+      setInputValue("external-edit-id", existing ? existing.id : "");
+      setText("external-modal-title", existing ? `Edit Outside Staff — ${existing.name}` : "Add Outside Staff");
+      setInputValue("external-emp-id", existing ? existing.empId : "");
+      setInputValue("external-name", existing ? existing.name : "");
+      setInputValue("external-dept", existing ? normalizeDept(existing.dept) : "Production");
+      setInputValue("external-nationality", existing ? existing.nationality : "");
+      setInputValue("external-housing", existing ? existing.housing : "");
+      setInputValue("external-phone", existing ? existing.phone : "");
+      setInputValue("external-notes", existing ? existing.notes : "");
+
+      openModal("external-modal");
+    }
+
+    function handleSaveExternalStaff(event) {
+      event.preventDefault();
+      const editId = (document.getElementById("external-edit-id")?.value || "").trim();
+      const empId = (document.getElementById("external-emp-id")?.value || "").trim();
+      const name = (document.getElementById("external-name")?.value || "").trim();
+      const dept = normalizeDept(document.getElementById("external-dept")?.value || "Production");
+      const nationality = normalizeNationality(document.getElementById("external-nationality")?.value || "");
+      const housing = (document.getElementById("external-housing")?.value || "").trim();
+      const phone = (document.getElementById("external-phone")?.value || "").trim();
+      const notes = (document.getElementById("external-notes")?.value || "").trim();
+
+      if (!name) {
+        showBanner("Staff full name is required.", "amber");
+        return;
+      }
+
+      if (!Array.isArray(appState.externalStaff)) {
+        appState.externalStaff = [];
+      }
+
+      if (editId) {
+        const item = appState.externalStaff.find(s => s.id === editId);
+        if (!item) return;
+        item.empId = empId;
+        item.name = name;
+        item.dept = dept;
+        item.nationality = nationality;
+        item.housing = housing;
+        item.phone = phone;
+        item.notes = notes;
+
+        appendLog("Update", "Outside", `Updated outside staff ${name}${empId ? ` (#${empId})` : ""} [${dept}, ${nationality || "Unspecified"}].`);
+        showBanner(`Updated outside staff ${name}.`, "indigo");
+      } else {
+        appState.externalStaff.unshift({
+          id: `ext-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          empId,
+          name,
+          dept,
+          nationality,
+          housing,
+          phone,
+          notes
+        });
+
+        appendLog("Check-In", "Outside", `Added outside staff ${name}${empId ? ` (#${empId})` : ""} [${dept}, ${nationality || "Unspecified"}${housing ? `, ${housing}` : ""}].`);
+        showBanner(`Added ${name} to Outside Staff.`, "emerald");
+      }
+
+      saveState();
+      closeModal("external-modal");
+      renderActiveTab();
+    }
+
+    function removeExternalStaff(staffId) {
+      if (!Array.isArray(appState.externalStaff)) return;
+      const idx = appState.externalStaff.findIndex(s => s.id === staffId);
+      if (idx === -1) return;
+      const [removed] = appState.externalStaff.splice(idx, 1);
+
+      appendLog("Check-Out", "Outside", `Removed outside staff ${removed.name}${removed.empId ? ` (#${removed.empId})` : ""} [${removed.dept}].`);
+      saveState();
+      renderActiveTab();
+      showBanner(`Removed ${removed.name} from Outside Staff.`, "emerald");
     }
 
     // =========================================================================
@@ -2415,7 +2773,7 @@
     function exportCSV() {
       // Explicitly NO "Bed ID" column
       const headers = [
-        "Room",
+        "Room / Housing",
         "Bed",
         "Status",
         "Employee ID",
@@ -2443,6 +2801,21 @@
         ].map(csvEscape).join(","));
       });
 
+      (appState.externalStaff || []).forEach(ext => {
+        lines.push([
+          ext.housing ? `Outside (${ext.housing})` : "Outside Camp",
+          "N/A",
+          "Living Outside",
+          ext.empId,
+          ext.name,
+          normalizeDept(ext.dept),
+          normalizeNationality(ext.nationality),
+          "",
+          ext.phone,
+          ext.notes
+        ].map(csvEscape).join(","));
+      });
+
       const bom = "\uFEFF";
       const blob = new Blob([bom + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
@@ -2455,7 +2828,7 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
 
-      showBanner("Exported CSV / Excel file (without Bed ID column).", "emerald");
+      showBanner("Exported CSV / Excel file including Outside Staff (without Bed ID column).", "emerald");
     }
 
     function exportJSON() {
@@ -2465,6 +2838,7 @@
         storageKey: STORAGE_KEY,
         exportedAt: new Date().toISOString(),
         slots: appState.slots,
+        externalStaff: appState.externalStaff || [],
         logs: appState.logs
       };
 
@@ -2521,6 +2895,7 @@
           importedSlots.sort((a, b) => (a.room - b.room) || (a.bed - b.bed));
 
           appState.slots = importedSlots;
+          appState.externalStaff = sanitizeExternalStaffList(parsed.externalStaff);
           appState.logs = Array.isArray(parsed.logs) ? parsed.logs : [];
           appendLog("System", "All", `Restored accommodation data from JSON file: ${file.name}.`);
           saveState();
