@@ -876,7 +876,7 @@
     // Baked-in defaults (automatically updated when you click "Download Ready HTML for GitHub")
     const BAKED_ONEDRIVE_URL = "";
     const BAKED_CLOUD_BIN_ID = "6b1684da75de94618d48deda";
-    const BAKED_CLOUD_READ_KEY = "";
+    const BAKED_CLOUD_READ_KEY = "$2a$10$VHCoH7PaE3QMdFRek2YxoOGsSp8MX0D3F5jMuFGUUFbrU91lMcymq";
     const BAKED_ADMIN_PIN = "1234";
 
     let isAdminMode = false;
@@ -1387,7 +1387,7 @@
 
     function requireAdmin() {
       if (!isAdminMode) {
-        showBanner(" (No Access) — Unlock to use this action.", "amber");
+        showBanner("(No Access) — Unlock to use this action.", "amber");
         return false;
       }
       return true;
@@ -1575,13 +1575,15 @@
 
         const headers = {};
         if (cfg.readKey) headers["X-Access-Key"] = cfg.readKey;
-        const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(cfg.binId)}/latest`, {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(cfg.binId)}/latest?_t=${Date.now()}`, {
           headers,
           cache: "no-store"
         });
         if (res.status === 401) {
           if (notifyUser) {
             showBanner("Cloud bin is Private (401). Add a Read/Master Key in Cloud Sync or set the bin to Public.", "amber");
+          } else {
+            showBanner("Cloud sync blocked (Private bin). Set bin to Public or export GitHub HTML with Visitor Read Key.", "amber");
           }
           return;
         }
