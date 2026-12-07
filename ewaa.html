@@ -30,6 +30,20 @@
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
+    .viewer-shaded {
+      background: repeating-linear-gradient(
+        -45deg,
+        #e2e8f0,
+        #e2e8f0 5px,
+        #cbd5e1 5px,
+        #cbd5e1 10px
+      );
+      color: #64748b !important;
+      border-radius: 6px;
+      padding: 1px 7px;
+      user-select: none;
+      display: inline-block;
+    }
     @media print {
       .no-print {
         display: none !important;
@@ -82,7 +96,7 @@
         </button>
 
         <!-- Cloud Sync Status Pill -->
-        <button id="cloud-status-btn" type="button" onclick="openCloudModal()" title="Configure or sync live cloud data" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200 transition cursor-pointer">
+        <button id="cloud-status-btn" type="button" onclick="if (requireAdmin()) openCloudModal();" title="Configure or sync live cloud data" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200 transition cursor-pointer">
           <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
           <span id="cloud-status-text">Cloud: Off</span>
         </button>
@@ -117,7 +131,7 @@
 
         <!-- Data & Settings Menu -->
         <div id="data-settings-wrapper" class="relative">
-          <button id="data-settings-btn" type="button" onclick="toggleDataSettingsMenu(event)" aria-haspopup="menu" aria-expanded="false" aria-controls="data-settings-menu" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 hover:border-slate-400 transition cursor-pointer">
+          <button id="data-settings-btn" type="button" onclick="if (requireAdmin()) toggleDataSettingsMenu(event);" aria-haspopup="menu" aria-expanded="false" aria-controls="data-settings-menu" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 hover:border-slate-400 transition cursor-pointer">
             <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -1304,11 +1318,16 @@
 
     function updateAdminUI() {
       document.querySelectorAll('[data-admin-only="true"]').forEach(el => {
-        el.classList.toggle("hidden", !isAdminMode);
+        el.classList.remove("hidden");
+        el.classList.toggle("opacity-75", !isAdminMode);
       });
 
       const btn = document.getElementById("admin-mode-btn");
       const label = document.getElementById("admin-mode-label");
+      const privacyBadge = document.getElementById("viewer-privacy-badge");
+      if (privacyBadge) {
+        privacyBadge.classList.toggle("hidden", isAdminMode);
+      }
       if (btn && label) {
         if (isAdminMode) {
           btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100 transition cursor-pointer";
@@ -1368,7 +1387,7 @@
 
     function requireAdmin() {
       if (!isAdminMode) {
-        showBanner("Viewer Mode is active. Click 'Viewer Mode (Unlock Edit)' to make changes.", "amber");
+        showBanner(" (No Access) — Unlock to use this action.", "amber");
         return false;
       }
       return true;
@@ -1384,45 +1403,8 @@
       openModal("cloud-sync-modal");
     }
 
-    function saveCloudConfig(event) {
+    async function saveCloudConfig(event) {
       event.preventDefault();
-      const oneDriveUrl = (document.getElementById("cloud-onedrive-url")?.value || "").trim();
-      const binId = (document.getElementById("cloud-bin-id")?.value || "").trim();
-      const readKey = (document.getElementById("cloud-read-key")?.value || "").trim();
-      const masterKey = (document.getElementById("cloud-master-key")?.value || "").trim();
-      const adminPin = (document.getElementById("cloud-admin-pin")?.value || "1234").trim() || "1234";
-
-      // Allow saving OneDrive link even when JSONBin Bin ID is blank
-      if (!oneDriveUrl && !binId && (readKey || masterKey)) {
-        showBanner("JSONBin Bin ID cannot be blank when using JSONBin keys.", "amber");
-        document.getElementById("cloud-bin-id")?.focus();
-        return;
-      }
-
-      localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify({
-        oneDriveUrl,
-        binId,
-        readKey: readKey || masterKey,
-        masterKey,
-        adminPin
-      }));
-
-      updateAdminUI();
-      closeModal("cloud-sync-modal");
-      if (oneDriveUrl) {
-        pullFromCloud(true);
-      } else if (binId) {
-        if (isAdminMode && masterKey) {
-          pushToCloud(true);
-        } else {
-          pullFromCloud(true);
-        }
-      } else {
-        showBanner("Cloud sync disabled (using local browser storage).", "indigo");
-      }
-    }
-
-    async function createBinAndPush() {
       if (!requireAdmin()) return;
       const oneDriveUrl = (document.getElementById("cloud-onedrive-url")?.value || "").trim();
       const existingBinId = (document.getElementById("cloud-bin-id")?.value || "").trim();
@@ -1502,7 +1484,6 @@
       cloudPollIntervalId = setInterval(() => {
         const cfg = getCloudConfig();
         if (!cfg.binId && !cfg.oneDriveUrl) return;
-        // Avoid overwriting active in-progress admin edits
         if (cfg.masterKey) return;
         pullFromCloud(false);
       }, 30000);
@@ -1618,7 +1599,6 @@
       if (!requireAdmin()) return;
       const cfg = getCloudConfig();
       const esc = (v) => String(v || "").replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-      // Ensure no modal or menu is left open inside the exported HTML file
       ["resident-modal", "external-modal", "transfer-modal", "checkout-modal", "capacity-modal", "reset-modal", "admin-unlock-modal", "cloud-sync-modal"].forEach(closeModal);
       closeDataSettingsMenu();
       let htmlSource = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
@@ -1894,7 +1874,6 @@
 
       const sortedNats = Object.entries(natCounts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 
-      // Update KPI cards
       document.getElementById("kpi-total-rooms").textContent = String(totalRooms);
       document.getElementById("kpi-total-beds").textContent = String(totalBeds);
       document.getElementById("kpi-avg-beds").textContent = `${avgBeds} beds / room`;
@@ -1909,7 +1888,6 @@
         ? `Top: ${sortedNats[0][0]} (${sortedNats[0][1]})`
         : "No nationalities recorded";
 
-      // Conditional Alerts Card
       const alerts = getDataAlerts();
       const alertsCard = document.getElementById("kpi-alerts-card");
       if (alertsCard) {
@@ -1922,7 +1900,6 @@
         }
       }
 
-      // Group summary badges
       const filters = getFilterValues();
       const factoryBadge = document.getElementById("total-factory-badge");
       const retailBadge = document.getElementById("total-retail-badge");
@@ -1950,14 +1927,12 @@
         outsideBadge.classList.toggle("ring-amber-300", appState.activeTab === "outside");
       }
 
-      // Tab badges
       const outsideTabBadge = document.getElementById("outside-badge-count");
       if (outsideTabBadge) outsideTabBadge.textContent = String(outsideTotal);
 
       const logTabBadge = document.getElementById("log-badge-count");
       if (logTabBadge) logTabBadge.textContent = String((appState.logs || []).length);
 
-      // Department pills
       const deptContainer = document.getElementById("dept-pills-container");
       if (deptContainer) {
         deptContainer.innerHTML = "";
@@ -1981,7 +1956,6 @@
         });
       }
 
-      // Nationality pills + dropdown options
       const natContainer = document.getElementById("nat-pills-container");
       const natSelect = document.getElementById("filter-nationality");
       const previousNat = natSelect ? natSelect.value : "ALL";
@@ -2018,7 +1992,6 @@
         });
       }
 
-      // Reset filters button visibility
       const clearBtn = document.getElementById("clear-pills-btn");
       const hasActiveFilter = Boolean(
         filters.search ||
@@ -2145,7 +2118,6 @@
         const card = document.createElement("article");
         card.className = "bg-white rounded-xl border border-slate-200/90 shadow-2xs p-4 flex flex-col justify-between gap-3 print-shadow-none print-break-avoid";
 
-        // Header
         const header = document.createElement("div");
         header.className = "flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100";
 
@@ -2176,7 +2148,6 @@
         header.appendChild(statusPill);
         card.appendChild(header);
 
-        // Beds list
         const bedsList = document.createElement("div");
         bedsList.className = "space-y-2";
 
@@ -2201,14 +2172,12 @@
 
             bedRow.appendChild(left);
 
-            if (isAdminMode) {
-              const assignBtn = document.createElement("button");
-              assignBtn.type = "button";
-              assignBtn.onclick = () => openAssignModal(bed.key);
-              assignBtn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition shrink-0 cursor-pointer no-print";
-              assignBtn.textContent = "Assign";
-              bedRow.appendChild(assignBtn);
-            }
+            const assignBtn = document.createElement("button");
+            assignBtn.type = "button";
+            assignBtn.onclick = () => openAssignModal(bed.key);
+            assignBtn.className = `px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition shrink-0 cursor-pointer no-print ${isAdminMode ? "" : "opacity-75"}`;
+            assignBtn.textContent = "Assign";
+            bedRow.appendChild(assignBtn);
           } else {
             bedRow.className = `rounded-xl border border-slate-200/80 bg-slate-50/70 px-3 py-2 flex items-center justify-between gap-2 ${
               matchesFilter ? "" : "opacity-45"
@@ -2228,16 +2197,14 @@
             resName.className = "text-xs sm:text-sm font-semibold text-slate-900 truncate";
             resName.textContent = bed.name;
 
+            topLine.appendChild(bedNum);
+            topLine.appendChild(resName);
+
             if (bed.empId) {
               const idTag = document.createElement("span");
               idTag.className = "text-[11px] font-mono text-slate-500";
               idTag.textContent = `#${bed.empId}`;
-              topLine.appendChild(bedNum);
-              topLine.appendChild(resName);
               topLine.appendChild(idTag);
-            } else {
-              topLine.appendChild(bedNum);
-              topLine.appendChild(resName);
             }
 
             const metaLine = document.createElement("div");
@@ -2255,33 +2222,31 @@
             info.appendChild(metaLine);
             bedRow.appendChild(info);
 
-            if (isAdminMode) {
-              const actions = document.createElement("div");
-              actions.className = "flex items-center gap-1 shrink-0 no-print";
+            const actions = document.createElement("div");
+            actions.className = `flex items-center gap-1 shrink-0 no-print ${isAdminMode ? "" : "opacity-75"}`;
 
-              actions.appendChild(createIconButton({
-                title: "Edit Resident",
-                className: "p-1.5 rounded-lg text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 transition cursor-pointer",
-                onClick: () => openEditResidentModal(bed.key),
-                svgPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />'
-              }));
+            actions.appendChild(createIconButton({
+              title: "Edit Resident",
+              className: "p-1.5 rounded-lg text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 transition cursor-pointer",
+              onClick: () => openEditResidentModal(bed.key),
+              svgPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />'
+            }));
 
-              actions.appendChild(createIconButton({
-                title: "Transfer Bed",
-                className: "p-1.5 rounded-lg text-slate-600 hover:text-sky-700 hover:bg-sky-50 transition cursor-pointer",
-                onClick: () => openTransferModal(bed.key),
-                svgPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />'
-              }));
+            actions.appendChild(createIconButton({
+              title: "Transfer Bed",
+              className: "p-1.5 rounded-lg text-slate-600 hover:text-sky-700 hover:bg-sky-50 transition cursor-pointer",
+              onClick: () => openTransferModal(bed.key),
+              svgPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />'
+            }));
 
-              actions.appendChild(createIconButton({
-                title: "Check Out",
-                className: "p-1.5 rounded-lg text-slate-600 hover:text-rose-700 hover:bg-rose-50 transition cursor-pointer",
-                onClick: () => openCheckoutModal(bed.key),
-                svgPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />'
-              }));
+            actions.appendChild(createIconButton({
+              title: "Check Out",
+              className: "p-1.5 rounded-lg text-slate-600 hover:text-rose-700 hover:bg-rose-50 transition cursor-pointer",
+              onClick: () => openCheckoutModal(bed.key),
+              svgPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />'
+            }));
 
-              bedRow.appendChild(actions);
-            }
+            bedRow.appendChild(actions);
           }
 
           bedsList.appendChild(bedRow);
@@ -2301,10 +2266,9 @@
       const filtered = (appState.externalStaff || []).filter(staff => externalStaffMatchesFilters(staff, filters));
 
       if (filtered.length === 0) {
-        const colCount = isAdminMode ? 8 : 7;
         tbody.innerHTML = `
           <tr>
-            <td colspan="${colCount}" class="px-4 py-8 text-center text-sm text-slate-500">
+            <td colspan="8" class="px-4 py-8 text-center text-sm text-slate-500">
               No outside staff match the current filters.
             </td>
           </tr>
@@ -2337,29 +2301,27 @@
         addCell(staff.phone, "px-3.5 py-2.5 text-slate-600");
         addCell(staff.notes, "px-3.5 py-2.5 text-slate-500 text-xs");
 
-        if (isAdminMode) {
-          const actTd = document.createElement("td");
-          actTd.className = "px-3.5 py-2.5 text-right whitespace-nowrap no-print";
-          const wrap = document.createElement("div");
-          wrap.className = "inline-flex items-center gap-1";
+        const actTd = document.createElement("td");
+        actTd.className = `px-3.5 py-2.5 text-right whitespace-nowrap no-print ${isAdminMode ? "" : "opacity-75"}`;
+        const wrap = document.createElement("div");
+        wrap.className = "inline-flex items-center gap-1";
 
-          wrap.appendChild(createIconButton({
-            title: "Edit Outside Staff",
-            className: "p-1.5 rounded-lg text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 transition cursor-pointer",
-            onClick: () => openExternalModal(staff.id),
-            svgPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />'
-          }));
+        wrap.appendChild(createIconButton({
+          title: "Edit Outside Staff",
+          className: "p-1.5 rounded-lg text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 transition cursor-pointer",
+          onClick: () => openExternalModal(staff.id),
+          svgPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />'
+        }));
 
-          wrap.appendChild(createIconButton({
-            title: "Remove Outside Staff",
-            className: "p-1.5 rounded-lg text-slate-600 hover:text-rose-700 hover:bg-rose-50 transition cursor-pointer",
-            onClick: () => deleteExternalStaff(staff.id),
-            svgPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />'
-          }));
+        wrap.appendChild(createIconButton({
+          title: "Remove Outside Staff",
+          className: "p-1.5 rounded-lg text-slate-600 hover:text-rose-700 hover:bg-rose-50 transition cursor-pointer",
+          onClick: () => deleteExternalStaff(staff.id),
+          svgPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />'
+        }));
 
-          actTd.appendChild(wrap);
-          tr.appendChild(actTd);
-        }
+        actTd.appendChild(wrap);
+        tr.appendChild(actTd);
 
         tbody.appendChild(tr);
       });
@@ -2411,10 +2373,9 @@
       if (countBadge) countBadge.textContent = String(rows.length);
 
       if (rows.length === 0) {
-        const colCount = isAdminMode ? 10 : 9;
         tbody.innerHTML = `
           <tr>
-            <td colspan="${colCount}" class="px-4 py-8 text-center text-sm text-slate-500">
+            <td colspan="10" class="px-4 py-8 text-center text-sm text-slate-500">
               No matching residents or staff found.
             </td>
           </tr>
@@ -2469,50 +2430,48 @@
         addTextCell(item.phone, "px-3.5 py-2.5 text-slate-600 whitespace-nowrap");
         addTextCell(item.notes, "px-3.5 py-2.5 text-slate-500 text-xs");
 
-        if (isAdminMode) {
-          const actTd = document.createElement("td");
-          actTd.className = "px-3.5 py-2.5 text-right whitespace-nowrap no-print";
-          const wrap = document.createElement("div");
-          wrap.className = "inline-flex items-center gap-1";
+        const actTd = document.createElement("td");
+        actTd.className = `px-3.5 py-2.5 text-right whitespace-nowrap no-print ${isAdminMode ? "" : "opacity-75"}`;
+        const wrap = document.createElement("div");
+        wrap.className = "inline-flex items-center gap-1";
 
-          if (item.type === "outside") {
-            wrap.appendChild(createIconButton({
-              title: "Edit Outside Staff",
-              className: "p-1.5 rounded-lg text-slate-600 hover:text-teal-700 hover:bg-teal-50 transition cursor-pointer",
-              onClick: () => openExternalModal(item.staff.id),
-              svgPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />'
-            }));
-          } else if (item.occupied) {
-            wrap.appendChild(createIconButton({
-              title: "Edit Resident",
-              className: "p-1.5 rounded-lg text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 transition cursor-pointer",
-              onClick: () => openEditResidentModal(item.slot.key),
-              svgPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />'
-            }));
-            wrap.appendChild(createIconButton({
-              title: "Transfer Bed",
-              className: "p-1.5 rounded-lg text-slate-600 hover:text-sky-700 hover:bg-sky-50 transition cursor-pointer",
-              onClick: () => openTransferModal(item.slot.key),
-              svgPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />'
-            }));
-            wrap.appendChild(createIconButton({
-              title: "Check Out",
-              className: "p-1.5 rounded-lg text-slate-600 hover:text-rose-700 hover:bg-rose-50 transition cursor-pointer",
-              onClick: () => openCheckoutModal(item.slot.key),
-              svgPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />'
-            }));
-          } else {
-            const assignBtn = document.createElement("button");
-            assignBtn.type = "button";
-            assignBtn.onclick = () => openAssignModal(item.slot.key);
-            assignBtn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer";
-            assignBtn.textContent = "Assign";
-            wrap.appendChild(assignBtn);
-          }
-
-          actTd.appendChild(wrap);
-          tr.appendChild(actTd);
+        if (item.type === "outside") {
+          wrap.appendChild(createIconButton({
+            title: "Edit Outside Staff",
+            className: "p-1.5 rounded-lg text-slate-600 hover:text-teal-700 hover:bg-teal-50 transition cursor-pointer",
+            onClick: () => openExternalModal(item.staff.id),
+            svgPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />'
+          }));
+        } else if (item.occupied) {
+          wrap.appendChild(createIconButton({
+            title: "Edit Resident",
+            className: "p-1.5 rounded-lg text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 transition cursor-pointer",
+            onClick: () => openEditResidentModal(item.slot.key),
+            svgPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />'
+          }));
+          wrap.appendChild(createIconButton({
+            title: "Transfer Bed",
+            className: "p-1.5 rounded-lg text-slate-600 hover:text-sky-700 hover:bg-sky-50 transition cursor-pointer",
+            onClick: () => openTransferModal(item.slot.key),
+            svgPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />'
+          }));
+          wrap.appendChild(createIconButton({
+            title: "Check Out",
+            className: "p-1.5 rounded-lg text-slate-600 hover:text-rose-700 hover:bg-rose-50 transition cursor-pointer",
+            onClick: () => openCheckoutModal(item.slot.key),
+            svgPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />'
+          }));
+        } else {
+          const assignBtn = document.createElement("button");
+          assignBtn.type = "button";
+          assignBtn.onclick = () => openAssignModal(item.slot.key);
+          assignBtn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer";
+          assignBtn.textContent = "Assign";
+          wrap.appendChild(assignBtn);
         }
+
+        actTd.appendChild(wrap);
+        tr.appendChild(actTd);
 
         tbody.appendChild(tr);
       });
@@ -3130,7 +3089,6 @@
     // =========================================================================
     document.addEventListener("DOMContentLoaded", () => {
       try {
-        // Always ensure modals and dropdown menus start closed on page load
         ["resident-modal", "external-modal", "transfer-modal", "checkout-modal", "capacity-modal", "reset-modal", "admin-unlock-modal", "cloud-sync-modal"].forEach(closeModal);
         closeDataSettingsMenu();
 
