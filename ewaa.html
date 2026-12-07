@@ -81,7 +81,7 @@
             </span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Live Bed Allocation, Off-Camp Staff, Resident Directory &amp; Movement Log
+            Live Bed Allocation, Off-Camp Staff, Resident Directory.
           </p>
         </div>
       </div>
@@ -105,7 +105,7 @@
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
           </svg>
-          + New Resident
+           New Resident
         </button>
 
         <button type="button" data-admin-only="true" onclick="openExternalModal(null)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-600 text-white hover:bg-teal-700 shadow-2xs transition cursor-pointer">
@@ -305,7 +305,7 @@
           <button id="total-outside-badge" type="button" onclick="filterByGroup('OUTSIDE')" title="View staff living outside camp" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-teal-600 text-white hover:bg-teal-700 shadow-xs transition cursor-pointer tabular-nums">
             Living Outside: 0 Staff
           </button>
-          <span class="text-xs text-slate-500">Click any badge or pill to view in Resident Directory</span>
+          <span class="text-xs text-slate-500">Click any badge or pill to view</span>
         </div>
         <button id="clear-pills-btn" type="button" onclick="resetAllFilters()" class="hidden self-start md:self-auto text-xs font-semibold text-indigo-600 hover:text-indigo-800 underline cursor-pointer no-print">
           Reset Active Filters
@@ -517,7 +517,8 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="resident-emp-id" class="block text-xs font-semibold text-slate-700 mb-1">Employee ID</label>
-            <input id="resident-emp-id" type="text" placeholder="e.g. 9250" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="resident-emp-id" type="text" oninput="updateResidentDuplicateHint()" placeholder="e.g. 9250" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <p id="resident-emp-dup-hint" class="hidden mt-1 text-xs font-medium text-rose-600"></p>
           </div>
           <div>
             <label for="resident-name" class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
@@ -588,7 +589,8 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="external-emp-id" class="block text-xs font-semibold text-slate-700 mb-1">Employee ID</label>
-            <input id="external-emp-id" type="text" placeholder="e.g. 9301" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <input id="external-emp-id" type="text" oninput="updateExternalDuplicateHint()" placeholder="e.g. 9301" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <p id="external-emp-dup-hint" class="hidden mt-1 text-xs font-medium text-rose-600"></p>
           </div>
           <div>
             <label for="external-name" class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
@@ -1331,10 +1333,10 @@
       if (btn && label) {
         if (isAdminMode) {
           btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100 transition cursor-pointer";
-          label.textContent = "Admin Mode (Lock)";
+          label.textContent = "(Lock)";
         } else {
           btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-100 transition cursor-pointer";
-          label.textContent = "Viewer Mode (Unlock Edit)";
+          label.textContent = "Viewer Mode (Unlock)";
         }
       }
 
@@ -1347,7 +1349,7 @@
           text.textContent = "Cloud: OneDrive Live";
         } else if (cfg.binId) {
           dot.className = "w-2 h-2 rounded-full bg-emerald-500";
-          text.textContent = cfg.masterKey ? "Cloud: Live Auto-Save" : "Cloud: Live Sync";
+          text.textContent = cfg.masterKey ? "Cloud" : "Cloud: Live Sync";
         } else {
           dot.className = "w-2 h-2 rounded-full bg-slate-400";
           text.textContent = "Cloud: Local Only";
@@ -1485,9 +1487,18 @@
         const cfg = getCloudConfig();
         if (!cfg.binId && !cfg.oneDriveUrl) return;
         if (cfg.masterKey) return;
+        if (document.hidden) return;
         pullFromCloud(false);
       }, 30000);
     }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) return;
+      const cfg = getCloudConfig();
+      if (!cfg.binId && !cfg.oneDriveUrl) return;
+      if (cfg.masterKey) return;
+      pullFromCloud(false);
+    });
 
     async function pushToCloud(notifyUser) {
       const cfg = getCloudConfig();
@@ -1582,8 +1593,6 @@
         if (res.status === 401) {
           if (notifyUser) {
             showBanner("Cloud bin is Private (401). Add a Read/Master Key in Cloud Sync or set the bin to Public.", "amber");
-          } else {
-            showBanner("Cloud sync blocked (Private bin). Set bin to Public or export GitHub HTML with Visitor Read Key.", "amber");
           }
           return;
         }
@@ -1671,9 +1680,9 @@
       const menu = document.getElementById("data-settings-menu");
       const btn = document.getElementById("data-settings-btn");
       if (!menu) return;
-      const isHidden = menu.classList.contains("hidden");
-      menu.classList.toggle("hidden", !isHidden);
-      if (btn) btn.setAttribute("aria-expanded", String(isHidden));
+      const isOpen = !menu.classList.contains("hidden");
+      menu.classList.toggle("hidden", isOpen);
+      if (btn) btn.setAttribute("aria-expanded", String(!isOpen));
     }
 
     function closeDataSettingsMenu() {
@@ -2549,6 +2558,76 @@
     // =========================================================================
     // 6. RESIDENT ASSIGN / EDIT / TRANSFER / CHECK-OUT / CAPACITY
     // =========================================================================
+    function findDuplicateEmployeeId(rawEmpId, exclude = {}) {
+      const normalized = String(rawEmpId || "").trim().toLowerCase();
+      if (!normalized) return null;
+
+      for (const s of appState.slots || []) {
+        if (!s.occupied) continue;
+        if (exclude.type === "slot" && exclude.key === s.key) continue;
+        if (String(s.empId || "").trim().toLowerCase() === normalized) {
+          return {
+            location: `Room ${s.room}, Bed ${s.bed}`,
+            name: s.name || "Occupied Bed"
+          };
+        }
+      }
+
+      for (const e of appState.externalStaff || []) {
+        if (exclude.type === "external" && exclude.id === e.id) continue;
+        if (String(e.empId || "").trim().toLowerCase() === normalized) {
+          return {
+            location: "Outside Staff",
+            name: e.name || "Outside Staff"
+          };
+        }
+      }
+
+      return null;
+    }
+
+    function updateResidentDuplicateHint() {
+      const input = document.getElementById("resident-emp-id");
+      const hint = document.getElementById("resident-emp-dup-hint");
+      if (!input || !hint) return;
+
+      const editKey = document.getElementById("resident-edit-slot-key")?.value || "";
+      const dup = findDuplicateEmployeeId(input.value, editKey ? { type: "slot", key: editKey } : {});
+
+      if (dup) {
+        hint.textContent = `Duplicate Employee ID: already assigned to ${dup.name} (${dup.location}).`;
+        hint.classList.remove("hidden");
+        input.classList.remove("border-slate-300", "focus:ring-indigo-500");
+        input.classList.add("border-rose-400", "focus:ring-rose-500");
+      } else {
+        hint.textContent = "";
+        hint.classList.add("hidden");
+        input.classList.remove("border-rose-400", "focus:ring-rose-500");
+        input.classList.add("border-slate-300", "focus:ring-indigo-500");
+      }
+    }
+
+    function updateExternalDuplicateHint() {
+      const input = document.getElementById("external-emp-id");
+      const hint = document.getElementById("external-emp-dup-hint");
+      if (!input || !hint) return;
+
+      const editId = document.getElementById("external-edit-id")?.value || "";
+      const dup = findDuplicateEmployeeId(input.value, editId ? { type: "external", id: editId } : {});
+
+      if (dup) {
+        hint.textContent = `Duplicate Employee ID: already assigned to ${dup.name} (${dup.location}).`;
+        hint.classList.remove("hidden");
+        input.classList.remove("border-slate-300", "focus:ring-teal-500");
+        input.classList.add("border-rose-400", "focus:ring-rose-500");
+      } else {
+        hint.textContent = "";
+        hint.classList.add("hidden");
+        input.classList.remove("border-rose-400", "focus:ring-rose-500");
+        input.classList.add("border-slate-300", "focus:ring-teal-500");
+      }
+    }
+
     function renderVacantQuickPicker(selectedKey) {
       const wrap = document.getElementById("vacant-quick-picker-wrap");
       const grid = document.getElementById("vacant-quick-picker-grid");
@@ -2607,6 +2686,7 @@
       setInputValue("resident-checkin", "");
       setInputValue("resident-phone", "");
       setInputValue("resident-notes", "");
+      updateResidentDuplicateHint();
 
       const select = document.getElementById("resident-slot-select");
       select.disabled = false;
@@ -2639,6 +2719,7 @@
       setInputValue("resident-checkin", slot.checkIn);
       setInputValue("resident-phone", slot.phone);
       setInputValue("resident-notes", slot.notes);
+      updateResidentDuplicateHint();
 
       const select = document.getElementById("resident-slot-select");
       select.disabled = true;
@@ -2661,6 +2742,16 @@
       if (!name) return;
 
       const empId = (document.getElementById("resident-emp-id")?.value || "").trim();
+      if (empId) {
+        const dup = findDuplicateEmployeeId(empId, editKey ? { type: "slot", key: editKey } : {});
+        if (dup) {
+          updateResidentDuplicateHint();
+          showBanner(`Employee ID #${empId} is already used by ${dup.name} (${dup.location}).`, "rose");
+          document.getElementById("resident-emp-id")?.focus();
+          return;
+        }
+      }
+
       const dept = normalizeDept(document.getElementById("resident-dept")?.value);
       const nationality = normalizeNationality(document.getElementById("resident-nationality")?.value);
       const checkIn = (document.getElementById("resident-checkin")?.value || "").trim();
@@ -2905,6 +2996,7 @@
       setInputValue("external-housing", existing ? existing.housing : "");
       setInputValue("external-phone", existing ? existing.phone : "");
       setInputValue("external-notes", existing ? existing.notes : "");
+      updateExternalDuplicateHint();
 
       openModal("external-modal");
       setTimeout(() => document.getElementById("external-name")?.focus(), 50);
@@ -2916,6 +3008,16 @@
 
       const editId = document.getElementById("external-edit-id")?.value || "";
       const empId = (document.getElementById("external-emp-id")?.value || "").trim();
+      if (empId) {
+        const dup = findDuplicateEmployeeId(empId, editId ? { type: "external", id: editId } : {});
+        if (dup) {
+          updateExternalDuplicateHint();
+          showBanner(`Employee ID #${empId} is already used by ${dup.name} (${dup.location}).`, "rose");
+          document.getElementById("external-emp-id")?.focus();
+          return;
+        }
+      }
+
       const name = (document.getElementById("external-name")?.value || "").trim();
       const dept = normalizeDept(document.getElementById("external-dept")?.value);
       const nationality = normalizeNationality(document.getElementById("external-nationality")?.value);
