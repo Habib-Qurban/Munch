@@ -3655,18 +3655,6 @@
   setTimeout(colorizeBadgesInDOM, 100);
 })();
 </script>
-<script>
-try {
-  const cfgKey = Object.keys(localStorage).find(k => k.toLowerCase().includes("cloud") || k.toLowerCase().includes("sync") || k.toLowerCase().includes("bin"));
-  if (cfgKey) localStorage.removeItem(cfgKey);
-} catch (_) {}
-</script>
-<script>
-try {
-  const cfgKey = Object.keys(localStorage).find(k => k.toLowerCase().includes("cloud") || k.toLowerCase().includes("sync") || k.toLowerCase().includes("bin"));
-  if (cfgKey) localStorage.removeItem(cfgKey);
-} catch (_) {}
-</script>
 <style>
   /* إخفاء حقل Housing / Area في نافذة Outside Staff */
   #external-housing, label[for="external-housing"] { display: none !important; }
