@@ -3840,4 +3840,776 @@ window.addEventListener("load", function() {
   }, true);
 })();
 </script>
+<style>
+  .doc-badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; white-space: nowrap; border: 1px solid transparent; }
+  .doc-valid   { background: #dcfce7; color: #166534; border-color: #86efac; }
+  .doc-warning { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+  .doc-expired { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+  .doc-empty   { background: #f1f5f9; color: #64748b; border-color: #e2e8f0; }
+</style>
+<script>
+window.__EWAA_PRELOADED_DOCS = {"9101":{"iqama":"2026-10-22","card":"1448/09/19","train":"1449/09/07"},"9051":{"iqama":"2026-08-23","card":"1449/05/03","train":"1449/11/25"},"6044":{"iqama":"2026-10-31","card":"1448/04/28","train":"1448/04/06"},"3099":{"iqama":"2026-10-27","card":"1448/11/12","train":"1450/09/05"},"9062":{"iqama":"2026-11-16","card":"1448/06/02","train":""},"3124":{"iqama":"2026-08-07","card":"1448/05/22","train":"1449/04/22"},"9222":{"iqama":"2027-05-01","card":"","train":""},"9050":{"iqama":"2026-05-22","card":"1448/06/02","train":"1449/04/29"},"2163":{"iqama":"2026-09-21","card":"1449/03/24","train":"1451/03/15"},"9102":{"iqama":"","card":"1447/09/07","train":"1449/12/02"},"9156":{"iqama":"","card":"1447/05/17","train":"1449/05/03"},"9198":{"iqama":"","card":"1447/10/29","train":"1449/10/20"},"9180":{"iqama":"2026-11-03","card":"1448/12/02","train":"1449/11/18"},"3250":{"iqama":"2026-09-27","card":"1448/09/07","train":"1450/07/22"},"9163":{"iqama":"2026-10-27","card":"1448/10/29","train":"1449/10/20"},"3245":{"iqama":"2026-11-04","card":"1448/09/23","train":"1448/12/02"},"2563":{"iqama":"2026-06-19","card":"1448/12/04","train":"1449/05/03"},"9166":{"iqama":"2026-08-06","card":"1449/01/21","train":"1449/08/24"},"3243":{"iqama":"2027-06-04","card":"1449/03/05","train":"1448/12/14"},"9164":{"iqama":"2026-04-08","card":"1448/12/02","train":"1449/08/24"},"9169":{"iqama":"2026-08-17","card":"1448/11/24","train":"1449/10/20"},"9165":{"iqama":"2026-07-30","card":"1449/02/29","train":"1449/08/24"},"9167":{"iqama":"2026-07-31","card":"1449/02/29","train":"1449/08/24"},"3131":{"iqama":"2026-09-01","card":"1448/12/02","train":"1448/12/04"},"9126":{"iqama":"2026-09-04","card":"1449/01/01","train":"1449/01/02"},"9182":{"iqama":"2025-03-07","card":"1447/12/06","train":"1449/11/28"},"9136":{"iqama":"2026-09-04","card":"1449/06/22","train":"1448/10/21"},"9188":{"iqama":"2035-04-19","card":"","train":""},"9199":{"iqama":"","card":"1448/08/28","train":"1450/08/23"},"9203":{"iqama":"","card":"1448/10/26","train":"1450/10/21"},"9189":{"iqama":"2035-04-09","card":"1449/05/09","train":"1450/02/15"},"9139":{"iqama":"2028-11-26","card":"1449/06/16","train":"1448/10/01"},"9225":{"iqama":"","card":"1449/06/22","train":"1451/06/19"},"9217":{"iqama":"2035-01-16","card":"1449/02/23","train":"1451/02/17"},"6037":{"iqama":"2026-09-07","card":"1448/06/09","train":"1449/02/25"},"9142":{"iqama":"2026-08-22","card":"1449/03/17","train":"1449/01/26"},"9105":{"iqama":"2026-10-15","card":"1449/01/14","train":"1449/12/02"},"9100":{"iqama":"2026-05-28","card":"1448/05/22","train":"1450/03/26"},"9104":{"iqama":"2026-11-11","card":"1449/04/27","train":"1451/03/15"},"2132":{"iqama":"2026-09-09","card":"1448/09/23","train":"1448/07/01"},"9175":{"iqama":"2026-07-06","card":"1448/10/08","train":"1449/09/24"},"9155":{"iqama":"2026-09-10","card":"1448/05/16","train":"1449/05/03"},"9145":{"iqama":"2026-08-01","card":"1448/07/26","train":"1450/06/12"},"9172":{"iqama":"2026-10-04","card":"1448/11/12","train":"1449/05/28"},"9099":{"iqama":"2026-08-20","card":"1448/09/24","train":"1449/09/07"},"53018":{"iqama":"2026-07-18","card":"1448/12/02","train":"1449/03/07"},"9204":{"iqama":"2026-07-24","card":"1447/02/26","train":"1447/05/29"},"2003":{"iqama":"2026-09-26","card":"1448/08/16","train":"1450/07/22"},"53029":{"iqama":"2026-07-01","card":"1449/01/21","train":"1449/02/25"},"9107":{"iqama":"2027-03-13","card":"1449/01/21","train":"1449/02/25"},"9181":{"iqama":"إقامة منتهية","card":"1447/11/27","train":"1449/11/18"},"9085":{"iqama":"2026-02-18","card":"1447/02/16","train":"1447/04/10"},"3122":{"iqama":"2026-10-08","card":"1448/06/16","train":"1448/03/24"},"3005":{"iqama":"2026-05-23","card":"1448/09/24","train":"1448/09/04"},"9070":{"iqama":"2026-09-14","card":"1449/02/29","train":"1448/04/13"},"3002":{"iqama":"2026-08-06","card":"1449/03/19","train":"1448/04/06"},"3112":{"iqama":"2026-08-04","card":"1449/03/05","train":"1448/09/25"},"3244":{"iqama":"2026-09-15","card":"1448/06/16","train":"1450/06/27"},"9044":{"iqama":"2026-10-23","card":"1449/04/28","train":"1449/03/28"},"9143":{"iqama":"2026-10-11","card":"1448/05/27","train":"1449/01/26"},"9176":{"iqama":"2026-12-26","card":"1449/02/29","train":"1449/09/24"},"9216":{"iqama":"2027-10-02","card":"","train":""},"9114":{"iqama":"2034-01-31","card":"1448/12/04","train":"1450/10/20"},"9116":{"iqama":"2029-10-29","card":"1448/12/04","train":"1450/10/20"},"53054":{"iqama":"2027-11-04","card":"","train":""},"11159":{"iqama":"2027-03-27","card":"1449/05/22","train":"1451/05/13"},"11124":{"iqama":"2029-05-17","card":"1448/12/28","train":"1450/06/19"},"9103":{"iqama":"2026-10-05","card":"1448/09/23","train":"1450/09/05"},"9087":{"iqama":"2026-07-29","card":"1448/05/01","train":"1449/04/08"},"9134":{"iqama":"2026-05-22","card":"1448/11/23","train":"1448/08/13"},"9132":{"iqama":"2026-10-02","card":"1448/11/10","train":"1450/08/30"},"9088":{"iqama":"2026-09-16","card":"1448/06/09","train":"1449/04/19"},"9160":{"iqama":"2026-10-22","card":"1448/11/23","train":"1449/05/28"},"9030":{"iqama":"2026-10-16","card":"1448/05/11","train":"1448/05/11"},"9040":{"iqama":"2026-10-09","card":"1448/11/23","train":"1448/04/06"},"9221":{"iqama":"إقامة منتهية","card":"","train":""},"9195":{"iqama":"NON","card":"1448/06/09","train":"1450/04/07"},"11110":{"iqama":"","card":"1449/01/22","train":"1449/02/11"},"9185":{"iqama":"2026-08-05","card":"1448/05/01","train":"1449/02/25"},"11008":{"iqama":"2026-08-18","card":"1449/05/11","train":"1451/05/18"}};
+</script>
+<div id="baladiya-edit-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md p-6 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+      <div>
+        <h3 class="text-base font-bold text-slate-900">تحديث وثائق الموظف / Renew Docs</h3>
+        <p id="b-modal-emp-info" class="text-xs font-semibold text-indigo-600 mt-0.5"></p>
+      </div>
+      <button type="button" id="b-modal-close" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+    </div>
+    <input type="hidden" id="b-modal-emp-id">
+    <div class="space-y-3">
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">تاريخ انتهاء الإقامة (Iqama Expiry - ميلادي)</label>
+        <input id="b-modal-iqama" type="text" placeholder="مثال: 2027-05-15" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500">
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">كرت البلدية للفحص (Baladiya Card - هجري)</label>
+        <input id="b-modal-card" type="text" placeholder="مثال: 1449/06/20" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500">
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">تدريب البلدية (Baladiya Training - هجري)</label>
+        <input id="b-modal-train" type="text" placeholder="مثال: 1450/04/10" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500">
+      </div>
+    </div>
+    <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+      <button type="button" id="b-modal-cancel" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">Cancel</button>
+      <button type="button" id="b-modal-save" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">Save Updates</button>
+    </div>
+  </div>
+</div>
+<script>
+window.__EWAA_B_CORE = (function() {
+  const DOCS_KEY = "ewaa_emp_docs_v1";
+  const PRELOADED = window.__EWAA_PRELOADED_DOCS || {};
+
+  let empDocs = {};
+  try { empDocs = JSON.parse(localStorage.getItem(DOCS_KEY) || "{}"); } catch (_) {}
+  Object.keys(PRELOADED).forEach(id => { if (!empDocs[id]) empDocs[id] = PRELOADED[id]; });
+  localStorage.setItem(DOCS_KEY, JSON.stringify(empDocs));
+
+  function getTodayHijriDays() {
+    try {
+      const fmt = new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura-nu-latn", { year: "numeric", month: "numeric", day: "numeric" });
+      const parts = fmt.formatToParts(new Date());
+      const y = parseInt((parts.find(p => p.type === "year") || {}).value.replace(/\D/g, ""), 10) || 1448;
+      const m = parseInt((parts.find(p => p.type === "month") || {}).value.replace(/\D/g, ""), 10) || 6;
+      const d = parseInt((parts.find(p => p.type === "day") || {}).value.replace(/\D/g, ""), 10) || 28;
+      return (y * 354.367) + ((m - 1) * 29.53) + d;
+    } catch (_) {
+      return (1448 * 354.367) + (5 * 29.53) + 28;
+    }
+  }
+
+  function getDocStatus(rawVal) {
+    const val = String(rawVal || "").trim();
+    if (!val || val === "." || val === "....." || val === "—" || val.toUpperCase() === "NON") return "empty";
+    if (val.includes("منتهي") || val.includes("منتهية")) return "expired";
+
+    const parts = val.split(/[\/\-]/).map(p => parseInt(p.replace(/\D/g, ""), 10)).filter(n => !isNaN(n));
+    if (parts.length < 2) return "valid";
+
+    let year  = parts[0] > 1000 ? parts[0] : (parts[2] || 0);
+    let month = parts[0] > 1000 ? (parts[1] || 1) : (parts[1] || 1);
+    let day   = parts[0] > 1000 ? (parts[2] || 1) : (parts[0] || 1);
+
+    if (year >= 1400 && year <= 1550) {
+      const targetDays = (year * 354.367) + ((month - 1) * 29.53) + day;
+      const diffDays = Math.round(targetDays - getTodayHijriDays());
+      if (diffDays < 0) return "expired";
+      if (diffDays <= 30) return "warning";
+      return "valid";
+    }
+    if (year >= 2000) {
+      const targetDate = new Date(year, month - 1, day);
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const diffDays = Math.ceil((targetDate - today) / (1000 * 60 * 60 * 24));
+      if (diffDays < 0) return "expired";
+      if (diffDays <= 30) return "warning";
+      return "valid";
+    }
+    return "valid";
+  }
+
+  function formatBadge(val) {
+    const clean = String(val || "").trim();
+    const display = (!clean || clean === "." || clean === ".....") ? "—" : clean;
+    return '<span class="doc-badge doc-' + getDocStatus(clean) + '">' + display + '</span>';
+  }
+
+  return { DOCS_KEY, getDocStatus, formatBadge };
+})();
+</script>
+<script>
+(function() {
+  const { DOCS_KEY, getDocStatus, formatBadge } = window.__EWAA_B_CORE;
+  window.__EWAA_B_STATE = { filter: "ALL", search: "" };
+
+  function getStaffList() {
+    const list = [];
+    if (typeof appState !== "undefined") {
+      (appState.slots || []).forEach(s => {
+        if (s.occupied) list.push({ empId: s.empId || "—", name: s.name || "—", dept: s.dept || "Production", nat: s.nationality || "", iqamaNo: s.notes || "—" });
+      });
+      (appState.externalStaff || []).forEach(e => {
+        list.push({ empId: e.empId || "—", name: e.name || "—", dept: e.dept || "Production", nat: e.nationality || "", iqamaNo: e.notes || "—" });
+      });
+    }
+    return list;
+  }
+
+  window.renderBaladiyaSection = function() {
+    const panel = document.getElementById("baladiya-tab-panel");
+    if (!panel) return;
+    let docsMap = {};
+    try { docsMap = JSON.parse(localStorage.getItem(DOCS_KEY) || "{}"); } catch (_) {}
+    const staff = getStaffList();
+
+    let expiredCount = 0, warningCount = 0;
+    const rows = staff.map(emp => {
+      const d = docsMap[emp.empId] || { iqama: "", card: "", train: "" };
+      const st1 = (String(emp.nat).toLowerCase() === "saudi") ? "valid" : getDocStatus(d.iqama), st2 = getDocStatus(d.card), st3 = getDocStatus(d.train);
+      const isExp = (st1 === "expired" || st2 === "expired" || st3 === "expired");
+      const isWarn = !isExp && (st1 === "warning" || st2 === "warning" || st3 === "warning");
+      if (isExp) expiredCount++;
+      if (isWarn) warningCount++;
+      return { ...emp, ...d, isExp, isWarn };
+    });
+
+    const badgeEl = document.getElementById("baladiya-alert-badge");
+    if (badgeEl) {
+      badgeEl.textContent = expiredCount;
+      badgeEl.style.display = expiredCount > 0 ? "inline-flex" : "none";
+    }
+
+    const fDeptEl = Array.from(document.querySelectorAll("select")).find(s => s.id !== "resident-dept" && s.id !== "external-dept" && Array.from(s.options).some(o => o.value === "Production"));
+    const fNatEl = Array.from(document.querySelectorAll("select")).find(s => Array.from(s.options).some(o => o.value === "Bangladeshi"));
+    const activeDept = fDeptEl ? fDeptEl.value : "ALL";
+    const activeNat = fNatEl ? fNatEl.value : "ALL";
+    const factoryList = (typeof FACTORY_DEPTS !== "undefined") ? FACTORY_DEPTS : ["Production","Packaging","Dispatch","Deco","Cleaner","Driver","WH","QC"];
+
+    const filtered = rows.filter(r => {
+      if (activeDept && activeDept !== "ALL") {
+        if (activeDept === "FACTORY") {
+          if (!factoryList.some(fd => fd.toLowerCase() === String(r.dept).toLowerCase())) return false;
+        } else if (String(r.dept).toLowerCase() !== activeDept.toLowerCase()) return false;
+      }
+      if (activeNat && activeNat !== "ALL" && String(r.nat).toLowerCase() !== activeNat.toLowerCase()) return false;
+      if (window.__EWAA_B_STATE.filter === "EXPIRED" && !r.isExp) return false;
+      if (window.__EWAA_B_STATE.filter === "WARNING" && !r.isWarn) return false;
+      if (window.__EWAA_B_STATE.filter === "VALID") {
+        const isSaudi = String(r.nat).toLowerCase() === "saudi";
+        const s1 = isSaudi ? "valid" : getDocStatus(r.iqama);
+        const s2 = getDocStatus(r.card);
+        const s3 = getDocStatus(r.train);
+        if (s1 !== "valid" || s2 !== "valid" || s3 !== "valid") return false;
+      }
+      if (window.__EWAA_B_STATE.search) {
+        const q = window.__EWAA_B_STATE.search.toLowerCase();
+        if (!String(r.empId).toLowerCase().includes(q) && !String(r.name).toLowerCase().includes(q) && !String(r.dept).toLowerCase().includes(q) && !String(r.iqamaNo).toLowerCase().includes(q)) return false;
+      }
+      return true;
+    });
+
+    const tbody = document.getElementById("baladiya-table-body");
+    if (tbody) {
+            tbody.innerHTML = filtered.map(r => {
+        const safeName = String(r.name).replace(/'/g, "");
+        const iqamaCell = (String(r.nat).toLowerCase() === "saudi")
+          ? '<span class="doc-badge" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe">Saudi (National ID)</span>'
+          : formatBadge(r.iqama);
+        return '<tr class="hover:bg-slate-50 border-b border-slate-100">' +
+          '<td class="px-4 py-3 text-xs font-mono font-bold text-slate-700">' + r.empId + '</td>' +
+          '<td class="px-4 py-3 text-xs font-bold text-slate-900">' + r.name + '</td>' +
+          '<td class="px-4 py-3 text-xs font-semibold text-slate-700">' + r.dept + '</td>' +
+          '<td class="px-4 py-3 text-xs font-mono text-slate-700">' + (r.iqamaNo || "—") + '</td>' +
+          '<td class="px-4 py-3 text-xs">' + iqamaCell + '</td>' +
+          '<td class="px-4 py-3 text-xs">' + formatBadge(r.card) + '</td>' +
+          '<td class="px-4 py-3 text-xs">' + formatBadge(r.train) + '</td>' +
+          '<td class="px-4 py-3 text-xs"><button type="button" onclick="window.openBaladiyaEdit(\'' + r.empId + '\', \'' + safeName + '\')" class="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold hover:bg-indigo-100">Edit</button></td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    const infoEl = document.getElementById("baladiya-count-info");
+    if (infoEl) infoEl.textContent = "Showing " + filtered.length + " of " + rows.length + " staff (Expired: " + expiredCount + " | Expiring Soon ≤30d: " + warningCount + ")";
+  };
+})();
+</script>
+<script>
+(function() {
+  const { DOCS_KEY } = window.__EWAA_B_CORE;
+
+  window.openBaladiyaEdit = function(empId, empName) {
+    if (!empId || empId === "—") { alert("لا يوجد رقم وظيفي مسجل لهذا الموظف."); return; }
+    let docs = {};
+    try { docs = JSON.parse(localStorage.getItem(DOCS_KEY) || "{}"); } catch (_) {}
+    const cur = docs[empId] || { iqama: "", card: "", train: "" };
+    document.getElementById("b-modal-emp-id").value = empId;
+    document.getElementById("b-modal-emp-info").textContent = empName + " (#" + empId + ")";
+    document.getElementById("b-modal-iqama").value = cur.iqama || "";
+    document.getElementById("b-modal-card").value = cur.card || "";
+    document.getElementById("b-modal-train").value = cur.train || "";
+    document.getElementById("baladiya-edit-modal").classList.remove("hidden");
+  };
+
+  function mountBaladiyaTab() {
+    const actBtn = Array.from(document.querySelectorAll("button")).find(b => b.textContent.includes("Activity Log"));
+    if (!actBtn || document.getElementById("tab-btn-baladiya")) return;
+
+    const tabBar = actBtn.parentNode;
+    const bBtn = document.createElement("button");
+    bBtn.id = "tab-btn-baladiya";
+    bBtn.type = "button";
+    bBtn.className = actBtn.className;
+    bBtn.innerHTML = '<span>Baladiya / Iqama</span> <span id="baladiya-alert-badge" class="ml-1.5 px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-100 text-rose-700" style="display:none">0</span>';
+    tabBar.insertBefore(bBtn, actBtn);
+
+    const panel = document.createElement("div");
+    panel.id = "baladiya-tab-panel";
+    panel.className = "hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 mt-4 space-y-4";
+    panel.innerHTML =
+      '<div class="flex flex-wrap items-center justify-between gap-3">' +
+        '<div><h2 class="text-lg font-bold text-slate-900">Baladiya & Iqama Validity Tracker</h2><p id="baladiya-count-info" class="text-xs text-slate-500 mt-0.5"></p></div>' +
+        '<div class="flex flex-wrap items-center gap-2">' +
+          '<input id="baladiya-search-input" type="text" placeholder="Search ID, Name, Dept, Iqama..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs w-56">' +
+          '<button type="button" data-bfilter="ALL" class="b-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">All</button><button type="button" data-bfilter="VALID" class="b-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Valid</button>' +
+          '<button type="button" data-bfilter="EXPIRED" class="b-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">Expired</button>' +
+          '<button type="button" data-bfilter="WARNING" class="b-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">Expiring Soon</button>' +
+          '<button type="button" id="b-export-csv-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700">Export CSV</button>' +
+          '<button type="button" id="b-import-csv-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white hover:bg-slate-900">Import CSV</button>' +
+          '<input type="file" id="b-import-file-input" accept=".csv" style="display:none">' +
+        '</div>' +
+      '</div>' +
+      '<div class="overflow-x-auto border border-slate-200 rounded-xl">' +
+        '<table class="min-w-full divide-y divide-slate-200">' +
+          '<thead class="bg-slate-50"><tr>' +
+            '<th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase">Employee ID</th>' +
+            '<th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase">Resident Name</th>' +
+            '<th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase">Department</th>' +
+            '<th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase">Iqama / ID</th>' +
+            '<th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase">Iqama / ID Expiry</th>' +
+            '<th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase">Baladiya Card</th>' +
+            '<th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase">Baladiya Training</th>' +
+            '<th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase">Actions</th>' +
+          '</tr></thead>' +
+          '<tbody id="baladiya-table-body" class="bg-white divide-y divide-slate-100"></tbody>' +
+        '</table>' +
+      '</div>';
+
+    tabBar.parentNode.insertAdjacentElement("afterend", panel);
+
+    const otherTabs = Array.from(tabBar.querySelectorAll("button")).filter(b => b.id !== "tab-btn-baladiya");
+    bBtn.addEventListener("click", () => {
+      let sib = panel.nextElementSibling;
+      while (sib) { sib.style.display = "none"; sib = sib.nextElementSibling; }
+      panel.classList.remove("hidden"); panel.style.display = "block";
+      otherTabs.forEach(ob => ob.className = actBtn.className.replace(/bg-indigo-600 text-white|border-indigo-600/g, "text-slate-600 hover:bg-slate-100"));
+      bBtn.className = "px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition-all inline-flex items-center";
+          // زر تصدير بيانات البلدية والإقامات كملف CSV (يفتح في Excel بترميز UTF-8 سليم)
+    document.getElementById("b-export-csv-btn").onclick = () => {
+      let docs = {};
+      try { docs = JSON.parse(localStorage.getItem(DOCS_KEY) || "{}"); } catch (_) {}
+      const staff = (typeof appState !== "undefined") ? [
+        ...(appState.slots || []).filter(s => s.occupied).map(s => ({ id: s.empId, name: s.name, dept: s.dept, iqamaNo: s.notes || "" })),
+        ...(appState.externalStaff || []).map(e => ({ id: e.empId, name: e.name, dept: e.dept, iqamaNo: e.notes || "" }))
+      ] : [];
+
+      const header = ["Employee ID", "Resident Name", "Department", "Iqama / ID", "Iqama / ID Expiry", "Baladiya Card", "Baladiya Training"];
+      const lines = [header.join(",")];
+      staff.forEach(st => {
+        const d = docs[st.id] || {};
+        const row = [
+          `"${String(st.id || "").replace(/"/g, '""')}"`,
+          `"${String(st.name || "").replace(/"/g, '""')}"`,
+          `"${String(st.dept || "").replace(/"/g, '""')}"`,
+          `"${String(st.iqamaNo || "").replace(/"/g, '""')}"`,
+          `"${String(d.iqama || "").replace(/"/g, '""')}"`,
+          `"${String(d.card || "").replace(/"/g, '""')}"`,
+          `"${String(d.train || "").replace(/"/g, '""')}"`
+        ];
+        lines.push(row.join(","));
+      });
+
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Baladiya_Iqama_Report_" + new Date().toISOString().slice(0,10) + ".csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    // زر استيراد ملف CSV لتحديث التواريخ دفعة واحدة
+    const bFileInp = document.getElementById("b-import-file-input");
+    document.getElementById("b-import-csv-btn").onclick = () => bFileInp.click();
+    bFileInp.onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        let docs = {};
+        try { docs = JSON.parse(localStorage.getItem(DOCS_KEY) || "{}"); } catch (_) {}
+        const lines = ev.target.result.split(/\r?\n/).filter(l => l.trim());
+        if (lines.length < 2) return;
+
+        // التعرف التلقائي على ترتيب الأعمدة (سواء الملف المصدر من النظام أو ملفك العربي القديم)
+        const headCols = lines[0].split(",").map(h => h.replace(/^"|"$/g, "").trim());
+        const is7Cols = headCols.length >= 7 || headCols.some(h => h.includes("Iqama / ID Expiry"));
+        const idxIqama = is7Cols ? 4 : 2;
+        const idxCard  = is7Cols ? 5 : 3;
+        const idxTrain = is7Cols ? 6 : 4;
+
+        let updated = 0;
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(",").map(c => c.replace(/^"|"$/g, "").trim());
+          const id = cols[0];
+          if (id) {
+            docs[id] = {
+              iqama: cols[idxIqama] || "",
+              card:  cols[idxCard]  || "",
+              train: cols[idxTrain] || ""
+            };
+            updated++;
+          }
+        }
+        localStorage.setItem(DOCS_KEY, JSON.stringify(docs));
+        window.renderBaladiyaSection();
+        bFileInp.value = "";
+        alert("تم استيراد وتحديث تواريخ الصلاحية لـ " + updated + " موظف بنجاح!");
+      };
+      reader.readAsText(file, "UTF-8");
+    };
+    window.renderBaladiyaSection();
+    });
+
+    otherTabs.forEach(ob => ob.addEventListener("click", () => {
+      panel.classList.add("hidden"); panel.style.display = "none";
+      let sib = panel.nextElementSibling;
+      while (sib) { sib.style.display = ""; sib = sib.nextElementSibling; }
+      bBtn.className = "px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all inline-flex items-center";
+    }));
+
+    document.getElementById("baladiya-search-input").addEventListener("input", e => {
+      window.__EWAA_B_STATE.search = e.target.value;
+          // زر تصدير بيانات البلدية والإقامات كملف CSV (يفتح في Excel بترميز UTF-8 سليم)
+    document.getElementById("b-export-csv-btn").onclick = () => {
+      let docs = {};
+      try { docs = JSON.parse(localStorage.getItem(DOCS_KEY) || "{}"); } catch (_) {}
+      const staff = (typeof appState !== "undefined") ? [
+        ...(appState.slots || []).filter(s => s.occupied).map(s => ({ id: s.empId, name: s.name, dept: s.dept, iqamaNo: s.notes || "" })),
+        ...(appState.externalStaff || []).map(e => ({ id: e.empId, name: e.name, dept: e.dept, iqamaNo: e.notes || "" }))
+      ] : [];
+
+      const header = ["Employee ID", "Resident Name", "Department", "Iqama / ID", "Iqama / ID Expiry", "Baladiya Card", "Baladiya Training"];
+      const lines = [header.join(",")];
+      staff.forEach(st => {
+        const d = docs[st.id] || {};
+        const row = [
+          `"${String(st.id || "").replace(/"/g, '""')}"`,
+          `"${String(st.name || "").replace(/"/g, '""')}"`,
+          `"${String(st.dept || "").replace(/"/g, '""')}"`,
+          `"${String(st.iqamaNo || "").replace(/"/g, '""')}"`,
+          `"${String(d.iqama || "").replace(/"/g, '""')}"`,
+          `"${String(d.card || "").replace(/"/g, '""')}"`,
+          `"${String(d.train || "").replace(/"/g, '""')}"`
+        ];
+        lines.push(row.join(","));
+      });
+
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Baladiya_Iqama_Report_" + new Date().toISOString().slice(0,10) + ".csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    // زر استيراد ملف CSV لتحديث التواريخ دفعة واحدة
+    const bFileInp = document.getElementById("b-import-file-input");
+    document.getElementById("b-import-csv-btn").onclick = () => bFileInp.click();
+    bFileInp.onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        let docs = {};
+        try { docs = JSON.parse(localStorage.getItem(DOCS_KEY) || "{}"); } catch (_) {}
+        const lines = ev.target.result.split(/\r?\n/).filter(l => l.trim());
+        if (lines.length < 2) return;
+
+        // التعرف التلقائي على ترتيب الأعمدة (سواء الملف المصدر من النظام أو ملفك العربي القديم)
+        const headCols = lines[0].split(",").map(h => h.replace(/^"|"$/g, "").trim());
+        const is7Cols = headCols.length >= 7 || headCols.some(h => h.includes("Iqama / ID Expiry"));
+        const idxIqama = is7Cols ? 4 : 2;
+        const idxCard  = is7Cols ? 5 : 3;
+        const idxTrain = is7Cols ? 6 : 4;
+
+        let updated = 0;
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(",").map(c => c.replace(/^"|"$/g, "").trim());
+          const id = cols[0];
+          if (id) {
+            docs[id] = {
+              iqama: cols[idxIqama] || "",
+              card:  cols[idxCard]  || "",
+              train: cols[idxTrain] || ""
+            };
+            updated++;
+          }
+        }
+        localStorage.setItem(DOCS_KEY, JSON.stringify(docs));
+        window.renderBaladiyaSection();
+        bFileInp.value = "";
+        alert("تم استيراد وتحديث تواريخ الصلاحية لـ " + updated + " موظف بنجاح!");
+      };
+      reader.readAsText(file, "UTF-8");
+    };
+    window.renderBaladiyaSection();
+    });
+
+    panel.querySelectorAll(".b-filter-btn").forEach(btn => btn.addEventListener("click", () => {
+      window.__EWAA_B_STATE.filter = btn.dataset.bfilter;
+      panel.querySelectorAll(".b-filter-btn").forEach(b => b.classList.remove("ring-2", "ring-indigo-500"));
+      btn.classList.add("ring-2", "ring-indigo-500");
+          // زر تصدير بيانات البلدية والإقامات كملف CSV (يفتح في Excel بترميز UTF-8 سليم)
+    document.getElementById("b-export-csv-btn").onclick = () => {
+      let docs = {};
+      try { docs = JSON.parse(localStorage.getItem(DOCS_KEY) || "{}"); } catch (_) {}
+      const staff = (typeof appState !== "undefined") ? [
+        ...(appState.slots || []).filter(s => s.occupied).map(s => ({ id: s.empId, name: s.name, dept: s.dept, iqamaNo: s.notes || "" })),
+        ...(appState.externalStaff || []).map(e => ({ id: e.empId, name: e.name, dept: e.dept, iqamaNo: e.notes || "" }))
+      ] : [];
+
+      const header = ["Employee ID", "Resident Name", "Department", "Iqama / ID", "Iqama / ID Expiry", "Baladiya Card", "Baladiya Training"];
+      const lines = [header.join(",")];
+      staff.forEach(st => {
+        const d = docs[st.id] || {};
+        const row = [
+          `"${String(st.id || "").replace(/"/g, '""')}"`,
+          `"${String(st.name || "").replace(/"/g, '""')}"`,
+          `"${String(st.dept || "").replace(/"/g, '""')}"`,
+          `"${String(st.iqamaNo || "").replace(/"/g, '""')}"`,
+          `"${String(d.iqama || "").replace(/"/g, '""')}"`,
+          `"${String(d.card || "").replace(/"/g, '""')}"`,
+          `"${String(d.train || "").replace(/"/g, '""')}"`
+        ];
+        lines.push(row.join(","));
+      });
+
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Baladiya_Iqama_Report_" + new Date().toISOString().slice(0,10) + ".csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    // زر استيراد ملف CSV لتحديث التواريخ دفعة واحدة
+    const bFileInp = document.getElementById("b-import-file-input");
+    document.getElementById("b-import-csv-btn").onclick = () => bFileInp.click();
+    bFileInp.onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        let docs = {};
+        try { docs = JSON.parse(localStorage.getItem(DOCS_KEY) || "{}"); } catch (_) {}
+        const lines = ev.target.result.split(/\r?\n/).filter(l => l.trim());
+        if (lines.length < 2) return;
+
+        // التعرف التلقائي على ترتيب الأعمدة (سواء الملف المصدر من النظام أو ملفك العربي القديم)
+        const headCols = lines[0].split(",").map(h => h.replace(/^"|"$/g, "").trim());
+        const is7Cols = headCols.length >= 7 || headCols.some(h => h.includes("Iqama / ID Expiry"));
+        const idxIqama = is7Cols ? 4 : 2;
+        const idxCard  = is7Cols ? 5 : 3;
+        const idxTrain = is7Cols ? 6 : 4;
+
+        let updated = 0;
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(",").map(c => c.replace(/^"|"$/g, "").trim());
+          const id = cols[0];
+          if (id) {
+            docs[id] = {
+              iqama: cols[idxIqama] || "",
+              card:  cols[idxCard]  || "",
+              train: cols[idxTrain] || ""
+            };
+            updated++;
+          }
+        }
+        localStorage.setItem(DOCS_KEY, JSON.stringify(docs));
+        window.renderBaladiyaSection();
+        bFileInp.value = "";
+        alert("تم استيراد وتحديث تواريخ الصلاحية لـ " + updated + " موظف بنجاح!");
+      };
+      reader.readAsText(file, "UTF-8");
+    };
+    window.renderBaladiyaSection();
+    }));
+
+    const closeMod = () => document.getElementById("baladiya-edit-modal").classList.add("hidden");
+    document.getElementById("b-modal-close").onclick = closeMod;
+    document.getElementById("b-modal-cancel").onclick = closeMod;
+    document.getElementById("b-modal-save").onclick = () => {
+      const id = document.getElementById("b-modal-emp-id").value.trim();
+      if (!id) return;
+      let docs = {};
+      try { docs = JSON.parse(localStorage.getItem(DOCS_KEY) || "{}"); } catch (_) {}
+      docs[id] = {
+        iqama: document.getElementById("b-modal-iqama").value.trim(),
+        card:  document.getElementById("b-modal-card").value.trim(),
+        train: document.getElementById("b-modal-train").value.trim()
+      };
+      localStorage.setItem(DOCS_KEY, JSON.stringify(docs));
+      closeMod();
+          // زر تصدير بيانات البلدية والإقامات كملف CSV (يفتح في Excel بترميز UTF-8 سليم)
+    document.getElementById("b-export-csv-btn").onclick = () => {
+      let docs = {};
+      try { docs = JSON.parse(localStorage.getItem(DOCS_KEY) || "{}"); } catch (_) {}
+      const staff = (typeof appState !== "undefined") ? [
+        ...(appState.slots || []).filter(s => s.occupied).map(s => ({ id: s.empId, name: s.name, dept: s.dept, iqamaNo: s.notes || "" })),
+        ...(appState.externalStaff || []).map(e => ({ id: e.empId, name: e.name, dept: e.dept, iqamaNo: e.notes || "" }))
+      ] : [];
+
+      const header = ["Employee ID", "Resident Name", "Department", "Iqama / ID", "Iqama / ID Expiry", "Baladiya Card", "Baladiya Training"];
+      const lines = [header.join(",")];
+      staff.forEach(st => {
+        const d = docs[st.id] || {};
+        const row = [
+          `"${String(st.id || "").replace(/"/g, '""')}"`,
+          `"${String(st.name || "").replace(/"/g, '""')}"`,
+          `"${String(st.dept || "").replace(/"/g, '""')}"`,
+          `"${String(st.iqamaNo || "").replace(/"/g, '""')}"`,
+          `"${String(d.iqama || "").replace(/"/g, '""')}"`,
+          `"${String(d.card || "").replace(/"/g, '""')}"`,
+          `"${String(d.train || "").replace(/"/g, '""')}"`
+        ];
+        lines.push(row.join(","));
+      });
+
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Baladiya_Iqama_Report_" + new Date().toISOString().slice(0,10) + ".csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    // زر استيراد ملف CSV لتحديث التواريخ دفعة واحدة
+    const bFileInp = document.getElementById("b-import-file-input");
+    document.getElementById("b-import-csv-btn").onclick = () => bFileInp.click();
+    bFileInp.onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        let docs = {};
+        try { docs = JSON.parse(localStorage.getItem(DOCS_KEY) || "{}"); } catch (_) {}
+        const lines = ev.target.result.split(/\r?\n/).filter(l => l.trim());
+        if (lines.length < 2) return;
+
+        // التعرف التلقائي على ترتيب الأعمدة (سواء الملف المصدر من النظام أو ملفك العربي القديم)
+        const headCols = lines[0].split(",").map(h => h.replace(/^"|"$/g, "").trim());
+        const is7Cols = headCols.length >= 7 || headCols.some(h => h.includes("Iqama / ID Expiry"));
+        const idxIqama = is7Cols ? 4 : 2;
+        const idxCard  = is7Cols ? 5 : 3;
+        const idxTrain = is7Cols ? 6 : 4;
+
+        let updated = 0;
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(",").map(c => c.replace(/^"|"$/g, "").trim());
+          const id = cols[0];
+          if (id) {
+            docs[id] = {
+              iqama: cols[idxIqama] || "",
+              card:  cols[idxCard]  || "",
+              train: cols[idxTrain] || ""
+            };
+            updated++;
+          }
+        }
+        localStorage.setItem(DOCS_KEY, JSON.stringify(docs));
+        window.renderBaladiyaSection();
+        bFileInp.value = "";
+        alert("تم استيراد وتحديث تواريخ الصلاحية لـ " + updated + " موظف بنجاح!");
+      };
+      reader.readAsText(file, "UTF-8");
+    };
+    window.renderBaladiyaSection();
+    };
+
+    document.addEventListener("change", e => {
+      if (e.target && e.target.tagName === "SELECT" && !panel.classList.contains("hidden")) {
+        setTimeout(window.renderBaladiyaSection, 30);
+      }
+    }, true);
+
+        // زر تصدير بيانات البلدية والإقامات كملف CSV (يفتح في Excel بترميز UTF-8 سليم)
+    document.getElementById("b-export-csv-btn").onclick = () => {
+      let docs = {};
+      try { docs = JSON.parse(localStorage.getItem(DOCS_KEY) || "{}"); } catch (_) {}
+      const staff = (typeof appState !== "undefined") ? [
+        ...(appState.slots || []).filter(s => s.occupied).map(s => ({ id: s.empId, name: s.name, dept: s.dept, iqamaNo: s.notes || "" })),
+        ...(appState.externalStaff || []).map(e => ({ id: e.empId, name: e.name, dept: e.dept, iqamaNo: e.notes || "" }))
+      ] : [];
+
+      const header = ["Employee ID", "Resident Name", "Department", "Iqama / ID", "Iqama / ID Expiry", "Baladiya Card", "Baladiya Training"];
+      const lines = [header.join(",")];
+      staff.forEach(st => {
+        const d = docs[st.id] || {};
+        const row = [
+          `"${String(st.id || "").replace(/"/g, '""')}"`,
+          `"${String(st.name || "").replace(/"/g, '""')}"`,
+          `"${String(st.dept || "").replace(/"/g, '""')}"`,
+          `"${String(st.iqamaNo || "").replace(/"/g, '""')}"`,
+          `"${String(d.iqama || "").replace(/"/g, '""')}"`,
+          `"${String(d.card || "").replace(/"/g, '""')}"`,
+          `"${String(d.train || "").replace(/"/g, '""')}"`
+        ];
+        lines.push(row.join(","));
+      });
+
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Baladiya_Iqama_Report_" + new Date().toISOString().slice(0,10) + ".csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    // زر استيراد ملف CSV لتحديث التواريخ دفعة واحدة
+    const bFileInp = document.getElementById("b-import-file-input");
+    document.getElementById("b-import-csv-btn").onclick = () => bFileInp.click();
+    bFileInp.onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        let docs = {};
+        try { docs = JSON.parse(localStorage.getItem(DOCS_KEY) || "{}"); } catch (_) {}
+        const lines = ev.target.result.split(/\r?\n/).filter(l => l.trim());
+        if (lines.length < 2) return;
+
+        // التعرف التلقائي على ترتيب الأعمدة (سواء الملف المصدر من النظام أو ملفك العربي القديم)
+        const headCols = lines[0].split(",").map(h => h.replace(/^"|"$/g, "").trim());
+        const is7Cols = headCols.length >= 7 || headCols.some(h => h.includes("Iqama / ID Expiry"));
+        const idxIqama = is7Cols ? 4 : 2;
+        const idxCard  = is7Cols ? 5 : 3;
+        const idxTrain = is7Cols ? 6 : 4;
+
+        let updated = 0;
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(",").map(c => c.replace(/^"|"$/g, "").trim());
+          const id = cols[0];
+          if (id) {
+            docs[id] = {
+              iqama: cols[idxIqama] || "",
+              card:  cols[idxCard]  || "",
+              train: cols[idxTrain] || ""
+            };
+            updated++;
+          }
+        }
+        localStorage.setItem(DOCS_KEY, JSON.stringify(docs));
+        window.renderBaladiyaSection();
+        bFileInp.value = "";
+        alert("تم استيراد وتحديث تواريخ الصلاحية لـ " + updated + " موظف بنجاح!");
+      };
+      reader.readAsText(file, "UTF-8");
+    };
+    window.renderBaladiyaSection();
+  }
+
+  setTimeout(mountBaladiyaTab, 150);
+})();
+</script>
+<script>
+(function() {
+  let activeTopKey = "";
+
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button, span, div");
+    if (!btn) return;
+    const txt = btn.textContent.trim();
+
+    let key = "";
+    if (txt.startsWith("Total Factory:")) key = "FACTORY";
+    else if (txt.startsWith("Total Retail:")) key = "RETAIL";
+    else if (txt.startsWith("Total BMD:")) key = "BMD";
+    else if (txt.startsWith("Living Outside:")) key = "OUTSIDE";
+    else return;
+
+    // التأكد أنه هو العنصر المباشر للشارة وليس حاوية كبيرة
+    if (btn.children.length > 2) return;
+
+    if (activeTopKey === key) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      activeTopKey = "";
+      if (key === "OUTSIDE") {
+        btn.classList.remove("ring-2", "ring-amber-300", "ring-yellow-300", "ring-offset-1");
+        const roomTab = Array.from(document.querySelectorAll("button")).find(b => b.textContent.includes("Room Matrix"));
+        if (roomTab) roomTab.click();
+        return;
+      }
+      const resetBtn = Array.from(document.querySelectorAll("button")).find(b => b.textContent.includes("Reset Active Filters"));
+      if (resetBtn) {
+        resetBtn.click();
+      } else {
+        document.querySelectorAll("select").forEach(s => {
+          if (s.id !== "resident-dept" && s.id !== "external-dept" && s.options.length > 0) {
+            s.selectedIndex = 0;
+            s.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        });
+        const roomTab = Array.from(document.querySelectorAll("button")).find(b => b.textContent.includes("Room Matrix"));
+        if (roomTab) roomTab.click();
+      }
+    } else {
+      activeTopKey = key;
+    }
+  }, true);
+
+  // تصفير الحالة إذا ضغط المستخدم على Reset Active Filters يدوياً
+  document.addEventListener("click", function(e) {
+    if (e.target.closest("button") && e.target.closest("button").textContent.includes("Reset Active Filters")) {
+      activeTopKey = "";
+    }
+  }, true);
+})();
+</script>
+<script>
+(function() {
+  const DOCS_KEY = "ewaa_emp_docs_v1";
+  const origSaveState = window.saveState;
+  if (typeof origSaveState === "function") {
+    window.saveState = function() {
+      if (typeof appState !== "undefined") {
+        try { appState.empDocs = JSON.parse(localStorage.getItem(DOCS_KEY) || "{}"); } catch (_) {}
+      }
+      return origSaveState.apply(this, arguments);
+    };
+  }
+  const origRender = window.renderActiveTab;
+  window.renderActiveTab = function() {
+    if (typeof appState !== "undefined" && appState.empDocs && Object.keys(appState.empDocs).length > 0) {
+      let localDocs = {};
+      try { localDocs = JSON.parse(localStorage.getItem(DOCS_KEY) || "{}"); } catch (_) {}
+      localStorage.setItem(DOCS_KEY, JSON.stringify({ ...localDocs, ...appState.empDocs }));
+    }
+    return origRender ? origRender.apply(this, arguments) : undefined;
+  };
+  const bSave = document.getElementById("b-modal-save");
+  if (bSave) bSave.addEventListener("click", () => setTimeout(() => { if (typeof window.saveState === "function") window.saveState(); }, 80));
+  const bImp = document.getElementById("b-import-file-input");
+  if (bImp) bImp.addEventListener("change", () => setTimeout(() => { if (typeof window.saveState === "function") window.saveState(); }, 250));
+})();
+</script>
 </body></html>
