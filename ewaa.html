@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <script>
 (function() {
-  const cfg = { oneDriveUrl: "", binId: "6b18631175de94618d4c9c61", readKey: "$2a$10$JJ..osYuUijHqsqn8I6He.1C7BY7G88x8rf/wYjXc2bYjIommNl6q", masterKey: "$2a$10$JJ..osYuUijHqsqn8I6He.1C7BY7G88x8rf/wYjXc2bYjIommNl6q" };
+  const cfg = { oneDriveUrl: "", binId: '6b18631175de94618d4c9c61', readKey: '$2a$10$JJ..osYuUijHqsqn8I6He.1C7BY7G88x8rf/wYjXc2bYjIommNl6q', masterKey: '$2a$10$JJ..osYuUijHqsqn8I6He.1C7BY7G88x8rf/wYjXc2bYjIommNl6q' };
   localStorage.setItem("ewaa_cloud_config_v1", JSON.stringify(cfg));
   window.addEventListener("DOMContentLoaded", function() {
     const binEl = document.getElementById("cloud-bin-id");
@@ -16,7 +16,7 @@
 </script>
 <script>
 (function() {
-  const cfg = { oneDriveUrl: "", binId: "6b18631175de94618d4c9c61", readKey: "$2a$10$JJ..osYuUijHqsqn8I6He.1C7BY7G88x8rf/wYjXc2bYjIommNl6q", masterKey: "$2a$10$JJ..osYuUijHqsqn8I6He.1C7BY7G88x8rf/wYjXc2bYjIommNl6q" };
+  const cfg = { oneDriveUrl: "", binId: '6b18631175de94618d4c9c61', readKey: '$2a$10$JJ..osYuUijHqsqn8I6He.1C7BY7G88x8rf/wYjXc2bYjIommNl6q', masterKey: '$2a$10$JJ..osYuUijHqsqn8I6He.1C7BY7G88x8rf/wYjXc2bYjIommNl6q' };
   localStorage.setItem("ewaa_cloud_config_v1", JSON.stringify(cfg));
 })();
 </script><style data-merge-styles="true"></style>
@@ -6977,7 +6977,36 @@ document.addEventListener("click", function(e) {
 
       // تحديد حالة الصف من ألوان الشارات أو النصوص بداخله
       const hasExpired = rowHtml.includes("rose") || rowHtml.includes("red") || rowText.includes("منتهية") || rowText.includes("expired");
-      const hasSoon = rowHtml.includes("amber") || rowHtml.includes("yellow") || rowText.includes("soon");
+      const isSoonDate = Array.from(tr.querySelectorAll("td")).slice(4, 7).some(td => {
+  const txt = td.textContent.trim();
+  let dt = null;
+  // 1. صيغة ميلادية DD/MM/YYYY (الإقامة)
+  let m = txt.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (m && parseInt(m[3], 10) > 2000) {
+    dt = new Date(parseInt(m[3], 10), parseInt(m[2], 10) - 1, parseInt(m[1], 10));
+  }
+  // 2. صيغة هجرية YYYY/MM/DD (كرت البلدية وتدريب البلدية)
+  let h = txt.match(/^(14\d{2})\/(\d{2})\/(\d{2})$/);
+  if (h) {
+    const hy = parseInt(h[1], 10), hm = parseInt(h[2], 10), hd = parseInt(h[3], 10);
+    const jd = Math.floor((11 * hy + 3) / 30) + 354 * hy + 30 * hm - Math.floor((hm - 1) / 2) + hd + 1948440 - 385;
+    let l = jd + 68569;
+    const n = Math.floor((4 * l) / 146097);
+    l = l - Math.floor((146097 * n + 3) / 4);
+    const i = Math.floor((4000 * (l + 1)) / 1461001);
+    l = l - Math.floor((1461 * i) / 4) + 31;
+    const j = Math.floor((80 * l) / 2447);
+    const day = l - Math.floor((2447 * j) / 80);
+    l = Math.floor(j / 11);
+    const month = j + 2 - 12 * l;
+    const year = 100 * (n - 49) + i + l;
+    dt = new Date(year, month - 1, day);
+  }
+  if (!dt || isNaN(dt.getTime())) return false;
+  const diffDays = (dt - new Date()) / 86400000;
+  return diffDays >= 0 && diffDays <= 30;
+});
+const hasSoon = rowHtml.includes("amber") || rowHtml.includes("yellow") || rowHtml.includes("orange") || rowText.includes("soon") || isSoonDate;
 
       let matchStatus = true;
       if (activeStatus === "EXPIRED") matchStatus = hasExpired;
@@ -7037,6 +7066,53 @@ document.addEventListener("click", function(e) {
     activeStatus = (activeStatus === clickedCode && clickedCode !== "ALL") ? "ALL" : clickedCode;
     applyBaladiyaTableFilter();
   }, true);
+})();
+</script>
+<script>
+(function() {
+  const K = '$2a$10$JJ..osYuUijHqsqn8I6He.1C7BY7G88x8rf/wYjXc2bYjIommNl6q';
+  const B = '6b18631175de94618d4c9c61';
+
+  function injectIntoCloudModal() {
+    const modal = document.getElementById("cloud-sync-modal");
+    if (!modal) return;
+    const inputs = Array.from(modal.querySelectorAll("input"));
+    // تعبئة Bin ID و Visitor Read Key و Admin Write Key تلقائياً
+    inputs.forEach(inp => {
+      const ph = (inp.placeholder || "").toLowerCase();
+      const id = (inp.id || "").toLowerCase();
+      if (id.includes("bin") || ph.includes("65f") || inp.value === B) {
+        inp.value = B;
+      } else if (id.includes("read") || id.includes("master") || id.includes("write") || inp.type === "password" || ph.includes("")) {
+        if (!inp.value) inp.value = K;
+      }
+    });
+  }
+
+  document.addEventListener("click", function(e) {
+    if (e.target && e.target.textContent && e.target.textContent.includes("Cloud Sync")) {
+      setTimeout(injectIntoCloudModal, 30);
+      setTimeout(injectIntoCloudModal, 150);
+    }
+  }, true);
+})();
+</script>
+<script>
+(function() {
+  const K = '$2a$10$JJ..osYuUijHqsqn8I6He.1C7BY7G88x8rf/wYjXc2bYjIommNl6q';
+  const B = '6b18631175de94618d4c9c61';
+  setInterval(() => {
+    const modal = document.getElementById("cloud-sync-modal");
+    if (!modal || modal.classList.contains("hidden")) return;
+    const textInputs = Array.from(modal.querySelectorAll("input")).filter(i => !i.placeholder.includes("1drv") && i.value !== "1010");
+    textInputs.forEach((inp, idx) => {
+      if (idx === 0 && !inp.value) inp.value = B;
+      if (idx >= 1 && !inp.value) {
+        inp.value = K;
+        inp.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    });
+  }, 150);
 })();
 </script>
 </body></html>
