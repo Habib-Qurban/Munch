@@ -4875,24 +4875,9 @@ window.__EWAA_B_CORE = (function() {
     renderUsersTable();
   };
 
+  document.addEventListener("click", function() { if (!currentSubUser || !currentSubUser.depts || currentSubUser.depts.length === 0) return; setTimeout(() => { ["resident-dept", "external-dept"].forEach(id => { const sel = document.getElementById(id); if (!sel) return; Array.from(sel.options).forEach(opt => { const allowed = currentSubUser.depts.some(d => d.toLowerCase() === opt.value.toLowerCase()); opt.style.display = allowed ? "" : "none"; opt.disabled = !allowed; }); if (!currentSubUser.depts.some(d => d.toLowerCase() === sel.value.toLowerCase())) { sel.value = currentSubUser.depts[0]; } }); }, 30); }, true);
   setTimeout(mountUsersButton, 200);
 })();
 </script>
-  document.addEventListener("click", function() {
-    if (!currentSubUser || !currentSubUser.depts || currentSubUser.depts.length === 0) return;
-    setTimeout(() => {
-      ["resident-dept", "external-dept"].forEach(id => {
-        const sel = document.getElementById(id);
-        if (!sel) return;
-        Array.from(sel.options).forEach(opt => {
-          const allowed = currentSubUser.depts.some(d => d.toLowerCase() === opt.value.toLowerCase());
-          opt.style.display = allowed ? "" : "none";
-          opt.disabled = !allowed;
-        });
-        if (!currentSubUser.depts.some(d => d.toLowerCase() === sel.value.toLowerCase())) {
-          sel.value = currentSubUser.depts[0];
-        }
-      });
-    }, 30);
-  }, true);
+  
 </body></html>
