@@ -2,7 +2,7 @@
 <html lang="en"><head><style data-merge-styles="true"></style>
   <style data-merge-styles="true"></style><meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ewaa Factory Accommodation Tracker</title>
+  <title>Munch Factory Staff, Accommodation &amp; Baladiya</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -73,20 +73,16 @@
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/90 shadow-2xs no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div class="flex items-start sm:items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-xs">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9h.01M9 12h.01M9 15h.01M13 13h.01M13 16h.01"></path>
-          </svg>
-        </div>
+        <img src="https://framerusercontent.com/images/Q619AhkVb99gocBmOBY0wubVpCk.png?scale-down-to=512&width=1600&height=819" alt="Munch" class="h-16 w-auto object-contain shrink-0" style="filter: brightness(0) saturate(100%) invert(8%) sepia(65%) saturate(3800%) hue-rotate(228deg) brightness(88%) contrast(106%);">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Factory Staff &amp; Factory Accommodation (Ewaa)</h1>
+            <h1 class="text-2xl font-bold tracking-tight text-slate-900">Munch Factory Staff, Accommodation &amp; Baladiya</h1>
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
               JED Camp
             </span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Live Bed Allocation, Off-Camp Staff, Resident Directory.
+            Jeddah Facility • Accommodation, Residency (Iqama) & Baladiya Tracker
           </p>
         </div>
       </div>
@@ -4323,11 +4319,253 @@ if (typeof refreshSummaryAndFilters === "function") refreshSummaryAndFilters();
   Object.keys(localStorage).forEach(k => {
     try {
       const v = localStorage.getItem(k) || "";
-      if (v.includes("6b1684da75de94618d48deda") || v.includes("$2a$10$") || k.toLowerCase().includes("cloud")) {
+      if (v.includes("") || v.includes("$2a$10$") || k.toLowerCase().includes("cloud")) {
         localStorage.removeItem(k);
       }
     } catch (_) {}
   });
+})();
+</script>
+<div id="ewaa-users-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+      <div>
+        <h3 class="text-base font-bold text-slate-900">إدارة المستخدمين والصلاحيات (Users & Permissions)</h3>
+        <p class="text-xs text-slate-500 mt-0.5">أنشئ رمز دخول (PIN) لكل موظف وحدد له الأقسام المسموح له بتعديلها فقط</p>
+      </div>
+      <button type="button" id="u-modal-close" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+    </div>
+
+    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">اسم الموظف / المسمى *</label>
+          <input id="u-inp-name" type="text" placeholder="مثال: فهد - شؤون البلدية" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">رمز الدخول السري (PIN) *</label>
+          <input id="u-inp-pin" type="text" placeholder="مثال: 0530" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-mono">
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1.5">الصلاحيات والأقسام المسموحة للتعديل:</label>
+        <div class="flex flex-wrap gap-2 mb-2">
+          <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 text-xs font-bold text-emerald-800 cursor-pointer">
+            <input type="checkbox" id="u-perm-baladiya" class="rounded text-emerald-600">
+            <span>تعديل قسم البلدية والإقامات (Baladiya / Iqama)</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-sky-200 bg-sky-50 text-xs font-bold text-sky-800 cursor-pointer">
+            <input type="checkbox" id="u-perm-addstaff" class="rounded text-sky-600">
+            <span>إضافة موظفين جدد (+ Add Staff)</span>
+          </label>
+        </div>
+        <div id="u-depts-checkboxes" class="flex flex-wrap gap-2 p-2.5 rounded-lg border border-slate-200 bg-white"></div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" id="u-btn-save" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">+ حفظ المستخدم / Save User</button>
+      </div>
+    </div>
+
+    <div class="border border-slate-200 rounded-xl overflow-hidden">
+      <table class="min-w-full divide-y divide-slate-200">
+        <thead class="bg-slate-50">
+          <tr>
+            <th class="px-3 py-2 text-left text-xs font-bold text-slate-600">User / Name</th>
+            <th class="px-3 py-2 text-left text-xs font-bold text-slate-600">PIN</th>
+            <th class="px-3 py-2 text-left text-xs font-bold text-slate-600">Allowed Permissions</th>
+            <th class="px-3 py-2 text-left text-xs font-bold text-slate-600">Action</th>
+          </tr>
+        </thead>
+        <tbody id="u-users-tbody" class="bg-white divide-y divide-slate-100 text-xs"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<style>
+  body:not(.admin-unlocked):not(.perm-baladiya) #baladiya-tab-panel button[onclick*="openBaladiyaEdit"],
+  body:not(.admin-unlocked):not(.perm-baladiya) #b-import-csv-btn { display: none !important; }
+  body.perm-addstaff button[onclick*="openAssignModal"],
+  body.perm-addstaff button[onclick*="openExternalModal"] { display: inline-flex !important; }
+  body:not(.admin-unlocked) #open-users-manager-btn { display: none !important; }
+</style>
+<script>
+window.__EWAA_U_CORE = (function() {
+  const USERS_KEY = "ewaa_custom_users_v1";
+  let currentSubUser = null;
+
+  function loadUsers() {
+    try {
+      const list = JSON.parse(localStorage.getItem(USERS_KEY) || "null");
+      if (Array.isArray(list)) return list;
+    } catch (_) {}
+    return [{ name: "Fahad", pin: "0530", baladiya: true, addStaff: false, depts: [] }];
+  }
+
+  function saveUsers(list) {
+    localStorage.setItem(USERS_KEY, JSON.stringify(list));
+  }
+
+  function enforce() {
+    const isAdmin = document.body.textContent.includes("Admin Edit Mode unlocked") || document.body.textContent.includes("Admin Unlocked");
+    if (isAdmin) {
+      document.body.classList.add("admin-unlocked");
+      document.body.classList.remove("perm-baladiya", "perm-addstaff");
+      currentSubUser = null;
+      return;
+    }
+    document.body.classList.remove("admin-unlocked");
+    if (!currentSubUser) {
+      document.body.classList.remove("perm-baladiya", "perm-addstaff");
+      return;
+    }
+    document.body.classList.toggle("perm-baladiya", !!currentSubUser.baladiya);
+    document.body.classList.toggle("perm-addstaff", !!currentSubUser.addStaff);
+
+    const allowedDepts = (currentSubUser.depts || []).map(d => d.toLowerCase());
+    if (allowedDepts.length > 0) {
+      document.querySelectorAll("table tbody tr").forEach(tr => {
+        if (tr.closest("#baladiya-tab-panel") || tr.closest("#ewaa-users-modal")) return;
+        const rowTxt = tr.textContent.toLowerCase();
+        const ok = allowedDepts.some(d => rowTxt.includes(d));
+        tr.querySelectorAll("button").forEach(btn => { btn.style.display = ok ? "" : "none"; });
+      });
+    }
+  }
+
+  setInterval(enforce, 500);
+
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn || btn.textContent.trim() !== "Unlock") return;
+    const modal = btn.closest("div.fixed, div[id*='modal']") || document.body;
+    const pinInput = modal.querySelector("input[type='password'], input[type='text']");
+    if (!pinInput) return;
+
+    const matched = loadUsers().find(u => u.pin === pinInput.value.trim());
+    if (matched) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      currentSubUser = matched;
+      pinInput.value = "";
+      const closeBtn = Array.from(modal.querySelectorAll("button")).find(b => b.textContent.trim() === "Cancel" || b.textContent.trim() === "×");
+      if (closeBtn) closeBtn.click();
+
+      let banner = document.getElementById("subuser-active-banner");
+      if (!banner) {
+        banner = document.createElement("div");
+        banner.id = "subuser-active-banner";
+        banner.className = "fixed bottom-4 right-4 z-40 bg-emerald-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold flex items-center gap-3";
+        document.body.appendChild(banner);
+      }
+      const tags = [matched.baladiya ? "Baladiya / Iqama" : "", matched.addStaff ? "+ Add Staff" : "", ...(matched.depts || [])].filter(Boolean).join(", ");
+      banner.innerHTML = '<span>👤 ' + matched.name + ' (' + tags + ')</span><button type="button" id="subuser-logout-btn" class="px-2 py-0.5 rounded bg-rose-600 text-white text-[11px]">Lock</button>';
+      document.getElementById("subuser-logout-btn").onclick = () => { currentSubUser = null; banner.remove(); enforce(); };
+
+      if (matched.baladiya && (!matched.depts || matched.depts.length === 0)) {
+        const bTab = document.getElementById("tab-btn-baladiya");
+        if (bTab) bTab.click();
+      }
+      enforce();
+    }
+  }, true);
+
+  document.addEventListener("click", function() {
+    if (!currentSubUser || !currentSubUser.depts || currentSubUser.depts.length === 0) return;
+    setTimeout(() => {
+      ["resident-dept", "external-dept"].forEach(id => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        Array.from(sel.options).forEach(opt => {
+          const ok = currentSubUser.depts.some(d => d.toLowerCase() === opt.value.toLowerCase());
+          opt.style.display = ok ? "" : "none"; opt.disabled = !ok;
+        });
+        if (!currentSubUser.depts.some(d => d.toLowerCase() === sel.value.toLowerCase())) sel.value = currentSubUser.depts[0];
+      });
+    }, 30);
+  }, true);
+
+  return { loadUsers, saveUsers };
+})();
+</script>
+<script>
+(function() {
+  const { loadUsers, saveUsers } = window.__EWAA_U_CORE;
+
+  function renderUsersTable() {
+    const tbody = document.getElementById("u-users-tbody");
+    if (!tbody) return;
+    tbody.innerHTML = loadUsers().map((u, idx) => {
+      const tags = [];
+      if (u.baladiya) tags.push('<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">Baladiya / Iqama</span>');
+      if (u.addStaff) tags.push('<span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-bold">+ Add Staff</span>');
+      (u.depts || []).forEach(d => tags.push('<span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">' + d + '</span>'));
+      return '<tr>' +
+        '<td class="px-3 py-2.5 font-bold text-slate-900">' + u.name + '</td>' +
+        '<td class="px-3 py-2.5 font-mono font-bold text-indigo-700">' + u.pin + '</td>' +
+        '<td class="px-3 py-2.5 flex flex-wrap gap-1">' + (tags.join(" ") || '<span class="text-slate-400">View Only</span>') + '</td>' +
+        '<td class="px-3 py-2.5"><button type="button" onclick="window.deleteCustomUser(' + idx + ')" class="px-2 py-1 rounded bg-rose-50 text-rose-700 border border-rose-200 font-bold hover:bg-rose-100">Delete</button></td>' +
+      '</tr>';
+    }).join("");
+  }
+
+  window.deleteCustomUser = function(idx) {
+    const list = loadUsers();
+    list.splice(idx, 1);
+    saveUsers(list);
+    renderUsersTable();
+  };
+
+  function openUsersModal() {
+    const box = document.getElementById("u-depts-checkboxes");
+    const allDepts = (typeof DEPARTMENTS !== "undefined") ? DEPARTMENTS : ["Production","Packaging","Dispatch","Deco","Cleaner","Driver","WH","QC","Retail","BMD"];
+    box.innerHTML = allDepts.map(d =>
+      '<label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer">' +
+        '<input type="checkbox" value="' + d + '" class="u-dept-chk rounded text-indigo-600">' +
+        '<span>' + d + '</span>' +
+      '</label>'
+    ).join("");
+    renderUsersTable();
+    document.getElementById("ewaa-users-modal").classList.remove("hidden");
+  }
+
+  function mountUsersButton() {
+    const cloudBtn = Array.from(document.querySelectorAll("button")).find(b => b.textContent.includes("Cloud Sync"));
+    if (!cloudBtn || document.getElementById("open-users-manager-btn")) return;
+    const uBtn = document.createElement("button");
+    uBtn.id = "open-users-manager-btn";
+    uBtn.type = "button";
+    uBtn.className = cloudBtn.className;
+    uBtn.textContent = "Manage Users & PINs";
+    uBtn.onclick = openUsersModal;
+    cloudBtn.parentNode.insertBefore(uBtn, cloudBtn.nextSibling);
+  }
+
+  document.getElementById("u-modal-close").onclick = () => document.getElementById("ewaa-users-modal").classList.add("hidden");
+  document.getElementById("u-btn-save").onclick = () => {
+    const name = document.getElementById("u-inp-name").value.trim();
+    const pin = document.getElementById("u-inp-pin").value.trim();
+    if (!name || !pin) { alert("يرجى إدخال اسم الموظف ورمز الدخول (PIN)."); return; }
+    if (pin === "1010") { alert("الرمز 1010 محجوز للمدير الرئيسي."); return; }
+
+    const baladiya = document.getElementById("u-perm-baladiya").checked;
+    const addStaff = document.getElementById("u-perm-addstaff").checked;
+    const depts = Array.from(document.querySelectorAll(".u-dept-chk:checked")).map(c => c.value);
+    if (!baladiya && !addStaff && depts.length === 0) { alert("اختر صلاحية واحدة على الأقل."); return; }
+
+    const list = loadUsers().filter(u => u.pin !== pin);
+    list.push({ name, pin, baladiya, addStaff, depts });
+    saveUsers(list);
+
+    document.getElementById("u-inp-name").value = "";
+    document.getElementById("u-inp-pin").value = "";
+    document.getElementById("u-perm-baladiya").checked = false;
+    document.getElementById("u-perm-addstaff").checked = false;
+    document.querySelectorAll(".u-dept-chk").forEach(c => c.checked = false);
+    renderUsersTable();
+  };
+
+  setTimeout(mountUsersButton, 200);
 })();
 </script>
 </body></html>
