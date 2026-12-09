@@ -2,6 +2,143 @@
 <html lang="en"><head>
 <script>
 (function() {
+  const LATEST_CLOUD_SEED = {"activeTab":"matrix","slots":[{"key":"R1-B1","room":1,"bed":1,"occupied":true,"empId":"3245","name":"Benjie albaracin dungog","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"0541590928","notes":"2493117788"},{"key":"R1-B2","room":1,"bed":2,"occupied":true,"empId":"9126","name":"Adonis JR Simbol Hipolito","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"0548264232","notes":"2508661044"},{"key":"R1-B3","room":1,"bed":3,"occupied":true,"empId":"9166","name":"John Louie Lacson","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"","notes":"2598315972"},{"key":"R2-B1","room":2,"bed":1,"occupied":true,"empId":"9140","name":"Ronnie Bryan Saboya","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"","notes":"2582901241"},{"key":"R2-B2","room":2,"bed":2,"occupied":true,"empId":"3243","name":"warren cantuba","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"0560880174","notes":"2452115252"},{"key":"R2-B3","room":2,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""},{"key":"R3-B1","room":3,"bed":1,"occupied":true,"empId":"20173","name":"Alvin Arceo Dungca","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"","notes":"2457373997"},{"key":"R3-B2","room":3,"bed":2,"occupied":true,"empId":"3250","name":"Jon Mark Morabe Aquino","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"0550917726","notes":"2541909525"},{"key":"R3-B3","room":3,"bed":3,"occupied":true,"empId":"9165","name":"Mark Rouie Miral","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"0545401256","notes":"2598316475"},{"key":"R4-B1","room":4,"bed":1,"occupied":true,"empId":"3002","name":"Moeen Ul Islam Amanullah","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2255672087"},{"key":"R4-B2","room":4,"bed":2,"occupied":true,"empId":"9202","name":"Ifat bin Isma\u0027il","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2624948390"},{"key":"R4-B3","room":4,"bed":3,"occupied":true,"empId":"2132","name":"Luthfour Rahman Islam uddin","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"0548709782","notes":"2189434992"},{"key":"R5-B1","room":5,"bed":1,"occupied":true,"empId":"9833","name":"Md. Parvez Hussain","dept":"Cleaner","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2565612625"},{"key":"R5-B2","room":5,"bed":2,"occupied":true,"empId":"9159","name":"Nesaar Ahmad","dept":"Packaging","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2575468414"},{"key":"R5-B3","room":5,"bed":3,"occupied":true,"empId":"9216","name":"MD NAHID HOSSAIA","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"0504897699","notes":"2641326257"},{"key":"R6-B1","room":6,"bed":1,"occupied":true,"empId":"9222","name":"Eleas Ahmed Jamal Uddin","dept":"Dispatch","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2441745573"},{"key":"R6-B2","room":6,"bed":2,"occupied":true,"empId":"2912","name":"MD Siam Sikder","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"","notes":""},{"key":"R6-B3","room":6,"bed":3,"occupied":true,"empId":"9223","name":"MD - alamin","dept":"Packaging","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2606741664"},{"key":"R7-B1","room":7,"bed":1,"occupied":true,"empId":"9085","name":"Jakaria Ahmad","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"0570782738","notes":"2441040447"},{"key":"R7-B2","room":7,"bed":2,"occupied":true,"empId":"9221","name":"KHIRUL ISLAM","dept":"Cleaner","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2585623792"},{"key":"R7-B3","room":7,"bed":3,"occupied":true,"empId":"9195","name":"Ashish Biswas","dept":"Cleaner","nationality":"Bangladeshi","checkIn":"","phone":"0578455419","notes":"2592390120"},{"key":"R8-B1","room":8,"bed":1,"occupied":true,"empId":"9102","name":"Rasel khan rohul amin","dept":"Packaging","nationality":"Bangladeshi","checkIn":"","phone":"0556546385","notes":"2510143940"},{"key":"R8-B2","room":8,"bed":2,"occupied":true,"empId":"9160","name":"Hafju Rahman","dept":"Cleaner","nationality":"Bangladeshi","checkIn":"","phone":"0598530727","notes":"2560822583"},{"key":"R8-B3","room":8,"bed":3,"occupied":true,"empId":"9191","name":"MOHMMED RIFAT","dept":"Packaging","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2587131174"},{"key":"R9-B1","room":9,"bed":1,"occupied":true,"empId":"6011","name":"Shamim","dept":"Driver","nationality":"Bangladeshi","checkIn":"","phone":"","notes":""},{"key":"R9-B2","room":9,"bed":2,"occupied":true,"empId":"9180","name":"Ujjal Fakir","dept":"Deco","nationality":"Bangladeshi","checkIn":"","phone":"0538384085","notes":"2599116940"},{"key":"R9-B3","room":9,"bed":3,"occupied":true,"empId":"9097","name":"Ismail","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"","notes":""},{"key":"R10-B1","room":10,"bed":1,"occupied":true,"empId":"9087","name":"Sahadat Hossain Mohammed Harun","dept":"Cleaner","nationality":"Bangladeshi","checkIn":"","phone":"0541955974","notes":"2258304084"},{"key":"R10-B2","room":10,"bed":2,"occupied":true,"empId":"3099","name":"Md zaman Miah Hafej Ahamed","dept":"Dispatch","nationality":"Bangladeshi","checkIn":"","phone":"0501053828","notes":"2228722977"},{"key":"R10-B3","room":10,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""},{"key":"R11-B1","room":11,"bed":1,"occupied":true,"empId":"9103","name":"MD Rezaul Karim","dept":"Cleaner","nationality":"Bangladeshi","checkIn":"","phone":"0507231364","notes":"2507120455"},{"key":"R11-B2","room":11,"bed":2,"occupied":true,"empId":"9088","name":"MD Shakhawat Hossain","dept":"Cleaner","nationality":"Bangladeshi","checkIn":"","phone":"0538270844","notes":"2454404571"},{"key":"R11-B3","room":11,"bed":3,"occupied":true,"empId":"9213","name":"Zahidul Islam","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2632321796"},{"key":"R12-B1","room":12,"bed":1,"occupied":true,"empId":"9143","name":"Bodra Alom Fayhan","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"0558399684","notes":"2560458206"},{"key":"R12-B2","room":12,"bed":2,"occupied":true,"empId":"9101","name":"Rabbi Hossain Talukdar","dept":"WH","nationality":"Bangladeshi","checkIn":"","phone":"0570394352","notes":"2512338399"},{"key":"R12-B3","room":12,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""},{"key":"R13-B1","room":13,"bed":1,"occupied":true,"empId":"53049","name":"Fawsan","dept":"Retail","nationality":"Sri Lankan","checkIn":"","phone":"","notes":""},{"key":"R13-B2","room":13,"bed":2,"occupied":true,"empId":"90001","name":"Mashhood Ahmed Khan","dept":"BMD","nationality":"Pakistani","checkIn":"","phone":"","notes":""},{"key":"R13-B3","room":13,"bed":3,"occupied":true,"empId":"90002","name":"Danish Ali","dept":"BMD","nationality":"Pakistani","checkIn":"","phone":"","notes":""},{"key":"R14-B1","room":14,"bed":1,"occupied":true,"empId":"6044","name":"Shekh Akhtar Husain","dept":"Dispatch","nationality":"Nepali","checkIn":"","phone":"0572240317","notes":"2404954634"},{"key":"R14-B2","room":14,"bed":2,"occupied":true,"empId":"9062","name":"Safi Mahamad Miya","dept":"Dispatch","nationality":"Nepali","checkIn":"","phone":"","notes":"2406866893"},{"key":"R14-B3","room":14,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""},{"key":"R15-B1","room":15,"bed":1,"occupied":true,"empId":"9132","name":"Khursaid Momin","dept":"Cleaner","nationality":"Nepali","checkIn":"","phone":"0572968238","notes":"2397317526"},{"key":"R15-B2","room":15,"bed":2,"occupied":true,"empId":"9050","name":"Durga Bhadur Sunar","dept":"Dispatch","nationality":"Nepali","checkIn":"","phone":"0573351260","notes":"2394977876"},{"key":"R15-B3","room":15,"bed":3,"occupied":true,"empId":"9134","name":"Salamat Rain","dept":"Cleaner","nationality":"Nepali","checkIn":"","phone":"0591059063","notes":"2400376667"},{"key":"R16-B1","room":16,"bed":1,"occupied":true,"empId":"3005","name":"Helal Shirjuddin","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"0541886104","notes":"2155723691"},{"key":"R16-B2","room":16,"bed":2,"occupied":true,"empId":"9175","name":"Maynul Islam Rayul","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"0576744719","notes":"2575497611"},{"key":"R16-B3","room":16,"bed":3,"occupied":true,"empId":"9104","name":"Md Sohel Chokder","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"0545305601","notes":"2510846880"},{"key":"R17-B1","room":17,"bed":1,"occupied":true,"empId":"9164","name":"Jonhel Pallasigue","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"0573369434","notes":"2598317036"},{"key":"R17-B2","room":17,"bed":2,"occupied":true,"empId":"3131","name":"Ronaldo Llenza Ocmer","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"0566565725","notes":"2239124445"},{"key":"R17-B3","room":17,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""},{"key":"R18-B1","room":18,"bed":1,"occupied":true,"empId":"9167","name":"Edgie Tagalog Pelingon","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"0551584180","notes":"2598316186"},{"key":"R18-B2","room":18,"bed":2,"occupied":true,"empId":"9169","name":"Gilbert Pastiteo","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"","notes":"2598421028"},{"key":"R18-B3","room":18,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""},{"key":"R19-B1","room":19,"bed":1,"occupied":true,"empId":"9040","name":"Shah Burhanuddin Shah Toyob Ali","dept":"Cleaner","nationality":"Bangladeshi","checkIn":"","phone":"0508316354","notes":"2211493552"},{"key":"R19-B2","room":19,"bed":2,"occupied":true,"empId":"2163","name":"Ripun Sirazul Islam A","dept":"Dispatch","nationality":"Bangladeshi","checkIn":"","phone":"0563377038","notes":"2242891139"},{"key":"R19-B3","room":19,"bed":3,"occupied":true,"empId":"9182","name":"MD Siam","dept":"Deco","nationality":"Bangladeshi","checkIn":"","phone":"0551408575","notes":"2601621069"},{"key":"R20-B1","room":20,"bed":1,"occupied":true,"empId":"9176","name":"Saiful Islam","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"0583420424","notes":"2589956198"},{"key":"R20-B2","room":20,"bed":2,"occupied":true,"empId":"9070","name":"Mohammad Jahangir Alam","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2427285875"},{"key":"R20-B3","room":20,"bed":3,"occupied":true,"empId":"9145","name":"Md Sahin Mia","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"0573130054","notes":"2477415901"},{"key":"R21-B1","room":21,"bed":1,"occupied":true,"empId":"9206","name":"Habibur Rahman","dept":"Packaging","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2623989338"},{"key":"R21-B2","room":21,"bed":2,"occupied":true,"empId":"9198","name":"Mehedi Hasan Riyaz","dept":"Packaging","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2587131174"},{"key":"R21-B3","room":21,"bed":3,"occupied":true,"empId":"9124","name":"Mohamed Sajoun Mayah","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"261978373"},{"key":"R22-B1","room":22,"bed":1,"occupied":true,"empId":"6025","name":"Babul","dept":"Driver","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2213269240"},{"key":"R22-B2","room":22,"bed":2,"occupied":true,"empId":"9181","name":"Asif Md Kurshid","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"0545260741","notes":"2598086938"},{"key":"R22-B3","room":22,"bed":3,"occupied":true,"empId":"9178","name":"Kamrul Hassan","dept":"Packaging","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2595514023"},{"key":"R23-B1","room":23,"bed":1,"occupied":true,"empId":"9051","name":"Zahoor Ali Kamal Zai","dept":"WH","nationality":"Pakistani","checkIn":"","phone":"0571096002","notes":"2394517417"},{"key":"R23-B2","room":23,"bed":2,"occupied":true,"empId":"6077","name":"Jahanzaib","dept":"Driver","nationality":"Pakistani","checkIn":"","phone":"","notes":""},{"key":"R23-B3","room":23,"bed":3,"occupied":true,"empId":"9142","name":"Mohmmed Awias Gull","dept":"Production","nationality":"Pakistani","checkIn":"","phone":"0557120710","notes":"2578725075"},{"key":"R24-B1","room":24,"bed":1,"occupied":true,"empId":"6028","name":"Kalam Driver","dept":"Driver","nationality":"Bangladeshi","checkIn":"","phone":"","notes":""},{"key":"R24-B2","room":24,"bed":2,"occupied":true,"empId":"9155","name":"Nur Nobi Karimul Hoqe","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"0549458531","notes":"2209308127"},{"key":"R24-B3","room":24,"bed":3,"occupied":true,"empId":"9156","name":"Saleh Ahmad","dept":"Packaging","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2563827498"},{"key":"R25-B1","room":25,"bed":1,"occupied":true,"empId":"53051","name":"Roderick","dept":"Retail","nationality":"Filipino","checkIn":"","phone":"","notes":""},{"key":"R25-B2","room":25,"bed":2,"occupied":true,"empId":"9170","name":"Jeffrey","dept":"Retail","nationality":"Filipino","checkIn":"","phone":"","notes":""},{"key":"R25-B3","room":25,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""},{"key":"R26-B1","room":26,"bed":1,"occupied":true,"empId":"9044","name":"Mohammad Zeyarur Rehman","dept":"Production","nationality":"Indian","checkIn":"","phone":"0583528736","notes":"2392774424"},{"key":"R26-B2","room":26,"bed":2,"occupied":true,"empId":"9107","name":"Mohammad Kurban Ansari","dept":"Production","nationality":"Indian","checkIn":"","phone":"","notes":"2533916710"},{"key":"R26-B3","room":26,"bed":3,"occupied":true,"empId":"9172","name":"Ishteyaque Ahmed","dept":"Production","nationality":"Indian","checkIn":"","phone":"0510713521","notes":"2316460217"},{"key":"R27-B1","room":27,"bed":1,"occupied":true,"empId":"3244","name":"Arman Hossain","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2483214306"},{"key":"R27-B2","room":27,"bed":2,"occupied":true,"empId":"9208","name":"Masud Ahmed","dept":"Packaging","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2631018468"},{"key":"R27-B3","room":27,"bed":3,"occupied":true,"empId":"9210","name":"MD Saleh Ahmed","dept":"Packaging","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2631535784"},{"key":"R28-B1","room":28,"bed":1,"occupied":true,"empId":"3122","name":"Md Majim Kawadi","dept":"Production","nationality":"Nepali","checkIn":"","phone":"0599025200","notes":"2366502959"},{"key":"R28-B2","room":28,"bed":2,"occupied":true,"empId":"9099","name":"Mohammad Jasim","dept":"Production","nationality":"Indian","checkIn":"","phone":"0580597130","notes":"2514270921"},{"key":"R28-B3","room":28,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""},{"key":"R29-B1","room":29,"bed":1,"occupied":true,"empId":"9030","name":"Dsuza Augustine Innius","dept":"Cleaner","nationality":"Indian","checkIn":"","phone":"","notes":"2354437838"},{"key":"R29-B2","room":29,"bed":2,"occupied":true,"empId":"9105","name":"Abu Talib Abdulsattar","dept":"Production","nationality":"Indian","checkIn":"","phone":"0500968352","notes":"2519670471"},{"key":"R29-B3","room":29,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""},{"key":"R30-B1","room":30,"bed":1,"occupied":true,"empId":"6037","name":"Muhammed Hajira Beevi Sainuddn","dept":"Production","nationality":"Indian","checkIn":"","phone":"0571311914","notes":"2395520840"},{"key":"R30-B2","room":30,"bed":2,"occupied":true,"empId":"9194","name":"Yahya","dept":"Deco","nationality":"Bangladeshi","checkIn":"","phone":"","notes":""},{"key":"R30-B3","room":30,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""},{"key":"R31-B1","room":31,"bed":1,"occupied":true,"empId":"9163","name":"Md Rizwan Ansari","dept":"Deco","nationality":"Indian","checkIn":"","phone":"0563267418","notes":"2598365019"},{"key":"R31-B2","room":31,"bed":2,"occupied":true,"empId":"9100","name":"Mahibul Ansari","dept":"Production","nationality":"Indian","checkIn":"","phone":"0582284723","notes":"2514270665"},{"key":"R31-B3","room":31,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""},{"key":"R32-B1","room":32,"bed":1,"occupied":true,"empId":"90000","name":"Lateef driver","dept":"Driver","nationality":"Pakistani","checkIn":"","phone":"","notes":""},{"key":"R32-B2","room":32,"bed":2,"occupied":true,"empId":"90003","name":"Junaid","dept":"Packaging","nationality":"Bangladeshi","checkIn":"","phone":"","notes":""},{"key":"R32-B3","room":32,"bed":3,"occupied":true,"empId":"9224","name":"Saiful Islam","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"","notes":""},{"key":"R33-B1","room":33,"bed":1,"occupied":true,"empId":"3112","name":"Badrey alam Gulamuddin","dept":"Production","nationality":"Indian","checkIn":"","phone":"0548376321","notes":"2312732148"},{"key":"R33-B2","room":33,"bed":2,"occupied":true,"empId":"53018","name":"Sarfaraz Ali Shoukat Ali","dept":"Production","nationality":"Indian","checkIn":"","phone":"0572170021","notes":"2311019992"},{"key":"R33-B3","room":33,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""}],"externalStaff":[{"id":"ext-1796732674220-vh84","empId":"9204","name":"Abdul Rahman Mohammad Alam","dept":"Production","nationality":"Indian","housing":"","phone":"","notes":"2311018655"},{"id":"ext-1796731970830-qojn","empId":"2563","name":"Mohmmed Farhan Mateen","dept":"Deco","nationality":"Indian","housing":"","phone":"","notes":"2589267026"},{"id":"ext-1796731946963-t24n","empId":"3124","name":"Naresh Kumar Yerrolla","dept":"Dispatch","nationality":"Indian","housing":"","phone":"0544757110","notes":"2364465035"},{"id":"ext-1796731789212-o141","empId":"11159","name":"WALEED Abdullah","dept":"QC","nationality":"Pakistani","housing":"","phone":"0504494712","notes":"2424957013"},{"id":"ext-1796731764587-x6v2","empId":"53054","name":"Mustafa Abdullah Abdulrahman Al-Hadi","dept":"QC","nationality":"Sudanese","housing":"","phone":"0564712817","notes":"2496166949"},{"id":"ext-1796662074562-y4r2","empId":"9225","name":"Afrah Qasim","dept":"Production","nationality":"Saudi","housing":"","phone":"0509192253","notes":"1099487041"},{"id":"ext-1796662061924-gf6q","empId":"9199","name":"Najla Abbad Abed Al-Harbi","dept":"Deco","nationality":"Saudi","housing":"","phone":"0555831904","notes":"1065088252"},{"id":"ext-1796662050240-1a14","empId":"9217","name":"Amira Al-Maliki","dept":"Deco","nationality":"Saudi","housing":"","phone":"0534001823","notes":"1067872869"},{"id":"ext-1796662033065-68z3","empId":"9203","name":"Maryam Ibrahim Hamoud Al-Nashiri","dept":"Deco","nationality":"Saudi","housing":"","phone":"0538566257","notes":"1089373854"},{"id":"ext-1796661972936-0n1u","empId":"9116","name":"Bashaer Mesfer Almalki","dept":"Production","nationality":"Saudi","housing":"","phone":"0535886113","notes":"1108519230"},{"id":"ext-1796661960119-38j4","empId":"9114","name":"Aishah Khalid Alkhambashi","dept":"Production","nationality":"Saudi","housing":"","phone":"0540685917","notes":"1082299296"},{"id":"ext-1796661940352-si1f","empId":"9139","name":"Hutoon Hassan Al hwsawi","dept":"Deco","nationality":"Saudi","housing":"","phone":"0542332146","notes":"1098085010"},{"id":"ext-1796661875199-fjq8","empId":"9188","name":"Hanin Atiah M Almuwallad","dept":"Deco","nationality":"Saudi","housing":"","phone":"0536928830","notes":"1077923751"},{"id":"ext-1796661763977-eoar","empId":"9136","name":"Zainab Abdulrahman Ebrahim Falate","dept":"Deco","nationality":"Saudi","housing":"","phone":"0534574269","notes":"1106129222"},{"id":"ext-1796661694861-3hyk","empId":"9189","name":"Ahlam Lowifi Rafid Al mwalad","dept":"Deco","nationality":"Saudi","housing":"","phone":"0569737020","notes":"1107323733"},{"id":"ext-1796574373322-0a7g","empId":"9185","name":"Mohamed NaseerMohamed Nafaz","dept":"Production","nationality":"Sri Lankan","housing":"","phone":"0532479293","notes":"2476493065"},{"id":"ext-1796574356169-ae2i","empId":"53029","name":"Giash Uddin Abdul Karim","dept":"Production","nationality":"Bangladeshi","housing":"","phone":"0508617338","notes":"2246574194"},{"id":"ext-1796574343746-tynw","empId":"2003","name":"Jashimuddin Bhuiyan Bhuiyan","dept":"Production","nationality":"Bangladeshi","housing":"","phone":"","notes":"2193143720"},{"id":"ext_1796781880106","empId":"11110","name":"habib","dept":"Production","nationality":"Bangladeshi","housing":"","phone":"","remarks":"","addedAt":"2026-12-09T02:04:40.106Z"},{"id":"ext_1796782064027","empId":"11111","name":"habib","dept":"Production","nationality":"Bangladeshi","housing":"","phone":"","remarks":"","addedAt":"2026-12-09T02:07:44.027Z"}],"logs":[{"id":"act_1796782130706_503","timestamp":"2026-12-09T02:08:50.706Z","time":"09/12/2026, 5:08:50 am","user":"Admin","actor":"Admin","action":"[Admin] Updated Baladiya / Iqama Docs","details":"Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2026 | Card: 1449/01/01 | Train: 1449/01/02 (By: Admin)"},{"id":"log_1796782064027","type":"Outside","action":"Added Outside Staff","room":"Outside Staff","note":"habib (#11111) - Production","desc":"habib (#11111) - Production","time":"09/12/2026 05:07 AM"},{"id":"bal_1796782018962_292","type":"Baladiya","action":"Baladiya (Admin)","room":"Baladiya / Iqama","empName":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","name":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","text":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","message":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","note":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","desc":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","details":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","user":"Admin","time":"09/12/2026 05:06 AM","date":"09/12/2026 05:06 AM","timestamp":"09/12/2026 05:06 AM"},{"id":"act_1796782018779_459","timestamp":"2026-12-09T02:06:58.779Z","time":"09/12/2026, 5:06:58 am","user":"Admin","actor":"Admin","action":"[Admin] Updated Baladiya / Iqama Docs","details":"Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02 (By: Admin)"},{"id":"log_1796781880106","type":"Outside","action":"Added Outside Staff","room":"Outside Staff","note":"habib (#11110) - Production","desc":"habib (#11110) - Production","time":"09/12/2026 05:04 AM"},{"id":"act_1796774384913_878","timestamp":"2026-12-08T23:59:44.913Z","time":"09/12/2026, 2:59:44 am","user":"Fahad","actor":"Fahad","action":"[Fahad] Updated Baladiya / Iqama Docs","details":"Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2026 | Card: 1449/01/01 | Train: 1449/01/02 (By: Fahad)"},{"id":"bal_1796774347041_455","type":"Baladiya","action":"[Fahad] Baladiya (Admin)","room":"Baladiya / Iqama","note":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2028 | Card: 1449/01/01 | Train: 1449/01/02","desc":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2028 | Card: 1449/01/01 | Train: 1449/01/02","details":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2028 | Card: 1449/01/01 | Train: 1449/01/02","user":"Fahad","time":"09/12/2026 02:59 AM","date":"09/12/2026 02:59 AM","timestamp":"09/12/2026 02:59 AM"},{"id":"act_1796774346837_893","timestamp":"2026-12-08T23:59:06.837Z","time":"09/12/2026, 2:59:06 am","user":"Admin","actor":"Admin","action":"[Admin] Updated Baladiya / Iqama Docs","details":"Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2028 | Card: 1449/01/01 | Train: 1449/01/02 (By: Admin)"},{"id":"act_1796774187748_371","timestamp":"2026-12-08T23:56:27.748Z","time":"09/12/2026, 2:56:27 am","user":"Fahad","actor":"Fahad","action":"[Fahad] Updated Baladiya / Iqama Docs","details":"Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02 (By: Fahad)"},{"id":"bal_1796774045341_302","type":"Baladiya","action":"[Fahad] Baladiya (Fahad)","room":"Baladiya / Iqama","note":"[Fahad] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","desc":"[Fahad] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","details":"[Fahad] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","user":"Fahad","time":"09/12/2026 02:54 AM","date":"09/12/2026 02:54 AM","timestamp":"09/12/2026 02:54 AM"},{"id":"act_1796774045188_936","timestamp":"2026-12-08T23:54:05.188Z","time":"09/12/2026, 2:54:05 am","user":"Fahad","actor":"Fahad","action":"[Fahad] Updated Baladiya / Iqama Docs","details":"Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02 (By: Fahad)"},{"id":"log-1796761556862-zcqky","timestamp":"08 Dec 2026, 23:25","category":"Update","room":"Outside","message":"Updated outside staff Mustafa Abdullah Abdulrahman Al-Hadi (#53054) [QC, Sudanese]."},{"id":"log-1796761545642-w4sj4","timestamp":"08 Dec 2026, 23:25","category":"Update","room":"Outside","message":"Updated outside staff WALEED Abdullah (#11159) [QC, Pakistani]."},{"id":"log-1796761515022-ahxas","timestamp":"08 Dec 2026, 23:25","category":"System","room":"All","message":"Imported data from Ewaa_JED_Accommodation_Backup_2026-12-08 (1).json."},{"id":"log-1796733410318-q2bug","timestamp":"08 Dec 2026, 15:36","category":"System","room":"All","message":"Imported data from Ewaa_Final_Clean.json."},{"id":"log-1796732750888-bnl1f","timestamp":"08 Dec 2026, 15:25","category":"Update","room":"24","message":"Updated Saleh Ahmad (#9156) in Bed 3 [Packaging, Bangladeshi]."},{"id":"log-1796732734070-8zdy2","timestamp":"08 Dec 2026, 15:25","category":"Update","room":"21","message":"Updated Mohamed Sajoun Mayah (#9124) in Bed 3 [Production, Bangladeshi]."},{"id":"log-1796732674220-y093x","timestamp":"08 Dec 2026, 15:24","category":"Check-In","room":"Outside","message":"Added outside staff Abdul Rahman Mohammad Alam (#9204) [Production, Indian]."},{"id":"log-1796732642235-y05os","timestamp":"08 Dec 2026, 15:24","category":"Update","room":"15","message":"Updated Khursaid Momin (#9132) in Bed 1 [Cleaner, Nepali]."},{"id":"log-1796732581755-fgc8g","timestamp":"08 Dec 2026, 15:23","category":"Update","room":"4","message":"Updated Ifat bin Isma\u0027il (#9202) in Bed 2 [Production, Bangladeshi]."},{"id":"log-1796732521412-nwz0b","timestamp":"08 Dec 2026, 15:22","category":"Update","room":"5","message":"Updated Md. Parvez Hussain (#9833) in Bed 1 [Cleaner, Bangladeshi]."},{"id":"log-1796732239014-jwxiw","timestamp":"08 Dec 2026, 15:17","category":"Update","room":"7","message":"Updated KHIRUL ISLAM (#9221) in Bed 2 [Cleaner, Bangladeshi]."},{"id":"log-1796732224505-vpp3u","timestamp":"08 Dec 2026, 15:17","category":"Update","room":"6","message":"Updated Eleas Ahmed Jamal Uddin (#9222) in Bed 1 [Dispatch, Bangladeshi]."},{"id":"log-1796732210987-81san","timestamp":"08 Dec 2026, 15:16","category":"Update","room":"8","message":"Updated MOHMMED RIFAT (#9191) in Bed 3 [Packaging, Bangladeshi]."},{"id":"log-1796732192371-vvgvt","timestamp":"08 Dec 2026, 15:16","category":"Update","room":"6","message":"Updated MD - alamin (#9223) in Bed 3 [Packaging, Bangladeshi]."},{"id":"log-1796732173504-a5h7s","timestamp":"08 Dec 2026, 15:16","category":"Update","room":"24","message":"Updated SALLH AHMAD (#9156) in Bed 3 [Packaging, Bangladeshi]."},{"id":"log-1796732156690-ifih1","timestamp":"08 Dec 2026, 15:15","category":"Update","room":"11","message":"Updated Zahidul Islam (#9213) in Bed 3 [Production, Bangladeshi]."},{"id":"log-1796732098265-2mwiy","timestamp":"08 Dec 2026, 15:14","category":"Update","room":"5","message":"Updated MD NAHID HOSSAIA (#9216) in Bed 3 [Production, Bangladeshi]."},{"id":"log-1796732065806-rqndh","timestamp":"08 Dec 2026, 15:14","category":"Update","room":"5","message":"Updated Md. Parvez Hussain (#2833) in Bed 1 [Cleaner, Bangladeshi]."},{"id":"log-1796731970830-tdu3f","timestamp":"08 Dec 2026, 15:12","category":"Check-In","room":"Outside","message":"Added outside staff Mohmmed Farhan Mateen (#2563) [Deco, Indian]."},{"id":"log-1796731946963-5jmvo","timestamp":"08 Dec 2026, 15:12","category":"Check-In","room":"Outside","message":"Added outside staff Naresh Kumar Yerrolla (#3124) [Dispatch, Indian]."},{"id":"log-1796731789212-f8j4r","timestamp":"08 Dec 2026, 15:09","category":"Check-In","room":"Outside","message":"Added outside staff WALEED Abdullah (#11159) [QC, Pakistani]."},{"id":"log-1796731764587-cdevq","timestamp":"08 Dec 2026, 15:09","category":"Check-In","room":"Outside","message":"Added outside staff Mustafa Abdullah Abdulrahman Al-Hadi (#53054) [QC, Sudanese]."},{"id":"log-1796731658313-y6s5i","timestamp":"08 Dec 2026, 15:07","category":"Update","room":"Outside","message":"Updated outside staff Maryam Ibrahim Hamoud Al-Nashiri (#9203) [Deco, Saudi]."},{"id":"log-1796731644310-9756a","timestamp":"08 Dec 2026, 15:07","category":"Update","room":"Outside","message":"Updated outside staff Amira Al-Maliki (#9217) [Deco, Saudi]."},{"id":"log-1796731630581-upq25","timestamp":"08 Dec 2026, 15:07","category":"Update","room":"Outside","message":"Updated outside staff Najla Abbad Abed Al-Harbi (#9199) [Deco, Saudi]."},{"id":"log-1796731595892-exosp","timestamp":"08 Dec 2026, 15:06","category":"Update","room":"14","message":"Updated Shekh Akhtar Husain (#6044) in Bed 1 [Dispatch, Nepali]."}],"empDocs":{"2003":{"iqama":"26/09/2026","card":"1448/08/16","train":"1450/07/22"},"2132":{"iqama":"09/09/2026","card":"1448/09/23","train":"1448/07/01"},"2163":{"iqama":"21/09/2026","card":"1449/03/24","train":"1451/03/15"},"2563":{"iqama":"19/06/2026","card":"1448/12/04","train":"1449/05/03"},"2912":{"iqama":"","card":"","train":""},"3002":{"iqama":"06/08/2026","card":"1449/03/19","train":"1448/04/06"},"3005":{"iqama":"23/05/2026","card":"1448/09/24","train":"1448/09/04"},"3099":{"iqama":"27/10/2026","card":"1448/11/12","train":"1450/09/05"},"3112":{"iqama":"04/08/2026","card":"1449/03/05","train":"1448/09/25"},"3122":{"iqama":"08/10/2026","card":"1448/06/16","train":"1448/03/24"},"3124":{"iqama":"07/08/2026","card":"1448/05/22","train":"1449/04/22"},"3131":{"iqama":"01/09/2026","card":"1448/12/02","train":"1448/12/04"},"3243":{"iqama":"04/06/2027","card":"1449/03/05","train":"1448/12/14"},"3244":{"iqama":"15/09/2026","card":"1448/06/16","train":"1450/06/27"},"3245":{"iqama":"04/11/2027","card":"1448/09/23","train":"1448/12/02"},"3250":{"iqama":"27/09/2026","card":"1448/09/07","train":"1450/07/22"},"6011":{"iqama":"","card":"","train":""},"6025":{"iqama":"","card":"","train":""},"6028":{"iqama":"","card":"","train":""},"6037":{"iqama":"07/09/2026","card":"1448/06/09","train":"1449/02/25"},"6044":{"iqama":"31/10/2026","card":"1448/04/28","train":"1448/04/06"},"6077":{"iqama":"","card":"","train":""},"9030":{"iqama":"16/10/2026","card":"1448/05/11","train":"1448/05/11"},"9040":{"iqama":"09/10/2026","card":"1448/11/23","train":"1448/04/06"},"9044":{"iqama":"23/10/2026","card":"1449/04/28","train":"1449/03/28"},"9050":{"iqama":"22/05/2026","card":"1448/06/02","train":"1449/04/29"},"9051":{"iqama":"23/08/2026","card":"1449/05/03","train":"1449/11/25"},"9062":{"iqama":"16/11/2026","card":"1448/06/02","train":""},"9070":{"iqama":"14/09/2026","card":"1449/02/29","train":"1448/04/13"},"9085":{"iqama":"18/02/2026","card":"1447/02/16","train":"1447/04/10"},"9087":{"iqama":"29/07/2026","card":"1448/05/01","train":"1449/04/08"},"9088":{"iqama":"16/09/2026","card":"1448/06/09","train":"1449/04/19"},"9097":{"iqama":"","card":"","train":""},"9099":{"iqama":"20/08/2026","card":"1448/09/24","train":"1449/09/07"},"9100":{"iqama":"28/05/2026","card":"1448/05/22","train":"1450/03/26"},"9101":{"iqama":"22/10/2026","card":"1448/09/19","train":"1449/09/07"},"9102":{"iqama":"","card":"1447/09/07","train":"1449/12/02"},"9103":{"iqama":"05/10/2026","card":"1448/09/23","train":"1450/09/05"},"9104":{"iqama":"11/11/2026","card":"1449/04/27","train":"1451/03/15"},"9105":{"iqama":"15/10/2026","card":"1449/01/14","train":"1449/12/02"},"9107":{"iqama":"13/03/2027","card":"1449/01/21","train":"1449/02/25"},"9114":{"iqama":"31/01/2034","card":"1448/12/04","train":"1450/10/20"},"9116":{"iqama":"29/10/2029","card":"1448/12/04","train":"1450/10/20"},"9124":{"iqama":"","card":"","train":""},"9126":{"iqama":"04/09/2026","card":"1449/01/01","train":"1449/01/02"},"9132":{"iqama":"02/10/2026","card":"1448/11/10","train":"1450/08/30"},"9134":{"iqama":"22/05/2026","card":"1448/11/23","train":"1448/08/13"},"9136":{"iqama":"04/09/2026","card":"1449/06/22","train":"1448/10/21"},"9139":{"iqama":"26/11/2028","card":"1449/06/16","train":"1448/10/01"},"9140":{"iqama":"","card":"","train":""},"9142":{"iqama":"22/08/2026","card":"1449/03/17","train":"1449/01/26"},"9143":{"iqama":"11/10/2026","card":"1448/05/27","train":"1449/01/26"},"9145":{"iqama":"01/08/2026","card":"1448/07/26","train":"1450/06/12"},"9155":{"iqama":"10/09/2026","card":"1448/05/16","train":"1449/05/03"},"9156":{"iqama":"","card":"1447/05/17","train":"1449/05/03"},"9159":{"iqama":"","card":"","train":""},"9160":{"iqama":"22/10/2026","card":"1448/11/23","train":"1449/05/28"},"9163":{"iqama":"27/10/2026","card":"1448/10/29","train":"1449/10/20"},"9164":{"iqama":"08/04/2026","card":"1448/12/02","train":"1449/08/24"},"9165":{"iqama":"30/07/2026","card":"1449/02/29","train":"1449/08/24"},"9166":{"iqama":"06/08/2026","card":"1449/01/21","train":"1449/08/24"},"9167":{"iqama":"31/07/2026","card":"1449/02/29","train":"1449/08/24"},"9169":{"iqama":"17/08/2026","card":"1448/11/24","train":"1449/10/20"},"9170":{"iqama":"","card":"","train":""},"9172":{"iqama":"04/10/2026","card":"1448/11/12","train":"1449/05/28"},"9175":{"iqama":"06/07/2026","card":"1448/10/08","train":"1449/09/24"},"9176":{"iqama":"26/12/2026","card":"1449/02/29","train":"1449/09/24"},"9178":{"iqama":"","card":"","train":""},"9180":{"iqama":"03/11/2026","card":"1448/12/02","train":"1449/11/18"},"9181":{"iqama":"إقامة منتهية","card":"1447/11/27","train":"1449/11/18"},"9182":{"iqama":"07/03/2025","card":"1447/12/06","train":"1449/11/28"},"9185":{"iqama":"05/08/2026","card":"1448/05/01","train":"1449/02/25"},"9188":{"iqama":"19/04/2035","card":"","train":""},"9189":{"iqama":"09/04/2035","card":"1449/05/09","train":"1450/02/15"},"9191":{"iqama":"","card":"","train":""},"9194":{"iqama":"","card":"","train":""},"9195":{"iqama":"NON","card":"1448/06/09","train":"1450/04/07"},"9198":{"iqama":"","card":"1447/10/29","train":"1449/10/20"},"9199":{"iqama":"","card":"1448/08/28","train":"1450/08/23"},"9202":{"iqama":"","card":"","train":""},"9203":{"iqama":"","card":"1448/10/26","train":"1450/10/21"},"9204":{"iqama":"24/07/2026","card":"1447/02/26","train":"1447/05/29"},"9206":{"iqama":"","card":"","train":""},"9208":{"iqama":"","card":"","train":""},"9210":{"iqama":"","card":"","train":""},"9213":{"iqama":"","card":"","train":""},"9216":{"iqama":"02/10/2027","card":"","train":""},"9217":{"iqama":"16/01/2035","card":"1449/02/23","train":"1451/02/17"},"9221":{"iqama":"إقامة منتهية","card":"","train":""},"9222":{"iqama":"01/05/2027","card":"","train":""},"9223":{"iqama":"","card":"","train":""},"9224":{"iqama":"","card":"","train":""},"9225":{"iqama":"","card":"1449/06/22","train":"1451/06/19"},"9833":{"iqama":"","card":"","train":""},"11159":{"iqama":"27/03/2027","card":"1449/05/22","train":"1451/05/13"},"20173":{"iqama":"","card":"","train":""},"53018":{"iqama":"18/07/2026","card":"1448/12/02","train":"1449/03/07"},"53029":{"iqama":"01/07/2026","card":"1449/01/21","train":"1449/02/25"},"53049":{"iqama":"","card":"","train":""},"53051":{"iqama":"","card":"","train":""},"53054":{"iqama":"04/11/2027","card":"","train":""},"90000":{"iqama":"","card":"","train":""},"90001":{"iqama":"","card":"","train":""},"90002":{"iqama":"","card":"","train":""},"90003":{"iqama":"","card":"","train":""}},"activityLog":[{"id":"bal_1796782018962_292","type":"Baladiya","action":"Baladiya (Admin)","room":"Baladiya / Iqama","empName":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","name":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","text":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","message":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","note":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","desc":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","details":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","user":"Admin","time":"09/12/2026 05:06 AM","date":"09/12/2026 05:06 AM","timestamp":"09/12/2026 05:06 AM"},{"id":"act_1796782018779_459","timestamp":"2026-12-09T02:06:58.779Z","time":"09/12/2026, 5:06:58 am","user":"Admin","actor":"Admin","action":"[Admin] Updated Baladiya / Iqama Docs","details":"Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02 (By: Admin)"},{"id":"log_1796781880106","type":"Outside","action":"Added Outside Staff","room":"Outside Staff","note":"habib (#11110) - Production","desc":"habib (#11110) - Production","time":"09/12/2026 05:04 AM"},{"id":"act_1796774384913_878","timestamp":"2026-12-08T23:59:44.913Z","time":"09/12/2026, 2:59:44 am","user":"Fahad","actor":"Fahad","action":"[Fahad] Updated Baladiya / Iqama Docs","details":"Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2026 | Card: 1449/01/01 | Train: 1449/01/02 (By: Fahad)"},{"id":"bal_1796774347041_455","type":"Baladiya","action":"[Fahad] Baladiya (Admin)","room":"Baladiya / Iqama","note":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2028 | Card: 1449/01/01 | Train: 1449/01/02","desc":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2028 | Card: 1449/01/01 | Train: 1449/01/02","details":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2028 | Card: 1449/01/01 | Train: 1449/01/02","user":"Fahad","time":"09/12/2026 02:59 AM","date":"09/12/2026 02:59 AM","timestamp":"09/12/2026 02:59 AM"},{"id":"act_1796774346837_893","timestamp":"2026-12-08T23:59:06.837Z","time":"09/12/2026, 2:59:06 am","user":"Admin","actor":"Admin","action":"[Admin] Updated Baladiya / Iqama Docs","details":"Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2028 | Card: 1449/01/01 | Train: 1449/01/02 (By: Admin)"},{"id":"act_1796774187748_371","timestamp":"2026-12-08T23:56:27.748Z","time":"09/12/2026, 2:56:27 am","user":"Fahad","actor":"Fahad","action":"[Fahad] Updated Baladiya / Iqama Docs","details":"Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02 (By: Fahad)"},{"id":"bal_1796774045341_302","type":"Baladiya","action":"[Fahad] Baladiya (Fahad)","room":"Baladiya / Iqama","note":"[Fahad] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","desc":"[Fahad] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","details":"[Fahad] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","user":"Fahad","time":"09/12/2026 02:54 AM","date":"09/12/2026 02:54 AM","timestamp":"09/12/2026 02:54 AM"},{"id":"act_1796774045188_936","timestamp":"2026-12-08T23:54:05.188Z","time":"09/12/2026, 2:54:05 am","user":"Fahad","actor":"Fahad","action":"[Fahad] Updated Baladiya / Iqama Docs","details":"Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02 (By: Fahad)"},{"id":"log-1796761556862-zcqky","timestamp":"08 Dec 2026, 23:25","category":"Update","room":"Outside","message":"Updated outside staff Mustafa Abdullah Abdulrahman Al-Hadi (#53054) [QC, Sudanese]."},{"id":"log-1796761545642-w4sj4","timestamp":"08 Dec 2026, 23:25","category":"Update","room":"Outside","message":"Updated outside staff WALEED Abdullah (#11159) [QC, Pakistani]."},{"id":"log-1796761515022-ahxas","timestamp":"08 Dec 2026, 23:25","category":"System","room":"All","message":"Imported data from Ewaa_JED_Accommodation_Backup_2026-12-08 (1).json."},{"id":"log-1796733410318-q2bug","timestamp":"08 Dec 2026, 15:36","category":"System","room":"All","message":"Imported data from Ewaa_Final_Clean.json."},{"id":"log-1796732750888-bnl1f","timestamp":"08 Dec 2026, 15:25","category":"Update","room":"24","message":"Updated Saleh Ahmad (#9156) in Bed 3 [Packaging, Bangladeshi]."},{"id":"log-1796732734070-8zdy2","timestamp":"08 Dec 2026, 15:25","category":"Update","room":"21","message":"Updated Mohamed Sajoun Mayah (#9124) in Bed 3 [Production, Bangladeshi]."},{"id":"log-1796732674220-y093x","timestamp":"08 Dec 2026, 15:24","category":"Check-In","room":"Outside","message":"Added outside staff Abdul Rahman Mohammad Alam (#9204) [Production, Indian]."},{"id":"log-1796732642235-y05os","timestamp":"08 Dec 2026, 15:24","category":"Update","room":"15","message":"Updated Khursaid Momin (#9132) in Bed 1 [Cleaner, Nepali]."},{"id":"log-1796732581755-fgc8g","timestamp":"08 Dec 2026, 15:23","category":"Update","room":"4","message":"Updated Ifat bin Isma\u0027il (#9202) in Bed 2 [Production, Bangladeshi]."},{"id":"log-1796732521412-nwz0b","timestamp":"08 Dec 2026, 15:22","category":"Update","room":"5","message":"Updated Md. Parvez Hussain (#9833) in Bed 1 [Cleaner, Bangladeshi]."},{"id":"log-1796732239014-jwxiw","timestamp":"08 Dec 2026, 15:17","category":"Update","room":"7","message":"Updated KHIRUL ISLAM (#9221) in Bed 2 [Cleaner, Bangladeshi]."},{"id":"log-1796732224505-vpp3u","timestamp":"08 Dec 2026, 15:17","category":"Update","room":"6","message":"Updated Eleas Ahmed Jamal Uddin (#9222) in Bed 1 [Dispatch, Bangladeshi]."},{"id":"log-1796732210987-81san","timestamp":"08 Dec 2026, 15:16","category":"Update","room":"8","message":"Updated MOHMMED RIFAT (#9191) in Bed 3 [Packaging, Bangladeshi]."},{"id":"log-1796732192371-vvgvt","timestamp":"08 Dec 2026, 15:16","category":"Update","room":"6","message":"Updated MD - alamin (#9223) in Bed 3 [Packaging, Bangladeshi]."},{"id":"log-1796732173504-a5h7s","timestamp":"08 Dec 2026, 15:16","category":"Update","room":"24","message":"Updated SALLH AHMAD (#9156) in Bed 3 [Packaging, Bangladeshi]."},{"id":"log-1796732156690-ifih1","timestamp":"08 Dec 2026, 15:15","category":"Update","room":"11","message":"Updated Zahidul Islam (#9213) in Bed 3 [Production, Bangladeshi]."},{"id":"log-1796732098265-2mwiy","timestamp":"08 Dec 2026, 15:14","category":"Update","room":"5","message":"Updated MD NAHID HOSSAIA (#9216) in Bed 3 [Production, Bangladeshi]."},{"id":"log-1796732065806-rqndh","timestamp":"08 Dec 2026, 15:14","category":"Update","room":"5","message":"Updated Md. Parvez Hussain (#2833) in Bed 1 [Cleaner, Bangladeshi]."},{"id":"log-1796731970830-tdu3f","timestamp":"08 Dec 2026, 15:12","category":"Check-In","room":"Outside","message":"Added outside staff Mohmmed Farhan Mateen (#2563) [Deco, Indian]."},{"id":"log-1796731946963-5jmvo","timestamp":"08 Dec 2026, 15:12","category":"Check-In","room":"Outside","message":"Added outside staff Naresh Kumar Yerrolla (#3124) [Dispatch, Indian]."},{"id":"log-1796731789212-f8j4r","timestamp":"08 Dec 2026, 15:09","category":"Check-In","room":"Outside","message":"Added outside staff WALEED Abdullah (#11159) [QC, Pakistani]."},{"id":"log-1796731764587-cdevq","timestamp":"08 Dec 2026, 15:09","category":"Check-In","room":"Outside","message":"Added outside staff Mustafa Abdullah Abdulrahman Al-Hadi (#53054) [QC, Sudanese]."},{"id":"log-1796731658313-y6s5i","timestamp":"08 Dec 2026, 15:07","category":"Update","room":"Outside","message":"Updated outside staff Maryam Ibrahim Hamoud Al-Nashiri (#9203) [Deco, Saudi]."},{"id":"log-1796731644310-9756a","timestamp":"08 Dec 2026, 15:07","category":"Update","room":"Outside","message":"Updated outside staff Amira Al-Maliki (#9217) [Deco, Saudi]."},{"id":"log-1796731630581-upq25","timestamp":"08 Dec 2026, 15:07","category":"Update","room":"Outside","message":"Updated outside staff Najla Abbad Abed Al-Harbi (#9199) [Deco, Saudi]."},{"id":"log-1796731595892-exosp","timestamp":"08 Dec 2026, 15:06","category":"Update","room":"14","message":"Updated Shekh Akhtar Husain (#6044) in Bed 1 [Dispatch, Nepali]."}],"customUsers":[],"lastUpdatedBy":"Admin","lastUpdatedAt":"2026-12-09T02:08:50.758Z","customDepts":["Production"]};
+  try {
+    const sk = "ewaa_jed_accommodation_v19";
+    const curRaw = localStorage.getItem(sk);
+    if (!curRaw) {
+      localStorage.setItem(sk, JSON.stringify(LATEST_CLOUD_SEED));
+    } else {
+      const cur = JSON.parse(curRaw);
+      if ((LATEST_CLOUD_SEED.externalStaff || []).length > (cur.externalStaff || []).length) {
+        localStorage.setItem(sk, JSON.stringify(LATEST_CLOUD_SEED));
+      }
+    }
+    if (LATEST_CLOUD_SEED.empDocs) {
+      const curDocs = JSON.parse(localStorage.getItem("ewaa_emp_docs_v1") || "{}");
+      localStorage.setItem("ewaa_emp_docs_v1", JSON.stringify(Object.assign({}, LATEST_CLOUD_SEED.empDocs, curDocs)));
+    }
+  } catch (_) {}
+})();
+</script>
+<script>
+(function() {
+  const K = '$2a$10$PIty6cHRGbhSoliwUXhNUOWPbxT2YBSbjmc02aTrX1bnaj6VRzOza';
+  const B = '6b18631175de94618d4c9c61';
+
+  // تنظيف كل مفاتيح إعدادات السحابة في localStorage المتصفح فوراً
+  ["ewaa_cloud_config_v1", "ewaa_jed_cloud_v1", "cloudConfig"].forEach(k => {
+    try {
+      const obj = JSON.parse(localStorage.getItem(k) || "{}");
+      obj.binId = B;
+      obj.readKey = K;
+      obj.masterKey = K;
+      localStorage.setItem(k, JSON.stringify(obj));
+    } catch (_) {}
+  });
+
+  // اعتراض أي طلب fetch لـ jsonbin لإزالة تكرار /v3/b/ وتمرير المفتاح الصحيح دائماً
+  const origFetch = window.fetch;
+  window.fetch = function(input, init) {
+    let url = typeof input === "string" ? input : (input && input.url ? input.url : "");
+    if (url.includes("jsonbin.io")) {
+      url = url.replace(/(\/v3\/b\/6b18631175de94618d4c9c61)+/g, "/v3/b/6b18631175de94618d4c9c61");
+      init = Object.assign({}, init || {});
+      const h = new Headers(init.headers || {});
+      h.set("X-Master-Key", K);
+      h.delete("X-Access-Key");
+      init.headers = h;
+      if (typeof input === "string") input = url;
+      else input = new Request(url, input);
+    }
+    return origFetch.call(this, input, init);
+  };
+})();
+</script>
+<script>
+window.getAllDepts = window.getAllDepts || function() {
+  const base = ["Production", "Packaging", "Dispatch", "Deco", "Cleaner", "Driver", "WH", "QC", "Retail", "BMD"];
+  try {
+    const sk = (typeof STORAGE_KEY !== "undefined") ? STORAGE_KEY : "ewaa_jed_accommodation_v19";
+    const st = JSON.parse(localStorage.getItem(sk) || "{}");
+    (st.customDepts || []).forEach(d => { if (d && !base.includes(d)) base.push(d); });
+  } catch (_) {}
+  return base;
+};
+try {
+  const cc = JSON.parse(localStorage.getItem("ewaa_cloud_config_v1") || "{}");
+  cc.binId = "6b18631175de94618d4c9c61";
+  cc.readKey = '$2a$10$PIty6cHRGbhSoliwUXhNUOWPbxT2YBSbjmc02aTrX1bnaj6VRzOza';
+  cc.masterKey = '$2a$10$PIty6cHRGbhSoliwUXhNUOWPbxT2YBSbjmc02aTrX1bnaj6VRzOza';
+  localStorage.setItem("ewaa_cloud_config_v1", JSON.stringify(cc));
+} catch (_) {}
+</script>
+<script>
+(function() {
+  const REAL_KEY = "ewaa_jed_accommodation_v19";
+  const BACKUP_KEY = "munch_locked_state_v1";
+
+  // إذا كان هناك حفظ محلي حديث، انسخه فوراً إلى المفتاح الحقيقي قبل أن يقرأه التطبيق
+  try {
+    const locked = localStorage.getItem(BACKUP_KEY);
+    if (locked) {
+      localStorage.setItem(REAL_KEY, locked);
+    }
+  } catch (_) {}
+
+  // مراقبة أي حفظ يقوم به التطبيق وتأمينه في BACKUP_KEY
+  const origSetItem = Storage.prototype.setItem;
+  Storage.prototype.setItem = function(k, v) {
+    origSetItem.apply(this, arguments);
+    if (k === REAL_KEY && typeof v === "string" && v.includes('"slots"')) {
+      try {
+        const parsed = JSON.parse(v);
+        // لا تسمح للسحابة القديمة بالكتابة فوق بيانات محلية فيها موظفون أكثر
+        const prevRaw = localStorage.getItem(BACKUP_KEY);
+        if (prevRaw) {
+          const prev = JSON.parse(prevRaw);
+          const prevTotal = (prev.slots || []).filter(s => s && s.occupied).length + (prev.externalStaff || []).length;
+          const newTotal  = (parsed.slots || []).filter(s => s && s.occupied).length + (parsed.externalStaff || []).length;
+          if (newTotal < prevTotal && !window.__ALLOW_DECREASE) {
+            origSetItem.call(this, REAL_KEY, prevRaw);
+            return;
+          }
+        }
+        origSetItem.call(this, BACKUP_KEY, v);
+      } catch (_) {}
+    }
+  };
+
+  // ربط Save Outside Staff بالمفتاح الحقيقي REAL_KEY مباشرة
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const t = btn.textContent.trim();
+    if (t.includes("Remove") || t.includes("Delete") || t.includes("Vacate")) {
+      window.__ALLOW_DECREASE = true;
+      setTimeout(() => { window.__ALLOW_DECREASE = false; }, 1000);
+    }
+    if (t.includes("Save Outside Staff")) {
+      setTimeout(() => {
+        try {
+          const st = JSON.parse(localStorage.getItem("ewaa_jed_accommodation_v19") || "{}");
+          if (Array.isArray(st.externalStaff) && st.externalStaff.length > 0) {
+            const realSt = JSON.parse(localStorage.getItem(REAL_KEY) || "{}");
+            realSt.externalStaff = st.externalStaff;
+            realSt.customDepts = st.customDepts || realSt.customDepts;
+            realSt.customNats = st.customNats || realSt.customNats;
+            const json = JSON.stringify(realSt);
+            origSetItem.call(localStorage, REAL_KEY, json);
+            origSetItem.call(localStorage, BACKUP_KEY, json);
+          }
+        } catch (_) {}
+      }, 150);
+    }
+  }, false);
+})();
+</script>
+<script>
+(function() {
   const cfg = { oneDriveUrl: "", binId: '6b18631175de94618d4c9c61', readKey: '$2a$10$PIty6cHRGbhSoliwUXhNUOWPbxT2YBSbjmc02aTrX1bnaj6VRzOza', masterKey: '$2a$10$PIty6cHRGbhSoliwUXhNUOWPbxT2YBSbjmc02aTrX1bnaj6VRzOza' };
   localStorage.setItem("ewaa_cloud_config_v1", JSON.stringify(cfg));
   window.addEventListener("DOMContentLoaded", function() {
@@ -164,7 +301,7 @@
             </span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Jeddah Facility • Accommodation, Residency (Iqama) &amp; Baladiya Tracker
+            Jeddah Facility • Accommodation, Iqama &amp; Baladiya Tracker
           </p>
         </div>
       </div>
@@ -1505,7 +1642,7 @@
           externalStaff: appState.externalStaff || [],
           logs: appState.logs
         };
-        const res = await fetch("https://api.jsonbin.io/v3/b", {
+        const res = await fetch("https://api.jsonbin.io/v3/b/6b18631175de94618d4c9c61/v3/b", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -1578,7 +1715,7 @@
           externalStaff: appState.externalStaff || [],
           logs: appState.logs
         };
-        const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(cfg.binId)}`, {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/6b18631175de94618d4c9c61/v3/b/${encodeURIComponent(cfg.binId)}`, {
           method: "PUT",
           headers: {
             "Content-Type": "application/json",
@@ -1649,7 +1786,7 @@
 
         const headers = {};
         if (cfg.readKey) headers["X-Access-Key"] = cfg.readKey;
-        const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(cfg.binId)}/latest?_t=${Date.now()}`, {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/6b18631175de94618d4c9c61/v3/b/${encodeURIComponent(cfg.binId)}/latest?_t=${Date.now()}`, {
           headers,
           cache: "no-store"
         });
@@ -8422,107 +8559,6 @@ setInterval(() => {
 })();
 </script>
 <script>
-(function() {
-  const BIN_URL = ["https://api", "jsonbin", "io"].join(".") + "/v3/b/6b18631175de94618d4c9c61";
-  const KEY = '$2a$10$PIty6cHRGbhSoliwUXhNUOWPbxT2YBSbjmc02aTrX1bnaj6VRzOza';
-
-  function showMiniCloudToast(text, ok) {
-    let el = document.getElementById("munch-cloud-toast");
-    if (!el) {
-      el = document.createElement("div");
-      el.id = "munch-cloud-toast";
-      document.body.appendChild(el);
-    }
-    el.className = "fixed bottom-4 right-4 z-[99999] px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg border " +
-      (ok ? "bg-emerald-600 text-white border-emerald-500" : "bg-rose-600 text-white border-rose-500");
-    el.textContent = text;
-    el.style.display = "block";
-    clearTimeout(el._t);
-    el._t = setTimeout(() => { el.style.display = "none"; }, 4500);
-  }
-
-  async function smartJsonBinRequest(method, bodyObj) {
-    // المحاولة 1: باستخدام X-Master-Key (المفتاح الرئيسي)
-    const headers1 = { "X-Master-Key": KEY, "X-Bin-Meta": "false" };
-    if (bodyObj) headers1["Content-Type"] = "application/json";
-    let res = await fetch(method === "GET" ? (BIN_URL + "/latest?t=" + Date.now()) : BIN_URL, {
-      method,
-      headers: headers1,
-      body: bodyObj ? JSON.stringify(bodyObj) : undefined
-    });
-
-    // المحاولة 2: إذا رفض الخادم X-Master-Key، جرب X-Access-Key تلقائياً
-    if (!res.ok && (res.status === 401 || res.status === 403)) {
-      const headers2 = { "X-Access-Key": KEY, "X-Bin-Meta": "false" };
-      if (bodyObj) headers2["Content-Type"] = "application/json";
-      res = await fetch(method === "GET" ? (BIN_URL + "/latest?t=" + Date.now()) : BIN_URL, {
-        method,
-        headers: headers2,
-        body: bodyObj ? JSON.stringify(bodyObj) : undefined
-      });
-    }
-    return res;
-  }
-
-  document.addEventListener("click", function(e) {
-    const btn = e.target.closest("#munch-clean-save");
-    if (!btn) return;
-
-    setTimeout(async () => {
-      try {
-        const localDocs = JSON.parse(localStorage.getItem("ewaa_emp_docs_v1") || "{}");
-        const stateKey = (typeof STORAGE_KEY !== "undefined") ? STORAGE_KEY : "ewaa_jed_accommodation_v19";
-        const localState = JSON.parse(localStorage.getItem(stateKey) || "{}");
-
-        const getRes = await smartJsonBinRequest("GET");
-        let payload = localState;
-        if (getRes.ok) {
-          const raw = await getRes.json();
-          const rec = (raw && raw.record) ? raw.record : raw;
-          if (rec && typeof rec === "object") payload = rec;
-        }
-
-        payload.empDocs = Object.assign({}, payload.empDocs || {}, localDocs);
-        payload.customUsers = JSON.parse(localStorage.getItem("ewaa_custom_users_v1") || "[]");
-        if (Array.isArray(localState.logs)) payload.logs = localState.logs;
-        if (Array.isArray(localState.activityLog)) payload.activityLog = localState.activityLog;
-
-        const putRes = await smartJsonBinRequest("PUT", payload);
-        if (putRes.ok) {
-          showMiniCloudToast("☁️ تم حفظ التعديل ورفعه للسحابة بنجاح!", true);
-        } else {
-          const errTxt = await putRes.text();
-          showMiniCloudToast("⚠️ فشل الرفع (" + putRes.status + "): تأكد من نسخ المفتاح الكامل بدون نقاط (..)", false);
-        }
-      } catch (err) {
-        showMiniCloudToast("⚠️ خطأ في الشبكة: " + (err.message || "تحقق من الإنترنت"), false);
-      }
-    }, 120);
-  }, false);
-
-  setInterval(async () => {
-    const anyModalOpen = Array.from(document.querySelectorAll(".fixed")).some(m => !m.classList.contains("hidden") && m.style.display !== "none");
-    if (anyModalOpen) return;
-
-    try {
-      const res = await smartJsonBinRequest("GET");
-      if (!res.ok) return;
-      const raw = await res.json();
-      const rec = (raw && raw.record) ? raw.record : raw;
-      if (!rec || !rec.empDocs) return;
-
-      const curDocs = JSON.parse(localStorage.getItem("ewaa_emp_docs_v1") || "{}");
-      const merged = Object.assign({}, curDocs, rec.empDocs);
-      if (JSON.stringify(merged) !== JSON.stringify(curDocs)) {
-        localStorage.setItem("ewaa_emp_docs_v1", JSON.stringify(merged));
-        window.__EWAA_PRELOADED_DOCS = merged;
-        if (typeof window.renderBaladiyaSection === "function") window.renderBaladiyaSection();
-      }
-    } catch (_) {}
-  }, 5000);
-})();
-</script>
-<script>
 setInterval(() => {
   const logsPanel = document.getElementById("logs-panel") || Array.from(document.querySelectorAll("div")).find(d => d.textContent && d.textContent.includes("Movement & Camp Activity Log"));
   if (!logsPanel) return;
@@ -8549,5 +8585,1519 @@ setInterval(() => {
     }
   });
 }, 200);
+</script>
+<script>
+(function() {
+  const BAD_DEPTS = new Set(["", "ALL", "__NEW__", "__ADD_DEPT__", "qqqq", "undefined", "null"]);
+
+  function getSk() {
+    return (typeof STORAGE_KEY !== "undefined") ? STORAGE_KEY : "ewaa_jed_accommodation_v19";
+  }
+
+  // 1. مزامنة أي قسم جديد مع القائمة المنسدلة و Resident Directory و Baladiya والشارات العلوية
+  function syncDynamicDepartments() {
+    let st = {};
+    try { st = JSON.parse(localStorage.getItem(getSk()) || "{}"); } catch (_) {}
+
+    const depts = new Set();
+    (Array.isArray(st.customDepts) ? st.customDepts : []).forEach(d => {
+      const s = String(d || "").trim();
+      if (!BAD_DEPTS.has(s)) depts.add(s);
+    });
+    (Array.isArray(st.externalStaff) ? st.externalStaff : []).forEach(e => {
+      const s = String(e?.dept || "").trim();
+      if (!BAD_DEPTS.has(s)) depts.add(s);
+    });
+    (Array.isArray(st.slots) ? st.slots : []).forEach(s => {
+      const d = String(s?.dept || "").trim();
+      if (!BAD_DEPTS.has(d)) depts.add(d);
+    });
+
+    if (typeof DEPARTMENTS !== "undefined" && Array.isArray(DEPARTMENTS)) {
+      depts.forEach(d => { if (!DEPARTMENTS.includes(d)) DEPARTMENTS.push(d); });
+    }
+
+    // تحديث جميع القوائم المنسدلة (الفلاتر + نوافذ الإضافة)
+    document.querySelectorAll("select").forEach(sel => {
+      const opts = Array.from(sel.options);
+      const isFilter = opts.some(o => o.value === "ALL") && (sel.id.includes("dept") || opts.some(o => o.value === "Production"));
+      const addOpt = opts.find(o => o.value === "__NEW__" || o.value === "__ADD_DEPT__");
+      const isNatSel = sel.id.includes("nat") || opts.some(o => o.value === "Bangladeshi" || o.textContent.includes("All Nationalities")); if (isNatSel || (!isFilter && !addOpt)) return;
+
+      const existing = new Set(opts.map(o => o.value));
+      depts.forEach(d => {
+        if (!existing.has(d)) {
+          const opt = document.createElement("option");
+          opt.value = d;
+          opt.textContent = d;
+          if (addOpt) sel.insertBefore(opt, addOpt);
+          else sel.appendChild(opt);
+        }
+      });
+    });
+  }
+
+  // 2. قراءة اسم القسم الجديد من مربع الإدخال بذكاء (سواء اختير + Add New أو كُتب مباشرة)
+  function extractChosenDepartment(modal) {
+    const sel = modal.querySelector("select");
+    let dept = sel ? sel.value : "Production";
+
+    // البحث عن مربع اسم القسم الجديد الموجود داخل الصندوق المؤطر بجانب خيار ربط المصنع
+    const customBox = Array.from(modal.querySelectorAll("input:not([type='checkbox']):not([type='hidden'])"))
+      .find(inp => inp.offsetParent !== null && inp.parentElement && inp.parentElement.textContent.includes("Total Factory Staff"));
+
+    const typedNewDept = customBox ? customBox.value.trim() : "";
+    if (typedNewDept && !BAD_DEPTS.has(typedNewDept)) {
+      dept = typedNewDept;
+    } else if (BAD_DEPTS.has(dept)) {
+      dept = "Production";
+    }
+    return { dept, customBox };
+  }
+
+  // 3. تفعيل زر Save Outside Staff بالكامل
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn || !btn.textContent.trim().includes("Save Outside Staff")) return;
+
+    const modal = Array.from(document.querySelectorAll(".fixed")).find(m =>
+      !m.classList.contains("hidden") && m.textContent && m.textContent.includes("Add Outside Staff")
+    );
+    if (!modal) return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    const getByLabel = (lblText) => {
+      const lbl = Array.from(modal.querySelectorAll("label")).find(l => l.textContent.includes(lblText));
+      return lbl && lbl.parentElement ? lbl.parentElement.querySelector("input") : null;
+    };
+
+    const empIdInp = getByLabel("Employee ID");
+    const nameInp  = getByLabel("Full Name");
+    const areaInp  = getByLabel("Housing");
+    const phoneInp = getByLabel("Phone");
+    const iqamaInp = getByLabel("Iqama");
+
+    const fullName = (nameInp ? nameInp.value : "").trim();
+    if (!fullName) {
+      alert("الرجاء إدخال اسم الموظف (Full Name)");
+      return;
+    }
+
+    const { dept, customBox } = extractChosenDepartment(modal);
+    const selects = Array.from(modal.querySelectorAll("select"));
+    const nationality = selects[1] ? selects[1].value : "Bangladeshi";
+    const empId = (empIdInp ? empIdInp.value : "").trim() || String(Math.floor(10000 + Math.random() * 89999));
+
+    const sk = getSk();
+    let st = {};
+    try { st = JSON.parse(localStorage.getItem(sk) || "{}"); } catch (_) {}
+    if (!Array.isArray(st.externalStaff)) st.externalStaff = [];
+    if (!Array.isArray(st.customDepts)) st.customDepts = [];
+
+    if (!st.customDepts.includes(dept) && !BAD_DEPTS.has(dept)) {
+      st.customDepts.push(dept);
+    }
+
+    st.externalStaff.push({
+      id: "ext_" + Date.now(),
+      empId: empId,
+      name: fullName,
+      dept: dept,
+      nationality: nationality,
+      housing: (areaInp ? areaInp.value : "").trim(),
+      phone: (phoneInp ? phoneInp.value : "").trim(),
+      remarks: (iqamaInp ? iqamaInp.value : "").trim(),
+      addedAt: new Date().toISOString()
+    });
+
+    if (!Array.isArray(st.logs)) st.logs = [];
+    st.logs.unshift({
+      id: "log_" + Date.now(),
+      type: "Outside",
+      action: "Added Outside Staff",
+      room: "Outside Staff",
+      note: fullName + " (#" + empId + ") - " + dept,
+      desc: fullName + " (#" + empId + ") - " + dept,
+      time: new Date().toLocaleDateString("en-GB") + " " + new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })
+    });
+
+    localStorage.setItem(sk, JSON.stringify(st));
+    if (typeof appState !== "undefined") Object.assign(appState, st);
+
+    // تفريغ الحقول وإغلاق النافذة بنظافة لتعمل في المرات القادمة
+    [empIdInp, nameInp, areaInp, phoneInp, iqamaInp, customBox].forEach(i => { if (i) i.value = ""; });
+    modal.classList.add("hidden");
+    modal.style.removeProperty("display");
+
+    syncDynamicDepartments();
+    if (typeof refreshSummaryAndFilters === "function") refreshSummaryAndFilters();
+    if (typeof renderActiveTab === "function") renderActiveTab();
+    if (typeof window.renderBaladiyaSection === "function") window.renderBaladiyaSection();
+  }, true);
+
+  // 4. ضمان فتح وإغلاق نافذة Add Outside Staff بسلاسة دائماً
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const t = btn.textContent.trim();
+
+    if (t.includes("Outside Staff") && (t.includes("+") || t.includes("Add"))) {
+      setTimeout(() => {
+        const modal = Array.from(document.querySelectorAll(".fixed")).find(m => m.textContent && m.textContent.includes("Add Outside Staff"));
+        if (modal) { modal.classList.remove("hidden"); modal.style.display = "flex"; }
+      }, 25);
+    }
+
+    const openModal = Array.from(document.querySelectorAll(".fixed")).find(m =>
+      !m.classList.contains("hidden") && m.textContent && m.textContent.includes("Add Outside Staff")
+    );
+    if (openModal && ((t === "Cancel" || t === "×") || e.target === openModal)) {
+      openModal.classList.add("hidden");
+      openModal.style.removeProperty("display");
+    }
+  }, false);
+
+  window.addEventListener("DOMContentLoaded", syncDynamicDepartments);
+  setInterval(syncDynamicDepartments, 800);
+})();
+</script>
+<script>
+window.__M3D = {
+  BIN: "6b18631175de94618d4c9c61",
+  KEY: '$2a$10$PIty6cHRGbhSoliwUXhNUOWPbxT2YBSbjmc02aTrX1bnaj6VRzOza',
+  url: function() { return "https://api.jsonbin.io/v3/b/6b18631175de94618d4c9c61"; },
+  sk: function() { return (typeof STORAGE_KEY !== "undefined") ? STORAGE_KEY : "ewaa_jed_accommodation_v19"; },
+  load: function() {
+    let a = {}, b = {};
+    try { a = (JSON.parse(localStorage.getItem(this.sk()) || "{}")).empDocs || {}; } catch (_) {}
+    try { b = JSON.parse(localStorage.getItem("ewaa_emp_docs_v1") || "{}") || {}; } catch (_) {}
+    return Object.assign({}, window.__EWAA_PRELOADED_DOCS || {}, a, b);
+  },
+  save: function(obj) {
+    localStorage.setItem("ewaa_emp_docs_v1", JSON.stringify(obj));
+    window.__EWAA_PRELOADED_DOCS = obj;
+    try {
+      const st = JSON.parse(localStorage.getItem(this.sk()) || "{}");
+      st.empDocs = obj;
+      localStorage.setItem(this.sk(), JSON.stringify(st));
+    } catch (_) {}
+    if (typeof appState !== "undefined") appState.empDocs = obj;
+    if (typeof empDocs !== "undefined") Object.assign(empDocs, obj);
+  },
+  toast: function(msg, ok) {
+    let el = document.getElementById("munch-3dates-toast");
+    if (!el) { el = document.createElement("div"); el.id = "munch-3dates-toast"; document.body.appendChild(el); }
+    el.className = "fixed bottom-5 right-5 z-[99999] px-4 py-3 rounded-xl text-xs font-bold shadow-xl border " +
+      (ok ? "bg-emerald-600 text-white border-emerald-500" : "bg-amber-600 text-white border-amber-500");
+    el.textContent = msg; el.style.display = "block";
+    clearTimeout(el._t); el._t = setTimeout(() => { el.style.display = "none"; }, 4000);
+  },
+  badge: function(val, isSaudi) {
+    const s = String(val || "").trim();
+    if (isSaudi) return '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">Saudi (National ID)</span>';
+    if (!s || s === "—") return '<span class="text-slate-400">—</span>';
+    let dt = null;
+    const g = s.match(/^(\d{2})\/(\d{2})\/(20\d{2})$/);
+    if (g) dt = new Date(parseInt(g[3], 10), parseInt(g[2], 10) - 1, parseInt(g[1], 10));
+    const h = s.match(/^(14\d{2})\/(\d{2})\/(\d{2})$/);
+    if (h) {
+      const hy = parseInt(h[1], 10), hm = parseInt(h[2], 10), hd = parseInt(h[3], 10);
+      const jd = Math.floor((11 * hy + 3) / 30) + 354 * hy + 30 * hm - Math.floor((hm - 1) / 2) + hd + 1948440 - 385;
+      let l = jd + 68569; const n = Math.floor((4 * l) / 146097); l = l - Math.floor((146097 * n + 3) / 4);
+      const i = Math.floor((4000 * (l + 1)) / 1461001); l = l - Math.floor((1461 * i) / 4) + 31;
+      const j = Math.floor((80 * l) / 2447); const day = l - Math.floor((2447 * j) / 80);
+      l = Math.floor(j / 11); dt = new Date(100 * (n - 49) + i + l, j + 2 - 12 * l - 1, day);
+    }
+    let cls = "bg-emerald-100 text-emerald-800";
+    if (dt && !isNaN(dt.getTime())) {
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const diff = Math.ceil((dt - today) / 86400000);
+      if (diff < 0) cls = "bg-rose-100 text-rose-800";
+      else if (diff <= 30) cls = "bg-amber-100 text-amber-800";
+    }
+    return '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold ' + cls + '">' + s + '</span>';
+  }
+};
+</script>
+<script>
+(function() {
+  const M = window.__M3D;
+  if (!M) return;
+
+  function renderCells() {
+    const panel = document.getElementById("baladiya-tab-panel");
+    if (!panel) return;
+    const docs = M.load();
+    panel.querySelectorAll("tbody tr").forEach(tr => {
+      const cells = tr.querySelectorAll("td");
+      if (cells.length < 7) return;
+      const empId = cells[0].textContent.trim();
+      const isSaudi = cells[3].textContent.trim().toLowerCase().includes("saudi");
+      const rec = docs[empId];
+      if (!rec) return;
+
+      const tIq = isSaudi ? "Saudi (National ID)" : (rec.iqama || "—");
+      if (cells[4].textContent.trim() !== tIq) cells[4].innerHTML = M.badge(rec.iqama, isSaudi);
+      if (cells[5].textContent.trim() !== (rec.card || "—")) cells[5].innerHTML = M.badge(rec.card, false);
+      if (cells[6].textContent.trim() !== (rec.train || "—")) cells[6].innerHTML = M.badge(rec.train, false);
+    });
+  }
+
+  function getModal() {
+    let m = document.getElementById("munch-clean-3dates-modal");
+    if (m) return m;
+    m = document.createElement("div");
+    m.id = "munch-clean-3dates-modal";
+    m.className = "fixed inset-0 z-[9999] hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4";
+    m.innerHTML =
+      '<div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md p-6 relative">' +
+        '<button type="button" id="m3d-close" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl font-bold">×</button>' +
+        '<h3 class="text-base font-extrabold text-slate-900">تحديث وثائق الموظف / Renew Docs</h3>' +
+        '<p id="m3d-emp-title" class="text-xs font-bold text-indigo-600 mt-1 mb-4"></p>' +
+        '<div class="space-y-3">' +
+          '<div><label class="block text-xs font-bold text-slate-700 mb-1">1. تاريخ انتهاء الإقامة (Iqama - DD/MM/YYYY)</label><input id="m3d-iqama" type="text" placeholder="DD/MM/YYYY" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></div>' +
+          '<div><label class="block text-xs font-bold text-slate-700 mb-1">2. كرت البلدية للفحص (Baladiya Card - YYYY/MM/DD)</label><input id="m3d-card" type="text" placeholder="1449/01/01" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></div>' +
+          '<div><label class="block text-xs font-bold text-slate-700 mb-1">3. تدريب البلدية (Baladiya Training - YYYY/MM/DD)</label><input id="m3d-train" type="text" placeholder="1450/04/10" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></div>' +
+        '</div>' +
+        '<div class="flex items-center justify-end gap-2.5 mt-6">' +
+          '<button type="button" id="m3d-cancel" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50">Cancel</button>' +
+          '<button type="button" id="m3d-save" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Save Updates</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(m);
+
+    const hide = () => { m.classList.add("hidden"); m.style.removeProperty("display"); };
+    document.getElementById("m3d-close").onclick = hide;
+    document.getElementById("m3d-cancel").onclick = hide;
+    m.addEventListener("click", ev => { if (ev.target === m) hide(); });
+
+    document.getElementById("m3d-save").onclick = async function() {
+      const empId = m.dataset.empId;
+      const empName = m.dataset.empName || "";
+      if (!empId) return;
+
+      const iqama = document.getElementById("m3d-iqama").value.trim();
+      const card  = document.getElementById("m3d-card").value.trim();
+      const train = document.getElementById("m3d-train").value.trim();
+
+      const docs = M.load();
+      docs[empId] = { iqama, card, train };
+      M.save(docs);
+
+      try {
+        const st = JSON.parse(localStorage.getItem(M.sk()) || "{}");
+        if (!Array.isArray(st.logs)) st.logs = [];
+        const txt = empName + " (#" + empId + ") -> Iqama: " + (iqama || "—") + " | Card: " + (card || "—") + " | Train: " + (train || "—");
+        st.logs.unshift({
+          id: "log_" + Date.now(), type: "Baladiya", action: "Updated Docs", room: "Baladiya / Iqama",
+          note: txt, desc: txt, time: new Date().toLocaleDateString("en-GB") + " " + new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })
+        });
+        localStorage.setItem(M.sk(), JSON.stringify(st));
+        if (typeof appState !== "undefined") appState.logs = st.logs;
+      } catch (_) {}
+
+      hide();
+      if (typeof window.renderBaladiyaSection === "function") window.renderBaladiyaSection();
+      renderCells();
+
+      try {
+        const st = JSON.parse(localStorage.getItem(M.sk()) || "{}");
+        st.empDocs = docs;
+        const res = await fetch(M.url(), {
+          method: "PUT",
+          headers: { "Content-Type": "application/json", "X-Master-Key": M.KEY },
+          body: JSON.stringify(st)
+        });
+        if (res.ok) M.toast("✅ تم حفظ التواريخ الثلاثة ومزامنتها مع السحابة بنجاح!", true);
+        else M.toast("✅ تم الحفظ في المتصفح (ارفع الملف على GitHub للمزامنة)", true);
+      } catch (_) { M.toast("✅ تم الحفظ في المتصفح بنجاح!", true); }
+    };
+    return m;
+  }
+
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn || !btn.closest("#baladiya-tab-panel") || btn.textContent.trim() !== "Edit") return;
+    const isUnlocked = document.body.classList.contains("admin-unlocked") ||
+      !Array.from(document.querySelectorAll("header button")).some(b => b.textContent.includes("Unlock"));
+    if (!isUnlocked) return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const cells = btn.closest("tr").querySelectorAll("td");
+    const empId = cells[0].textContent.trim();
+    const empName = cells[1].textContent.trim();
+    const rec = M.load()[empId] || {
+      iqama: cells[4].textContent.trim() === "—" ? "" : cells[4].textContent.trim(),
+      card:  cells[5].textContent.trim() === "—" ? "" : cells[5].textContent.trim(),
+      train: cells[6].textContent.trim() === "—" ? "" : cells[6].textContent.trim()
+    };
+
+    const m = getModal();
+    m.dataset.empId = empId; m.dataset.empName = empName;
+    document.getElementById("m3d-emp-title").textContent = empName + " (#" + empId + ")";
+    document.getElementById("m3d-iqama").value = rec.iqama || "";
+    document.getElementById("m3d-card").value  = rec.card || "";
+    document.getElementById("m3d-train").value = rec.train || "";
+    m.classList.remove("hidden"); m.style.display = "flex";
+  }, true);
+
+  async function pullCloud() {
+    try {
+      const res = await fetch(M.url() + "/latest", { headers: { "X-Master-Key": M.KEY } });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.record && data.record.empDocs) {
+        M.save(Object.assign({}, M.load(), data.record.empDocs));
+        renderCells();
+      }
+    } catch (_) {}
+  }
+
+  window.addEventListener("DOMContentLoaded", () => { renderCells(); pullCloud(); });
+  setInterval(renderCells, 700);
+})();
+</script>
+<script>
+(function() {
+  const DEPT_WORDS = new Set(["Production", "Packaging", "Dispatch", "Deco", "Cleaner", "Driver", "WH", "QC", "Retail", "BMD", "Green"]);
+
+  function purgeDeptsFromNationalities() {
+    const sk = (typeof STORAGE_KEY !== "undefined") ? STORAGE_KEY : "ewaa_jed_accommodation_v19";
+    try {
+      const st = JSON.parse(localStorage.getItem(sk) || "{}");
+      if (Array.isArray(st.customDepts)) {
+        st.customDepts.forEach(d => DEPT_WORDS.add(String(d).trim()));
+      }
+    } catch (_) {}
+
+    // استهداف قوائم الجنسيات فقط (التي تحتوي على Bangladeshi أو All Nationalities)
+    document.querySelectorAll("select").forEach(sel => {
+      const opts = Array.from(sel.options);
+      const isNatDropdown = sel.id.includes("nat") || opts.some(o => o.value === "Bangladeshi" || o.textContent.includes("All Nationalities"));
+      if (!isNatDropdown) return;
+
+      opts.forEach(opt => {
+        const v = opt.value.trim();
+        const t = opt.textContent.trim();
+        if (DEPT_WORDS.has(v) || DEPT_WORDS.has(t)) {
+          opt.remove();
+        }
+      });
+    });
+  }
+
+  // إغلاق نافذة Add Outside Staff فوراً بعد الحفظ أو عند الضغط على Cancel / X
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const txt = btn.textContent.trim();
+
+    if (txt.includes("Save Outside Staff")) {
+      setTimeout(() => {
+        document.querySelectorAll(".fixed").forEach(m => {
+          if (m.textContent && m.textContent.includes("Add Outside Staff")) {
+            m.classList.add("hidden");
+            m.style.display = "none";
+          }
+        });
+        purgeDeptsFromNationalities();
+      }, 120);
+    }
+
+    if (txt === "Cancel" || txt === "×") {
+      const modal = btn.closest(".fixed");
+      if (modal && modal.textContent && modal.textContent.includes("Add Outside Staff")) {
+        modal.classList.add("hidden");
+        modal.style.display = "none";
+      }
+    }
+  }, false);
+
+  purgeDeptsFromNationalities();
+  window.addEventListener("DOMContentLoaded", purgeDeptsFromNationalities);
+  
+})();
+</script>
+<script>
+window.addEventListener("DOMContentLoaded", function() {
+  const deptWords = new Set(["Production", "Packaging", "Dispatch", "Deco", "Cleaner", "Driver", "WH", "QC", "Retail", "BMD", "Green"]);
+  document.querySelectorAll("select").forEach(sel => {
+    const opts = Array.from(sel.options);
+    const isNat = sel.id.includes("nat") || opts.some(o => o.value === "Bangladeshi" || o.textContent.includes("All Nationalities"));
+    if (!isNat) return;
+
+    let seenNewNat = false;
+    opts.forEach(opt => {
+      const v = opt.value.trim();
+      const t = opt.textContent.trim();
+      if (deptWords.has(v) || deptWords.has(t)) opt.remove();
+      if (v === "__NEW_NAT__" || t.includes("Add New Nationality")) {
+        if (seenNewNat) opt.remove();
+        seenNewNat = true;
+      }
+    });
+  });
+});
+</script>
+<script>
+(function() {
+  const DEPT_LIST = new Set(["Production", "Packaging", "Dispatch", "Deco", "Cleaner", "Driver", "WH", "QC", "Retail", "BMD", "Green"]);
+
+  function getSk() {
+    return (typeof STORAGE_KEY !== "undefined") ? STORAGE_KEY : "ewaa_jed_accommodation_v19";
+  }
+
+  function cleanAndSyncNationalities() {
+    let customNats = [];
+    try {
+      const st = JSON.parse(localStorage.getItem(getSk()) || "{}");
+      if (Array.isArray(st.customDepts)) st.customDepts.forEach(d => DEPT_LIST.add(String(d).trim()));
+      if (Array.isArray(st.customNats)) customNats = st.customNats;
+    } catch (_) {}
+
+    document.querySelectorAll("select").forEach(sel => {
+      const opts = Array.from(sel.options);
+      const isNat = sel.id.includes("nat") || opts.some(o => o.value === "Bangladeshi" || o.textContent.includes("All Nationalities"));
+      if (!isNat) return;
+
+      // حذف أي اسم قسم من قائمة الجنسيات
+      opts.forEach(opt => {
+        if (DEPT_LIST.has(opt.value.trim()) || DEPT_LIST.has(opt.textContent.trim())) {
+          opt.remove();
+        }
+      });
+
+      // إضافة الجنسيات الجديدة المحفوظة إلى القائمة
+      const addOpt = Array.from(sel.options).find(o => o.value === "__NEW_NAT__" || o.textContent.includes("Add New Nationality"));
+      customNats.forEach(nat => {
+        if (!Array.from(sel.options).some(o => o.value === nat)) {
+          const opt = document.createElement("option");
+          opt.value = nat;
+          opt.textContent = nat;
+          if (addOpt) sel.insertBefore(opt, addOpt);
+          else sel.appendChild(opt);
+        }
+      });
+    });
+  }
+
+  // إظهار خانة إدخال نصية تحت قائمة الجنسيات عند اختيار (+ Add New Nationality...)
+  document.addEventListener("change", function(e) {
+    const sel = e.target;
+    if (!sel || sel.tagName !== "SELECT") return;
+    const isNat = sel.id.includes("nat") || Array.from(sel.options).some(o => o.value === "Bangladeshi");
+    if (!isNat) return;
+
+    const modal = sel.closest(".fixed");
+    if (!modal) return;
+
+    let box = modal.querySelector("#munch-custom-nat-box");
+    const isNewSelected = sel.value === "__NEW_NAT__" || sel.value === "__NEW__" || (sel.options[sel.selectedIndex] && sel.options[sel.selectedIndex].textContent.includes("Add New Nationality"));
+
+    if (isNewSelected) {
+      if (!box) {
+        box = document.createElement("div");
+        box.id = "munch-custom-nat-box";
+        box.className = "mt-2 p-2.5 rounded-xl bg-indigo-50 border border-indigo-200";
+        box.innerHTML =
+          '<label class="block text-[11px] font-bold text-indigo-900 mb-1">اكتب اسم الجنسية الجديدة (New Nationality):</label>' +
+          '<div class="flex gap-1.5">' +
+            '<input id="munch-custom-nat-input" type="text" placeholder="e.g. Yemeni, Egyptian..." class="flex-1 px-3 py-1.5 rounded-lg border border-indigo-300 bg-white text-xs font-semibold focus:outline-none">' +
+            '<button type="button" id="munch-custom-nat-apply" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">إضافة</button>' +
+          '</div>';
+        sel.parentElement.appendChild(box);
+
+        box.querySelector("#munch-custom-nat-apply").onclick = function() {
+          const inp = box.querySelector("#munch-custom-nat-input");
+          const val = (inp ? inp.value : "").trim();
+          if (!val) return;
+
+          const opt = document.createElement("option");
+          opt.value = val;
+          opt.textContent = val;
+          const addOpt = Array.from(sel.options).find(o => o.value === "__NEW_NAT__" || o.textContent.includes("Add New Nationality"));
+          if (addOpt) sel.insertBefore(opt, addOpt);
+          else sel.appendChild(opt);
+          sel.value = val;
+
+          try {
+            const st = JSON.parse(localStorage.getItem(getSk()) || "{}");
+            if (!Array.isArray(st.customNats)) st.customNats = [];
+            if (!st.customNats.includes(val)) st.customNats.push(val);
+            localStorage.setItem(getSk(), JSON.stringify(st));
+          } catch (_) {}
+
+          box.style.display = "none";
+          cleanAndSyncNationalities();
+        };
+      }
+      box.style.display = "block";
+      const inp = box.querySelector("#munch-custom-nat-input");
+      if (inp) { inp.value = ""; inp.focus(); }
+    } else if (box) {
+      box.style.display = "none";
+    }
+  }, true);
+
+  window.addEventListener("DOMContentLoaded", cleanAndSyncNationalities);
+  setTimeout(cleanAndSyncNationalities, 250);
+})();
+</script>
+<script>
+(function() {
+  function getSk() {
+    return (typeof STORAGE_KEY !== "undefined") ? STORAGE_KEY : "ewaa_jed_accommodation_v19";
+  }
+
+  function integrateCustomNationalities() {
+    let customNats = [];
+    let changed = false;
+    try {
+      const st = JSON.parse(localStorage.getItem(getSk()) || "{}");
+      customNats = Array.isArray(st.customNats) ? st.customNats : [];
+
+      // تنظيف أي موظف سُجّل بالخطأ بجنسية __NEW__
+      if (Array.isArray(st.externalStaff)) {
+        st.externalStaff.forEach(e => {
+          if (e && (e.nationality === "__NEW__" || e.nationality === "__NEW_NAT__")) {
+            e.nationality = customNats[customNats.length - 1] || "Bangladeshi";
+            changed = true;
+          }
+        });
+      }
+      if (Array.isArray(st.slots)) {
+        st.slots.forEach(s => {
+          if (s && (s.nationality === "__NEW__" || s.nationality === "__NEW_NAT__")) {
+            s.nationality = customNats[customNats.length - 1] || "Bangladeshi";
+            changed = true;
+          }
+        });
+      }
+      if (changed) {
+        localStorage.setItem(getSk(), JSON.stringify(st));
+        if (typeof appState !== "undefined") Object.assign(appState, st);
+      }
+    } catch (_) {}
+
+    // دمج الجنسيات الجديدة في مصفوفة NATIONALITIES الأصلية لتأخذ نفس خصائص وألوان وشارات الجنسيات الأخرى
+    if (typeof NATIONALITIES !== "undefined" && Array.isArray(NATIONALITIES)) {
+      customNats.forEach(n => {
+        if (n && !NATIONALITIES.includes(n)) NATIONALITIES.push(n);
+      });
+    }
+
+    // تحديث جميع قوائم فلترة الجنسيات في الصفحة
+    document.querySelectorAll("select").forEach(sel => {
+      const opts = Array.from(sel.options);
+      const isNatFilter = opts.some(o => o.value === "ALL") && opts.some(o => o.value === "Bangladeshi");
+      if (!isNatFilter) return;
+
+      const existing = new Set(opts.map(o => o.value));
+      customNats.forEach(n => {
+        if (n && !existing.has(n)) {
+          const opt = document.createElement("option");
+          opt.value = n;
+          opt.textContent = n;
+          sel.appendChild(opt);
+        }
+      });
+    });
+
+    if (changed) {
+      if (typeof refreshSummaryAndFilters === "function") refreshSummaryAndFilters();
+      if (typeof renderActiveTab === "function") renderActiveTab();
+    }
+  }
+
+  // إذا كتب المستخدم الجنسية الجديدة وضغط Save مباشرة دون الضغط على زر "إضافة"، اعتمدها تلقائياً
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const t = btn.textContent.trim();
+    if (t.includes("Save Outside Staff") || t.includes("Save Resident") || t.includes("Assign")) {
+      const modal = btn.closest(".fixed");
+      if (modal) {
+        const natInp = modal.querySelector("#munch-custom-nat-input");
+        const natSel = Array.from(modal.querySelectorAll("select")).find(s => Array.from(s.options).some(o => o.value === "Bangladeshi"));
+        if (natInp && natInp.offsetParent !== null && natInp.value.trim() && natSel) {
+          const clean = natInp.value.trim();
+          const opt = document.createElement("option");
+          opt.value = clean; opt.textContent = clean;
+          natSel.insertBefore(opt, natSel.firstChild);
+          natSel.value = clean;
+
+          try {
+            const st = JSON.parse(localStorage.getItem(getSk()) || "{}");
+            if (!Array.isArray(st.customNats)) st.customNats = [];
+            if (!st.customNats.includes(clean)) st.customNats.push(clean);
+            localStorage.setItem(getSk(), JSON.stringify(st));
+          } catch (_) {}
+        }
+      }
+      setTimeout(integrateCustomNationalities, 120);
+    }
+  }, true);
+
+  window.addEventListener("DOMContentLoaded", integrateCustomNationalities);
+  setTimeout(integrateCustomNationalities, 200);
+})();
+</script>
+<script>
+(function() {
+  function syncCustomNationalityPills() {
+    // 1. العثور على شريط شارات الجنسيات العلوي عبر شارة Sudanese أو Bangladeshi
+    const anchorPill = Array.from(document.querySelectorAll("button, span")).find(el =>
+      el.children.length === 0 && /^(Bangladeshi|Sudanese):\s*\d+$/.test(el.textContent.trim())
+    );
+    if (!anchorPill || !anchorPill.parentElement) return;
+    const container = anchorPill.parentElement;
+
+    // 2. حصر جميع الجنسيات وعدد الموظفين الفعلي لكل جنسية (مقيمين + خارجيين)
+    const sk = (typeof STORAGE_KEY !== "undefined") ? STORAGE_KEY : "ewaa_jed_accommodation_v19";
+    let st = {};
+    try { st = JSON.parse(localStorage.getItem(sk) || "{}"); } catch (_) {}
+
+    const counts = new Map();
+    const bad = new Set(["", "__NEW__", "__NEW_NAT__", "undefined", "null"]);
+
+    (Array.isArray(st.slots) ? st.slots : []).forEach(s => {
+      if (s && s.occupied && s.nationality && !bad.has(s.nationality.trim())) {
+        const n = s.nationality.trim();
+        counts.set(n, (counts.get(n) || 0) + 1);
+      }
+    });
+    (Array.isArray(st.externalStaff) ? st.externalStaff : []).forEach(e => {
+      if (e && e.nationality && !bad.has(e.nationality.trim())) {
+        const n = e.nationality.trim();
+        counts.set(n, (counts.get(n) || 0) + 1);
+      }
+    });
+
+    // 3. رسم شارة مطابقة تماماً لأي جنسية غير موجودة في الشريط العلوي وربطها بالفلترة
+    const existingLabels = new Set(
+      Array.from(container.children).map(ch => ch.textContent.split(":")[0].trim())
+    );
+
+    counts.forEach((cnt, nat) => {
+      const existingCustom = container.querySelector('[data-custom-nat-pill="' + nat + '"]');
+      if (existingCustom) {
+        existingCustom.textContent = nat + ": " + cnt;
+        return;
+      }
+      if (existingLabels.has(nat)) return;
+
+      const pill = anchorPill.cloneNode(true);
+      pill.dataset.customNatPill = nat;
+      pill.textContent = nat + ": " + cnt;
+      pill.onclick = function(ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        const natSel = document.getElementById("filter-nat") ||
+          Array.from(document.querySelectorAll("select")).find(s => Array.from(s.options).some(o => o.value === "Bangladeshi"));
+        if (natSel) {
+          natSel.value = (natSel.value === nat) ? "ALL" : nat;
+          natSel.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      };
+      container.appendChild(pill);
+    });
+  }
+
+  window.addEventListener("DOMContentLoaded", () => setTimeout(syncCustomNationalityPills, 200));
+  setInterval(syncCustomNationalityPills, 900);
+})();
+</script>
+<script>
+(function() {
+  function getSk() {
+    return (typeof STORAGE_KEY !== "undefined") ? STORAGE_KEY : "ewaa_jed_accommodation_v19";
+  }
+
+  // 1. استبدال خيار __NEW__ داخل قائمة الجنسية فوراً أثناء الكتابة حتى لا يُحفظ __NEW__ أبداً
+  document.addEventListener("input", function(e) {
+    const inp = e.target;
+    if (!inp || inp.id !== "munch-custom-nat-input") return;
+    const modal = inp.closest(".fixed");
+    if (!modal) return;
+
+    const natSel = Array.from(modal.querySelectorAll("select")).find(s =>
+      Array.from(s.options).some(o => o.value === "Bangladeshi" || o.dataset.isCustomNatOpt === "1")
+    );
+    if (!natSel) return;
+
+    const newOpt = Array.from(natSel.options).find(o => o.value === "__NEW__" || o.value === "__NEW_NAT__" || o.dataset.isCustomNatOpt === "1");
+    if (!newOpt) return;
+
+    const val = inp.value.trim();
+    newOpt.dataset.isCustomNatOpt = "1";
+    if (val) {
+      newOpt.value = val;
+      newOpt.textContent = val;
+      natSel.value = val;
+    } else {
+      newOpt.value = "__NEW__";
+      newOpt.textContent = "+ Add New Nationality...";
+    }
+  }, true);
+
+  // 2. تصحيح أي سجل في الجدول ما زال يحمل __NEW__ واستبداله بآخر جنسية مضافة أو السعودية
+  function cleanAnyRemainingNewNat() {
+    try {
+      const sk = getSk();
+      const st = JSON.parse(localStorage.getItem(sk) || "{}");
+      const lastNat = (Array.isArray(st.customNats) && st.customNats.length > 0) ? st.customNats[st.customNats.length - 1] : "Saudi";
+      let fixed = false;
+
+      if (Array.isArray(st.externalStaff)) {
+        st.externalStaff.forEach(emp => {
+          if (emp && (emp.nationality === "__NEW__" || emp.nationality === "__NEW_NAT__")) {
+            emp.nationality = lastNat;
+            fixed = true;
+          }
+        });
+      }
+      if (Array.isArray(st.slots)) {
+        st.slots.forEach(s => {
+          if (s && (s.nationality === "__NEW__" || s.nationality === "__NEW_NAT__")) {
+            s.nationality = lastNat;
+            fixed = true;
+          }
+        });
+      }
+      if (fixed) {
+        localStorage.setItem(sk, JSON.stringify(st));
+        if (typeof appState !== "undefined") Object.assign(appState, st);
+        if (typeof renderActiveTab === "function") renderActiveTab();
+      }
+    } catch (_) {}
+  }
+
+  window.addEventListener("DOMContentLoaded", cleanAnyRemainingNewNat);
+  setTimeout(cleanAnyRemainingNewNat, 150);
+})();
+</script>
+<script>
+window.__BAL_LINK = {
+  BIN: "6b18631175de94618d4c9c61",
+  KEY: '$2a$10$PIty6cHRGbhSoliwUXhNUOWPbxT2YBSbjmc02aTrX1bnaj6VRzOza',
+  url: function() { return ["https://api", "jsonbin", "io"].join(".") + "/v3/b/" + this.BIN; },
+  sk: function() { return (typeof STORAGE_KEY !== "undefined") ? STORAGE_KEY : "ewaa_jed_accommodation_v19"; },
+  load: function() {
+    let a = {}, b = {};
+    try { a = (JSON.parse(localStorage.getItem(this.sk()) || "{}")).empDocs || {}; } catch (_) {}
+    try { b = JSON.parse(localStorage.getItem("ewaa_emp_docs_v1") || "{}") || {}; } catch (_) {}
+    return Object.assign({}, window.__EWAA_PRELOADED_DOCS || {}, a, b);
+  },
+  save: function(obj) {
+    localStorage.setItem("ewaa_emp_docs_v1", JSON.stringify(obj));
+    window.__EWAA_PRELOADED_DOCS = obj;
+    try {
+      const st = JSON.parse(localStorage.getItem(this.sk()) || "{}");
+      st.empDocs = obj;
+      localStorage.setItem(this.sk(), JSON.stringify(st));
+    } catch (_) {}
+    if (typeof appState !== "undefined") appState.empDocs = obj;
+    if (typeof empDocs !== "undefined") Object.assign(empDocs, obj);
+  },
+  toast: function(msg) {
+    let el = document.getElementById("munch-bal-toast");
+    if (!el) { el = document.createElement("div"); el.id = "munch-bal-toast"; document.body.appendChild(el); }
+    el.className = "fixed bottom-5 right-5 z-[99999] px-4 py-3 rounded-xl text-xs font-bold shadow-xl border bg-emerald-600 text-white border-emerald-500";
+    el.textContent = msg; el.style.display = "block";
+    clearTimeout(el._t); el._t = setTimeout(() => { el.style.display = "none"; }, 4000);
+  },
+  badge: function(val, isSaudi) {
+    const s = String(val || "").trim();
+    if (isSaudi) return '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">Saudi (National ID)</span>';
+    if (!s || s === "—") return '<span class="text-slate-400">—</span>';
+    let dt = null;
+    const g = s.match(/^(\d{2})\/(\d{2})\/(20\d{2})$/);
+    if (g) dt = new Date(parseInt(g[3], 10), parseInt(g[2], 10) - 1, parseInt(g[1], 10));
+    const h = s.match(/^(14\d{2})\/(\d{2})\/(\d{2})$/);
+    if (h) {
+      const hy = parseInt(h[1], 10), hm = parseInt(h[2], 10), hd = parseInt(h[3], 10);
+      const jd = Math.floor((11 * hy + 3) / 30) + 354 * hy + 30 * hm - Math.floor((hm - 1) / 2) + hd + 1948440 - 385;
+      let l = jd + 68569; const n = Math.floor((4 * l) / 146097); l = l - Math.floor((146097 * n + 3) / 4);
+      const i = Math.floor((4000 * (l + 1)) / 1461001); l = l - Math.floor((1461 * i) / 4) + 31;
+      const j = Math.floor((80 * l) / 2447); const day = l - Math.floor((2447 * j) / 80);
+      l = Math.floor(j / 11); dt = new Date(100 * (n - 49) + i + l, j + 2 - 12 * l - 1, day);
+    }
+    let cls = "bg-emerald-100 text-emerald-800";
+    if (dt && !isNaN(dt.getTime())) {
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const diff = Math.ceil((dt - today) / 86400000);
+      if (diff < 0) cls = "bg-rose-100 text-rose-800";
+      else if (diff <= 30) cls = "bg-amber-100 text-amber-800";
+    }
+    return '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold ' + cls + '">' + s + '</span>';
+  }
+};
+</script>
+<script>
+(function() {
+  const B = window.__BAL_LINK;
+  if (!B) return;
+
+  function syncRows() {
+    const panel = document.getElementById("baladiya-tab-panel");
+    if (!panel) return;
+    const docs = B.load();
+    panel.querySelectorAll("tbody tr").forEach(tr => {
+      const cells = tr.querySelectorAll("td");
+      if (cells.length < 7) return;
+      const empId = cells[0].textContent.trim();
+      const isSaudi = cells[4].textContent.trim().toLowerCase().includes("saudi");
+      const rec = docs[empId];
+      if (!rec) return;
+
+      if (!isSaudi && cells[4].textContent.trim() !== (rec.iqama || "—")) cells[4].innerHTML = B.badge(rec.iqama, false);
+      if (cells[5].textContent.trim() !== (rec.card || "—")) cells[5].innerHTML = B.badge(rec.card, false);
+      if (cells[6].textContent.trim() !== (rec.train || "—")) cells[6].innerHTML = B.badge(rec.train, false);
+    });
+  }
+
+  function getModal() {
+    let m = document.getElementById("munch-baladiya-3dates-modal");
+    if (m) return m;
+    m = document.createElement("div");
+    m.id = "munch-baladiya-3dates-modal";
+    m.className = "fixed inset-0 z-[9999] hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4";
+    m.innerHTML =
+      '<div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md p-6 relative">' +
+        '<button type="button" id="mbal-close" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl font-bold">×</button>' +
+        '<h3 class="text-base font-extrabold text-slate-900">تحديث وثائق الموظف / Renew Docs</h3>' +
+        '<p id="mbal-emp-title" class="text-xs font-bold text-indigo-600 mt-1 mb-4"></p>' +
+        '<div class="space-y-3">' +
+          '<div><label class="block text-xs font-bold text-slate-700 mb-1">1. تاريخ انتهاء الإقامة (Iqama - DD/MM/YYYY)</label><input id="mbal-iqama" type="text" placeholder="DD/MM/YYYY" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></div>' +
+          '<div><label class="block text-xs font-bold text-slate-700 mb-1">2. كرت البلدية للفحص (Baladiya Card - YYYY/MM/DD)</label><input id="mbal-card" type="text" placeholder="1449/01/01" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></div>' +
+          '<div><label class="block text-xs font-bold text-slate-700 mb-1">3. تدريب البلدية (Baladiya Training - YYYY/MM/DD)</label><input id="mbal-train" type="text" placeholder="1450/04/10" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></div>' +
+        '</div>' +
+        '<div class="flex items-center justify-end gap-2.5 mt-6">' +
+          '<button type="button" id="mbal-cancel" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50">Cancel</button>' +
+          '<button type="button" id="mbal-save" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Save Updates</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(m);
+
+    const hide = () => { m.classList.add("hidden"); m.style.removeProperty("display"); };
+    document.getElementById("mbal-close").onclick = hide;
+    document.getElementById("mbal-cancel").onclick = hide;
+    m.addEventListener("click", ev => { if (ev.target === m) hide(); });
+
+    document.getElementById("mbal-save").onclick = async function() {
+      const empId = m.dataset.empId;
+      const empName = m.dataset.empName || "";
+      if (!empId) return;
+
+      const iqama = document.getElementById("mbal-iqama").value.trim();
+      const card  = document.getElementById("mbal-card").value.trim();
+      const train = document.getElementById("mbal-train").value.trim();
+
+      const docs = B.load();
+      docs[empId] = { iqama, card, train };
+      B.save(docs);
+
+      try {
+        const st = JSON.parse(localStorage.getItem(B.sk()) || "{}");
+        if (!Array.isArray(st.logs)) st.logs = [];
+        const noteTxt = empName + " (#" + empId + ") -> Iqama: " + (iqama || "—") + " | Card: " + (card || "—") + " | Train: " + (train || "—");
+        st.logs.unshift({
+          id: "log_" + Date.now(), type: "Baladiya", action: "Updated Docs", room: "Baladiya / Iqama",
+          note: noteTxt, desc: noteTxt, time: new Date().toLocaleDateString("en-GB") + " " + new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })
+        });
+        localStorage.setItem(B.sk(), JSON.stringify(st));
+        if (typeof appState !== "undefined") appState.logs = st.logs;
+      } catch (_) {}
+
+      hide();
+      if (typeof window.renderBaladiyaSection === "function") window.renderBaladiyaSection();
+      syncRows();
+      B.toast("✅ تم حفظ التواريخ الثلاثة وتسجيلها في السجل!");
+
+      try {
+        const st = JSON.parse(localStorage.getItem(B.sk()) || "{}");
+        st.empDocs = docs;
+        await fetch(B.url(), {
+          method: "PUT",
+          headers: { "Content-Type": "application/json", "X-Master-Key": B.KEY },
+          body: JSON.stringify(st)
+        });
+      } catch (_) {}
+    };
+    return m;
+  }
+
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn || !btn.closest("#baladiya-tab-panel") || btn.textContent.trim() !== "Edit") return;
+    const isUnlocked = document.body.classList.contains("admin-unlocked") ||
+      !Array.from(document.querySelectorAll("header button")).some(b => b.textContent.includes("Unlock"));
+    if (!isUnlocked) return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const cells = btn.closest("tr").querySelectorAll("td");
+    const empId = cells[0].textContent.trim();
+    const empName = cells[1].textContent.trim();
+    const isSaudi = cells[4].textContent.trim().toLowerCase().includes("saudi");
+    const rec = B.load()[empId] || {
+      iqama: (isSaudi || cells[4].textContent.trim() === "—") ? "" : cells[4].textContent.trim(),
+      card:  cells[5].textContent.trim() === "—" ? "" : cells[5].textContent.trim(),
+      train: cells[6].textContent.trim() === "—" ? "" : cells[6].textContent.trim()
+    };
+
+    const m = getModal();
+    m.dataset.empId = empId; m.dataset.empName = empName;
+    document.getElementById("mbal-emp-title").textContent = empName + " (#" + empId + ")";
+    document.getElementById("mbal-iqama").value = rec.iqama || "";
+    document.getElementById("mbal-card").value  = rec.card || "";
+    document.getElementById("mbal-train").value = rec.train || "";
+    m.classList.remove("hidden"); m.style.display = "flex";
+  }, true);
+
+  async function pullCloud() {
+    try {
+      const res = await fetch(B.url() + "/latest", { headers: { "X-Master-Key": B.KEY } });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.record && data.record.empDocs) {
+        B.save(Object.assign({}, B.load(), data.record.empDocs));
+        syncRows();
+      }
+    } catch (_) {}
+  }
+
+  window.addEventListener("DOMContentLoaded", () => { syncRows(); });
+  setInterval(syncRows, 700);
+})();
+</script>
+<script>
+(function() {
+  // 1. دمج التواريخ المحفوظة داخل سجل كل موظف في appState (slots & externalStaff) مثل الاسم والجنسية تماماً
+  function syncDatesInsideStaffObjects() {
+    if (typeof appState === "undefined" || !appState) return;
+    const docs = Object.assign({}, window.__EWAA_PRELOADED_DOCS || {}, appState.empDocs || {});
+
+    (appState.slots || []).forEach(s => {
+      if (s && s.occupied && s.empId) {
+        const d = docs[s.empId] || {};
+        if (s.iqamaExpiry === undefined) s.iqamaExpiry = d.iqama || "";
+        if (s.baladiyaCard === undefined) s.baladiyaCard = d.card || "";
+        if (s.baladiyaTrain === undefined) s.baladiyaTrain = d.train || "";
+        docs[s.empId] = { iqama: s.iqamaExpiry, card: s.baladiyaCard, train: s.baladiyaTrain };
+      }
+    });
+
+    (appState.externalStaff || []).forEach(e => {
+      if (e && e.empId) {
+        const d = docs[e.empId] || {};
+        if (e.iqamaExpiry === undefined) e.iqamaExpiry = d.iqama || "";
+        if (e.baladiyaCard === undefined) e.baladiyaCard = d.card || "";
+        if (e.baladiyaTrain === undefined) e.baladiyaTrain = d.train || "";
+        docs[e.empId] = { iqama: e.iqamaExpiry, card: e.baladiyaCard, train: e.baladiyaTrain };
+      }
+    });
+
+    appState.empDocs = docs;
+    window.__EWAA_PRELOADED_DOCS = docs;
+    localStorage.setItem("ewaa_emp_docs_v1", JSON.stringify(docs));
+  }
+
+  // 2. عند حفظ أي تعديل على التواريخ الثلاثة: احفظها داخل سجل الموظف نفسه واستدعِ saveState() الأصلية للتطبيق
+  document.addEventListener("click", function(e) {
+    const saveBtn = e.target.closest("#mbal-save");
+    if (!saveBtn) return;
+
+    const modal = document.getElementById("munch-baladiya-3dates-modal");
+    const empId = modal ? modal.dataset.empId : "";
+    if (!empId) return;
+
+    const iqama = (document.getElementById("mbal-iqama")?.value || "").trim();
+    const card  = (document.getElementById("mbal-card")?.value || "").trim();
+    const train = (document.getElementById("mbal-train")?.value || "").trim();
+
+    if (typeof appState !== "undefined" && appState) {
+      (appState.slots || []).forEach(s => {
+        if (s && String(s.empId) === String(empId)) {
+          s.iqamaExpiry = iqama;
+          s.baladiyaCard = card;
+          s.baladiyaTrain = train;
+        }
+      });
+      (appState.externalStaff || []).forEach(emp => {
+        if (emp && String(emp.empId) === String(empId)) {
+          emp.iqamaExpiry = iqama;
+          emp.baladiyaCard = card;
+          emp.baladiyaTrain = train;
+        }
+      });
+      if (!appState.empDocs) appState.empDocs = {};
+      appState.empDocs[empId] = { iqama, card, train };
+
+      // استدعاء دالة الحفظ الأصلية للتطبيق (نفس الدالة التي تحفظ أسماء الموظفين والغرف)
+      if (typeof saveState === "function") saveState();
+    }
+  }, true);
+
+  window.addEventListener("DOMContentLoaded", syncDatesInsideStaffObjects);
+  setTimeout(syncDatesInsideStaffObjects, 200);
+})();
+</script>
+<script>
+(function() {
+  // 1. دالة حفظ موحدة تحفظ في appState + STORAGE_KEY الحقيقي + نسخة احتياطية مضمونة
+  function persistCurrentStateSafely() {
+    try {
+      if (typeof saveState === "function") saveState();
+      if (typeof appState !== "undefined" && appState) {
+        const sk = (typeof STORAGE_KEY !== "undefined") ? STORAGE_KEY : "ewaa_jed_accommodation_v19";
+        const json = JSON.stringify(appState);
+        localStorage.setItem(sk, json);
+        localStorage.setItem("munch_local_master_backup", json);
+      }
+    } catch (_) {}
+  }
+
+  // 2. عند تحميل الصفحة: استعادة أحدث حالة محلية قبل أن يقوم أي مؤقت بالكتابة فوقها
+  function restoreLocalMasterBackup() {
+    try {
+      const sk = (typeof STORAGE_KEY !== "undefined") ? STORAGE_KEY : "ewaa_jed_accommodation_v19";
+      const rawSk = localStorage.getItem(sk);
+      const rawBk = localStorage.getItem("munch_local_master_backup");
+      const bestRaw = rawSk || rawBk;
+      if (!bestRaw) return;
+
+      const parsed = JSON.parse(bestRaw);
+      if (parsed && Array.isArray(parsed.slots) && typeof appState !== "undefined") {
+        Object.assign(appState, parsed);
+        if (typeof refreshSummaryAndFilters === "function") refreshSummaryAndFilters();
+        if (typeof renderActiveTab === "function") renderActiveTab();
+        if (typeof window.renderBaladiyaSection === "function") window.renderBaladiyaSection();
+      }
+    } catch (_) {}
+  }
+
+  // 3. ربط كل أزرار الحفظ والإضافة والتعديل في التطبيق بالاستدعاء الفوري لـ persistCurrentStateSafely
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const t = btn.textContent.trim();
+    if (
+      t.includes("Save") || t.includes("Assign") || t.includes("Vacate") ||
+      t.includes("Remove") || t.includes("Delete") || t.includes("Confirm") || t.includes("إضافة")
+    ) {
+      setTimeout(persistCurrentStateSafely, 80);
+      setTimeout(persistCurrentStateSafely, 300);
+    }
+  }, false);
+
+  // حفظ تلقائي قبل إغلاق أو تحديث الصفحة (F5) مباشرة
+  window.addEventListener("beforeunload", persistCurrentStateSafely);
+
+  // استعادة البيانات فور جاهزية الصفحة
+  window.addEventListener("DOMContentLoaded", () => {
+    restoreLocalMasterBackup();
+    setTimeout(restoreLocalMasterBackup, 250);
+  });
+})();
+</script>
+<script>
+(function() {
+  function enforceLocalEdits() {
+    try {
+      const raw = localStorage.getItem("munch_local_master_backup");
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (saved && Array.isArray(saved.slots) && typeof appState !== "undefined") {
+        Object.assign(appState, saved);
+        const sk = (typeof STORAGE_KEY !== "undefined") ? STORAGE_KEY : "ewaa_jed_accommodation_v19";
+        localStorage.setItem(sk, raw);
+        if (typeof refreshSummaryAndFilters === "function") refreshSummaryAndFilters();
+        if (typeof renderActiveTab === "function") renderActiveTab();
+        if (typeof window.renderBaladiyaSection === "function") window.renderBaladiyaSection();
+      }
+    } catch (_) {}
+  }
+
+  // تشغيل الحماية بعد انتهاء سحب السحابة الأصلي مباشرة حتى لا يُمسح أي موظف أو تاريخ أضفته
+  window.addEventListener("load", () => {
+    setTimeout(enforceLocalEdits, 400);
+    setTimeout(enforceLocalEdits, 1200);
+  });
+})();
+</script>
+<script>
+(function() {
+  const VAULT_KEY = "munch_unbreakable_vault_v1";
+
+  function saveToVault() {
+    try {
+      if (typeof appState === "undefined" || !appState) return;
+      const snapshot = {
+        slots: appState.slots || [],
+        externalStaff: appState.externalStaff || [],
+        customDepts: appState.customDepts || [],
+        customNats: appState.customNats || [],
+        empDocs: Object.assign({}, appState.empDocs || {}, JSON.parse(localStorage.getItem("ewaa_emp_docs_v1") || "{}")),
+        logs: appState.logs || []
+      };
+      localStorage.setItem(VAULT_KEY, JSON.stringify(snapshot));
+    } catch (_) {}
+  }
+
+  function restoreFromVault() {
+    try {
+      const raw = localStorage.getItem(VAULT_KEY);
+      if (!raw || typeof appState === "undefined" || !appState) return;
+      const snap = JSON.parse(raw);
+
+      // استعادة الموظفين الإضافيين والتعديلات فوق البيانات الافتراضية
+      if (Array.isArray(snap.slots) && snap.slots.length > 0) appState.slots = snap.slots;
+      if (Array.isArray(snap.externalStaff) && snap.externalStaff.length > 0) appState.externalStaff = snap.externalStaff;
+      if (Array.isArray(snap.customDepts)) appState.customDepts = snap.customDepts;
+      if (Array.isArray(snap.customNats)) appState.customNats = snap.customNats;
+      if (Array.isArray(snap.logs) && snap.logs.length > 0) appState.logs = snap.logs;
+      if (snap.empDocs) {
+        appState.empDocs = Object.assign({}, appState.empDocs || {}, snap.empDocs);
+        window.__EWAA_PRELOADED_DOCS = appState.empDocs;
+        localStorage.setItem("ewaa_emp_docs_v1", JSON.stringify(appState.empDocs));
+      }
+
+      if (typeof saveState === "function") saveState();
+      if (typeof refreshSummaryAndFilters === "function") refreshSummaryAndFilters();
+      if (typeof renderActiveTab === "function") renderActiveTab();
+      if (typeof window.renderBaladiyaSection === "function") window.renderBaladiyaSection();
+    } catch (_) {}
+  }
+
+  // حفظ فوري في الخزنة عند أي إضافة أو تعديل أو حفظ
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const t = btn.textContent.trim();
+    if (t.includes("Save") || t.includes("Assign") || t.includes("Vacate") || t.includes("Remove") || t.includes("Delete") || t.includes("Confirm")) {
+      setTimeout(saveToVault, 100);
+      setTimeout(saveToVault, 400);
+    }
+  }, false);
+
+  // استعادة الخزنة بعد انتهاء تحميل الصفحة بالكامل
+  window.addEventListener("load", function() {
+    setTimeout(restoreFromVault, 200);
+    setTimeout(restoreFromVault, 800);
+  });
+})();
+</script>
+<script>
+(function() {
+  const API_URL = ["https://api", "jsonbin", "io"].join(".") + "/v3/b/6b18631175de94618d4c9c61";
+  const MASTER_KEY = '$2a$10$PIty6cHRGbhSoliwUXhNUOWPbxT2YBSbjmc02aTrX1bnaj6VRzOza';
+
+  function notifySave(msg, ok) {
+    let el = document.getElementById("munch-instant-save-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "munch-instant-save-toast";
+      document.body.appendChild(el);
+    }
+    el.className = "fixed bottom-5 right-5 z-[99999] px-4 py-3 rounded-xl text-xs font-bold shadow-xl border " +
+      (ok ? "bg-emerald-600 text-white border-emerald-500" : "bg-amber-600 text-white border-amber-500");
+    el.textContent = msg;
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4000);
+  }
+
+  // قراءة الحالة الحالية من الذاكرة المحلية أياً كان اسم المفتاح
+  function getCurrentFullState() {
+    let best = null;
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k) continue;
+      try {
+        const val = JSON.parse(localStorage.getItem(k));
+        if (val && Array.isArray(val.slots)) {
+          best = val;
+          break;
+        }
+      } catch (_) {}
+    }
+    if (!best && typeof appState !== "undefined") best = appState;
+    if (best) {
+      best.empDocs = Object.assign({}, best.empDocs || {}, JSON.parse(localStorage.getItem("ewaa_emp_docs_v1") || "{}"));
+    }
+    return best;
+  }
+
+  // رفع فوري للسحابة عند ضغط أي زر حفظ أو إضافة
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const t = btn.textContent.trim();
+    if (t.includes("Save") || t.includes("Assign") || t.includes("Vacate") || t.includes("Remove") || t.includes("Delete")) {
+      setTimeout(async () => {
+        const payload = getCurrentFullState();
+        if (!payload) return;
+        try {
+          const res = await fetch(API_URL, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json", "X-Master-Key": MASTER_KEY },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            notifySave("☁️ تم حفظ التعديل ورفعه للسحابة تلقائياً — لن يختفي عند التحديث!", true);
+          }
+        } catch (_) {}
+      }, 250);
+    }
+  }, false);
+
+  // سحب أحدث نسخة من السحابة فور فتح الصفحة
+  window.addEventListener("DOMContentLoaded", async () => {
+    try {
+      const res = await fetch(API_URL + "/latest", {
+        headers: { "X-Master-Key": MASTER_KEY }
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      const rec = data && data.record;
+      if (rec && Array.isArray(rec.slots)) {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && localStorage.getItem(k)?.includes('"slots"')) {
+            localStorage.setItem(k, JSON.stringify(rec));
+          }
+        }
+        if (typeof appState !== "undefined") Object.assign(appState, rec);
+        if (rec.empDocs) {
+          localStorage.setItem("ewaa_emp_docs_v1", JSON.stringify(rec.empDocs));
+          window.__EWAA_PRELOADED_DOCS = rec.empDocs;
+        }
+        if (typeof refreshSummaryAndFilters === "function") refreshSummaryAndFilters();
+        if (typeof renderActiveTab === "function") renderActiveTab();
+        if (typeof window.renderBaladiyaSection === "function") window.renderBaladiyaSection();
+      }
+    } catch (_) {}
+  });
+})();
+</script>
+<script>
+(function() {
+  const API_URL = ["https://api", "jsonbin", "io"].join(".") + "/v3/b/6b18631175de94618d4c9c61";
+  const MASTER_KEY = '$2a$10$PIty6cHRGbhSoliwUXhNUOWPbxT2YBSbjmc02aTrX1bnaj6VRzOza';
+
+  function notifySave(msg, ok) {
+    let el = document.getElementById("munch-instant-save-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "munch-instant-save-toast";
+      document.body.appendChild(el);
+    }
+    el.className = "fixed bottom-5 right-5 z-[99999] px-4 py-3 rounded-xl text-xs font-bold shadow-xl border " +
+      (ok ? "bg-emerald-600 text-white border-emerald-500" : "bg-amber-600 text-white border-amber-500");
+    el.textContent = msg;
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4000);
+  }
+
+  // قراءة الحالة الحالية من الذاكرة المحلية أياً كان اسم المفتاح
+  function getCurrentFullState() {
+    let best = null;
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k) continue;
+      try {
+        const val = JSON.parse(localStorage.getItem(k));
+        if (val && Array.isArray(val.slots)) {
+          best = val;
+          break;
+        }
+      } catch (_) {}
+    }
+    if (!best && typeof appState !== "undefined") best = appState;
+    if (best) {
+      best.empDocs = Object.assign({}, best.empDocs || {}, JSON.parse(localStorage.getItem("ewaa_emp_docs_v1") || "{}"));
+    }
+    return best;
+  }
+
+  // رفع فوري للسحابة عند ضغط أي زر حفظ أو إضافة
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const t = btn.textContent.trim();
+    if (t.includes("Save") || t.includes("Assign") || t.includes("Vacate") || t.includes("Remove") || t.includes("Delete")) {
+      setTimeout(async () => {
+        const payload = getCurrentFullState();
+        if (!payload) return;
+        try {
+          const res = await fetch(API_URL, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json", "X-Master-Key": MASTER_KEY },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            notifySave("☁️ تم حفظ التعديل ورفعه للسحابة تلقائياً — لن يختفي عند التحديث!", true);
+          }
+        } catch (_) {}
+      }, 250);
+    }
+  }, false);
+
+  // سحب أحدث نسخة من السحابة فور فتح الصفحة
+  window.addEventListener("DOMContentLoaded", async () => {
+    try {
+      const res = await fetch(API_URL + "/latest", {
+        headers: { "X-Master-Key": MASTER_KEY }
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      const rec = data && data.record;
+      if (rec && Array.isArray(rec.slots)) {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && localStorage.getItem(k)?.includes('"slots"')) {
+            localStorage.setItem(k, JSON.stringify(rec));
+          }
+        }
+        if (typeof appState !== "undefined") Object.assign(appState, rec);
+        if (rec.empDocs) {
+          localStorage.setItem("ewaa_emp_docs_v1", JSON.stringify(rec.empDocs));
+          window.__EWAA_PRELOADED_DOCS = rec.empDocs;
+        }
+        if (typeof refreshSummaryAndFilters === "function") refreshSummaryAndFilters();
+        if (typeof renderActiveTab === "function") renderActiveTab();
+        if (typeof window.renderBaladiyaSection === "function") window.renderBaladiyaSection();
+      }
+    } catch (_) {}
+  });
+})();
+</script>
+<script>
+window.addEventListener("DOMContentLoaded", function() {
+  if (typeof cloudConfig !== "undefined") {
+    cloudConfig.binId = "6b18631175de94618d4c9c61";
+    cloudConfig.readKey = "$2a$10$PIty6cHRGbhSoliwUXhNUOWPbxT2YBSbjmc02aTrX1bnaj6VRzOza";
+    cloudConfig.masterKey = "$2a$10$PIty6cHRGbhSoliwUXhNUOWPbxT2YBSbjmc02aTrX1bnaj6VRzOza";
+  }
+});
+</script>
+<script>
+(function() {
+  const URL_BIN = "https://api.jsonbin.io/v3/b/6b18631175de94618d4c9c61";
+  const KEY = '$2a$10$PIty6cHRGbhSoliwUXhNUOWPbxT2YBSbjmc02aTrX1bnaj6VRzOza';
+
+  function toast(msg, ok) {
+    let el = document.getElementById("munch-sync-pill");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "munch-sync-pill";
+      document.body.appendChild(el);
+    }
+    el.className = "fixed bottom-4 right-4 z-[99999] px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg text-white " + (ok ? "bg-emerald-600" : "bg-rose-600");
+    el.textContent = msg;
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 3500);
+  }
+
+  async function pushLatestState() {
+    try {
+      let stateObj = null;
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        const raw = localStorage.getItem(k);
+        if (raw && raw.includes('"slots"')) {
+          stateObj = JSON.parse(raw);
+          break;
+        }
+      }
+      if (!stateObj && typeof appState !== "undefined") stateObj = appState;
+      if (!stateObj) return;
+
+      const docs = JSON.parse(localStorage.getItem("ewaa_emp_docs_v1") || "{}");
+      stateObj.empDocs = Object.assign({}, stateObj.empDocs || {}, docs);
+
+      const res = await fetch(URL_BIN, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", "X-Master-Key": KEY },
+        body: JSON.stringify(stateObj)
+      });
+      if (res.ok) toast("☁️ تم الحفظ والمزامنة مع السحابة بنجاح!", true);
+    } catch (_) {}
+  }
+
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const t = btn.textContent.trim();
+    if (t.includes("Save") || t.includes("Assign") || t.includes("Vacate") || t.includes("Remove") || t.includes("Delete")) {
+      setTimeout(pushLatestState, 400);
+    }
+  }, false);
+})();
+</script>
+<script>
+(function() {
+  const URL_GET = "https://api.jsonbin.io/v3/b/6b18631175de94618d4c9c61/latest";
+  const KEY = '';
+
+  async function pullAndRenderDates() {
+    try {
+      const res = await fetch(URL_GET, { headers: { "X-Master-Key": KEY } });
+      if (!res.ok) return;
+      const data = await res.json();
+      const rec = data && data.record;
+      if (rec && rec.empDocs && typeof rec.empDocs === "object") {
+        const cur = JSON.parse(localStorage.getItem("ewaa_emp_docs_v1") || "{}");
+        const merged = Object.assign({}, cur, rec.empDocs);
+        localStorage.setItem("ewaa_emp_docs_v1", JSON.stringify(merged));
+        window.__EWAA_PRELOADED_DOCS = merged;
+        if (typeof window.renderBaladiyaSection === "function") window.renderBaladiyaSection();
+      }
+    } catch (_) {}
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    setTimeout(pullAndRenderDates, 300);
+    setTimeout(pullAndRenderDates, 1200);
+  });
+})();
+</script>
+<script>
+document.addEventListener("keydown", function(e) {
+  if (e.key !== "Enter") return;
+  const inp = e.target;
+  if (!inp || inp.tagName !== "INPUT") return;
+
+  // 1. إذا كان المؤشر داخل أي خانة من خانات التواريخ الثلاثة (Renew Docs)
+  const datesModal = inp.closest("#munch-baladiya-3dates-modal, #munch-clean-3dates-modal, #munch-admin-edit-docs-modal") ||
+                     Array.from(document.querySelectorAll(".fixed")).find(m => !m.classList.contains("hidden") && m.style.display !== "none" && m.textContent && m.textContent.includes("Renew Docs"));
+  if (datesModal) {
+    e.preventDefault();
+    const saveBtn = datesModal.querySelector("#mbal-save, #m3d-save") ||
+                    Array.from(datesModal.querySelectorAll("button")).find(b => b.textContent.trim().includes("Save Updates"));
+    if (saveBtn) saveBtn.click();
+    return;
+  }
+
+  // 2. إذا كان المؤشر داخل أي خانة من خانات إضافة موظف خارجي أو مقيم
+  const staffModal = Array.from(document.querySelectorAll(".fixed")).find(m =>
+    !m.classList.contains("hidden") && m.style.display !== "none" && m.textContent &&
+    (m.textContent.includes("Add Outside Staff") || m.textContent.includes("New Resident") || m.textContent.includes("Assign"))
+  );
+  if (staffModal && inp.id !== "munch-custom-nat-input") {
+    e.preventDefault();
+    const saveStaffBtn = Array.from(staffModal.querySelectorAll("button")).find(b => {
+      const t = b.textContent.trim();
+      return t.includes("Save Outside Staff") || t.includes("Save Resident") || t === "Assign";
+    });
+    if (saveStaffBtn) saveStaffBtn.click();
+  }
+}, true);
 </script>
 </body></html>
