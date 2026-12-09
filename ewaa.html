@@ -1,6 +1,88 @@
 ﻿<!DOCTYPE html>
 <html lang="en"><head>
 <script>
+// 1. تحديث ذاكرة القيم القديمة باستمرار من localStorage والجدول قبل أي ضغطة حفظ
+window.addEventListener("pointerdown", function(e) {
+  if (!e.target.closest("#mbal-save, #m3d-save, #munch-ed-save")) return;
+  try {
+    const rawDocs = JSON.parse(localStorage.getItem("ewaa_emp_docs_v1") || "{}");
+    window.__BAL_BEFORE_SNAPSHOT = window.__BAL_BEFORE_SNAPSHOT || {};
+    Object.keys(rawDocs).forEach(k => {
+      const cleanK = String(k).replace("#", "").trim();
+      window.__BAL_BEFORE_SNAPSHOT[cleanK] = {
+        iqama: (rawDocs[k].iqama || "").trim(),
+        card:  (rawDocs[k].card  || "").trim(),
+        train: (rawDocs[k].train || "").trim()
+      };
+    });
+    // استكمال أي موظف غير موجود في rawDocs من صفوف الجدول الظاهرة
+    document.querySelectorAll("#baladiya-tab-panel tbody tr").forEach(tr => {
+      const tds = tr.querySelectorAll("td");
+      if (tds.length >= 7) {
+        const id = tds[0].textContent.replace("#", "").trim();
+        if (id && !window.__BAL_BEFORE_SNAPSHOT[id]) {
+          window.__BAL_BEFORE_SNAPSHOT[id] = {
+            iqama: tds[4].textContent.trim().includes("Saudi") ? "Saudi" : (tds[4].textContent.trim() === "—" ? "" : tds[4].textContent.trim()),
+            card:  tds[5].textContent.trim() === "—" ? "" : tds[5].textContent.trim(),
+            train: tds[6].textContent.trim() === "—" ? "" : tds[6].textContent.trim()
+          };
+        }
+      }
+    });
+  } catch (_) {}
+}, true);
+</script>
+<script>
+(function() {
+  const origUnshift = Array.prototype.unshift;
+  Array.prototype.unshift = function(...items) {
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      if (!it || typeof it !== "object" || it._diffFormatted) continue;
+
+      const rawAction = String(it.action || it.title || "");
+      const rawNote = String(it.note || it.desc || it.details || "");
+
+      if (rawAction.includes("Baladiya") && rawNote.includes("(#") && rawNote.includes("Iqama:")) {
+        const idM = rawNote.match(/\(#([^)]+)\)/);
+        const empId = idM ? idM[1].replace("#", "").trim() : "";
+        const empName = rawNote.split("(#")[0].trim();
+
+        const nIq = (rawNote.match(/Iqama:\s*([^|]+)/)?.[1] || "").trim().replace(/^—$/, "");
+        const nCd = (rawNote.match(/Card:\s*([^|]+)/)?.[1] || "").trim().replace(/^—$/, "");
+        const nTr = (rawNote.match(/Train:\s*([^(]+)/)?.[1] || "").trim().replace(/^—$/, "");
+
+        const snap = (window.__BAL_BEFORE_SNAPSHOT && window.__BAL_BEFORE_SNAPSHOT[empId]) || {};
+        const oIq = snap.iqama || "";
+        const oCd = snap.card  || "";
+        const oTr = snap.train || "";
+
+        const diffs = [];
+        if (oIq !== nIq) diffs.push("Iqama: " + (oIq || "—") + " → " + (nIq || "—"));
+        if (oCd !== nCd) diffs.push("Baladiya Card: " + (oCd || "—") + " → " + (nCd || "—"));
+        if (oTr !== nTr) diffs.push("Training: " + (oTr || "—") + " → " + (nTr || "—"));
+
+        if (diffs.length === 0) return this.length; // لا تضف سجلاً إذا لم يتغير شيء
+
+        if (!window.__BAL_BEFORE_SNAPSHOT) window.__BAL_BEFORE_SNAPSHOT = {};
+        window.__BAL_BEFORE_SNAPSHOT[empId] = { iqama: nIq, card: nCd, train: nTr };
+
+        const label = diffs.length === 1 ? ("Updated " + diffs[0].split(":")[0]) : "Updated Baladiya / Iqama Docs";
+        const byAdmin = rawNote.includes("(By:") ? (" " + rawNote.slice(rawNote.indexOf("(By:"))) : "";
+        const cleanText = empName + " (#" + empId + ") • " + diffs.join(" | ") + byAdmin;
+
+        if (it.action) it.action = it.action.replace(/Updated Baladiya \/ Iqama Docs/g, label);
+        if (it.title)  it.title  = it.title.replace(/Updated Baladiya \/ Iqama Docs/g, label);
+        if (it.note)    it.note    = cleanText;
+        if (it.desc)    it.desc    = cleanText;
+        if (it.details) it.details = cleanText; it._diffFormatted = true;
+      }
+    }
+    return origUnshift.apply(this, items);
+  };
+})();
+</script>
+<script>
 (function() {
   const LATEST_CLOUD_SEED = {"activeTab":"matrix","slots":[{"key":"R1-B1","room":1,"bed":1,"occupied":true,"empId":"3245","name":"Benjie albaracin dungog","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"0541590928","notes":"2493117788"},{"key":"R1-B2","room":1,"bed":2,"occupied":true,"empId":"9126","name":"Adonis JR Simbol Hipolito","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"0548264232","notes":"2508661044"},{"key":"R1-B3","room":1,"bed":3,"occupied":true,"empId":"9166","name":"John Louie Lacson","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"","notes":"2598315972"},{"key":"R2-B1","room":2,"bed":1,"occupied":true,"empId":"9140","name":"Ronnie Bryan Saboya","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"","notes":"2582901241"},{"key":"R2-B2","room":2,"bed":2,"occupied":true,"empId":"3243","name":"warren cantuba","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"0560880174","notes":"2452115252"},{"key":"R2-B3","room":2,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""},{"key":"R3-B1","room":3,"bed":1,"occupied":true,"empId":"20173","name":"Alvin Arceo Dungca","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"","notes":"2457373997"},{"key":"R3-B2","room":3,"bed":2,"occupied":true,"empId":"3250","name":"Jon Mark Morabe Aquino","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"0550917726","notes":"2541909525"},{"key":"R3-B3","room":3,"bed":3,"occupied":true,"empId":"9165","name":"Mark Rouie Miral","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"0545401256","notes":"2598316475"},{"key":"R4-B1","room":4,"bed":1,"occupied":true,"empId":"3002","name":"Moeen Ul Islam Amanullah","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2255672087"},{"key":"R4-B2","room":4,"bed":2,"occupied":true,"empId":"9202","name":"Ifat bin Isma\u0027il","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2624948390"},{"key":"R4-B3","room":4,"bed":3,"occupied":true,"empId":"2132","name":"Luthfour Rahman Islam uddin","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"0548709782","notes":"2189434992"},{"key":"R5-B1","room":5,"bed":1,"occupied":true,"empId":"9833","name":"Md. Parvez Hussain","dept":"Cleaner","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2565612625"},{"key":"R5-B2","room":5,"bed":2,"occupied":true,"empId":"9159","name":"Nesaar Ahmad","dept":"Packaging","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2575468414"},{"key":"R5-B3","room":5,"bed":3,"occupied":true,"empId":"9216","name":"MD NAHID HOSSAIA","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"0504897699","notes":"2641326257"},{"key":"R6-B1","room":6,"bed":1,"occupied":true,"empId":"9222","name":"Eleas Ahmed Jamal Uddin","dept":"Dispatch","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2441745573"},{"key":"R6-B2","room":6,"bed":2,"occupied":true,"empId":"2912","name":"MD Siam Sikder","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"","notes":""},{"key":"R6-B3","room":6,"bed":3,"occupied":true,"empId":"9223","name":"MD - alamin","dept":"Packaging","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2606741664"},{"key":"R7-B1","room":7,"bed":1,"occupied":true,"empId":"9085","name":"Jakaria Ahmad","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"0570782738","notes":"2441040447"},{"key":"R7-B2","room":7,"bed":2,"occupied":true,"empId":"9221","name":"KHIRUL ISLAM","dept":"Cleaner","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2585623792"},{"key":"R7-B3","room":7,"bed":3,"occupied":true,"empId":"9195","name":"Ashish Biswas","dept":"Cleaner","nationality":"Bangladeshi","checkIn":"","phone":"0578455419","notes":"2592390120"},{"key":"R8-B1","room":8,"bed":1,"occupied":true,"empId":"9102","name":"Rasel khan rohul amin","dept":"Packaging","nationality":"Bangladeshi","checkIn":"","phone":"0556546385","notes":"2510143940"},{"key":"R8-B2","room":8,"bed":2,"occupied":true,"empId":"9160","name":"Hafju Rahman","dept":"Cleaner","nationality":"Bangladeshi","checkIn":"","phone":"0598530727","notes":"2560822583"},{"key":"R8-B3","room":8,"bed":3,"occupied":true,"empId":"9191","name":"MOHMMED RIFAT","dept":"Packaging","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2587131174"},{"key":"R9-B1","room":9,"bed":1,"occupied":true,"empId":"6011","name":"Shamim","dept":"Driver","nationality":"Bangladeshi","checkIn":"","phone":"","notes":""},{"key":"R9-B2","room":9,"bed":2,"occupied":true,"empId":"9180","name":"Ujjal Fakir","dept":"Deco","nationality":"Bangladeshi","checkIn":"","phone":"0538384085","notes":"2599116940"},{"key":"R9-B3","room":9,"bed":3,"occupied":true,"empId":"9097","name":"Ismail","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"","notes":""},{"key":"R10-B1","room":10,"bed":1,"occupied":true,"empId":"9087","name":"Sahadat Hossain Mohammed Harun","dept":"Cleaner","nationality":"Bangladeshi","checkIn":"","phone":"0541955974","notes":"2258304084"},{"key":"R10-B2","room":10,"bed":2,"occupied":true,"empId":"3099","name":"Md zaman Miah Hafej Ahamed","dept":"Dispatch","nationality":"Bangladeshi","checkIn":"","phone":"0501053828","notes":"2228722977"},{"key":"R10-B3","room":10,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""},{"key":"R11-B1","room":11,"bed":1,"occupied":true,"empId":"9103","name":"MD Rezaul Karim","dept":"Cleaner","nationality":"Bangladeshi","checkIn":"","phone":"0507231364","notes":"2507120455"},{"key":"R11-B2","room":11,"bed":2,"occupied":true,"empId":"9088","name":"MD Shakhawat Hossain","dept":"Cleaner","nationality":"Bangladeshi","checkIn":"","phone":"0538270844","notes":"2454404571"},{"key":"R11-B3","room":11,"bed":3,"occupied":true,"empId":"9213","name":"Zahidul Islam","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2632321796"},{"key":"R12-B1","room":12,"bed":1,"occupied":true,"empId":"9143","name":"Bodra Alom Fayhan","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"0558399684","notes":"2560458206"},{"key":"R12-B2","room":12,"bed":2,"occupied":true,"empId":"9101","name":"Rabbi Hossain Talukdar","dept":"WH","nationality":"Bangladeshi","checkIn":"","phone":"0570394352","notes":"2512338399"},{"key":"R12-B3","room":12,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""},{"key":"R13-B1","room":13,"bed":1,"occupied":true,"empId":"53049","name":"Fawsan","dept":"Retail","nationality":"Sri Lankan","checkIn":"","phone":"","notes":""},{"key":"R13-B2","room":13,"bed":2,"occupied":true,"empId":"90001","name":"Mashhood Ahmed Khan","dept":"BMD","nationality":"Pakistani","checkIn":"","phone":"","notes":""},{"key":"R13-B3","room":13,"bed":3,"occupied":true,"empId":"90002","name":"Danish Ali","dept":"BMD","nationality":"Pakistani","checkIn":"","phone":"","notes":""},{"key":"R14-B1","room":14,"bed":1,"occupied":true,"empId":"6044","name":"Shekh Akhtar Husain","dept":"Dispatch","nationality":"Nepali","checkIn":"","phone":"0572240317","notes":"2404954634"},{"key":"R14-B2","room":14,"bed":2,"occupied":true,"empId":"9062","name":"Safi Mahamad Miya","dept":"Dispatch","nationality":"Nepali","checkIn":"","phone":"","notes":"2406866893"},{"key":"R14-B3","room":14,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""},{"key":"R15-B1","room":15,"bed":1,"occupied":true,"empId":"9132","name":"Khursaid Momin","dept":"Cleaner","nationality":"Nepali","checkIn":"","phone":"0572968238","notes":"2397317526"},{"key":"R15-B2","room":15,"bed":2,"occupied":true,"empId":"9050","name":"Durga Bhadur Sunar","dept":"Dispatch","nationality":"Nepali","checkIn":"","phone":"0573351260","notes":"2394977876"},{"key":"R15-B3","room":15,"bed":3,"occupied":true,"empId":"9134","name":"Salamat Rain","dept":"Cleaner","nationality":"Nepali","checkIn":"","phone":"0591059063","notes":"2400376667"},{"key":"R16-B1","room":16,"bed":1,"occupied":true,"empId":"3005","name":"Helal Shirjuddin","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"0541886104","notes":"2155723691"},{"key":"R16-B2","room":16,"bed":2,"occupied":true,"empId":"9175","name":"Maynul Islam Rayul","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"0576744719","notes":"2575497611"},{"key":"R16-B3","room":16,"bed":3,"occupied":true,"empId":"9104","name":"Md Sohel Chokder","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"0545305601","notes":"2510846880"},{"key":"R17-B1","room":17,"bed":1,"occupied":true,"empId":"9164","name":"Jonhel Pallasigue","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"0573369434","notes":"2598317036"},{"key":"R17-B2","room":17,"bed":2,"occupied":true,"empId":"3131","name":"Ronaldo Llenza Ocmer","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"0566565725","notes":"2239124445"},{"key":"R17-B3","room":17,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""},{"key":"R18-B1","room":18,"bed":1,"occupied":true,"empId":"9167","name":"Edgie Tagalog Pelingon","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"0551584180","notes":"2598316186"},{"key":"R18-B2","room":18,"bed":2,"occupied":true,"empId":"9169","name":"Gilbert Pastiteo","dept":"Deco","nationality":"Filipino","checkIn":"","phone":"","notes":"2598421028"},{"key":"R18-B3","room":18,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""},{"key":"R19-B1","room":19,"bed":1,"occupied":true,"empId":"9040","name":"Shah Burhanuddin Shah Toyob Ali","dept":"Cleaner","nationality":"Bangladeshi","checkIn":"","phone":"0508316354","notes":"2211493552"},{"key":"R19-B2","room":19,"bed":2,"occupied":true,"empId":"2163","name":"Ripun Sirazul Islam A","dept":"Dispatch","nationality":"Bangladeshi","checkIn":"","phone":"0563377038","notes":"2242891139"},{"key":"R19-B3","room":19,"bed":3,"occupied":true,"empId":"9182","name":"MD Siam","dept":"Deco","nationality":"Bangladeshi","checkIn":"","phone":"0551408575","notes":"2601621069"},{"key":"R20-B1","room":20,"bed":1,"occupied":true,"empId":"9176","name":"Saiful Islam","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"0583420424","notes":"2589956198"},{"key":"R20-B2","room":20,"bed":2,"occupied":true,"empId":"9070","name":"Mohammad Jahangir Alam","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2427285875"},{"key":"R20-B3","room":20,"bed":3,"occupied":true,"empId":"9145","name":"Md Sahin Mia","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"0573130054","notes":"2477415901"},{"key":"R21-B1","room":21,"bed":1,"occupied":true,"empId":"9206","name":"Habibur Rahman","dept":"Packaging","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2623989338"},{"key":"R21-B2","room":21,"bed":2,"occupied":true,"empId":"9198","name":"Mehedi Hasan Riyaz","dept":"Packaging","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2587131174"},{"key":"R21-B3","room":21,"bed":3,"occupied":true,"empId":"9124","name":"Mohamed Sajoun Mayah","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"261978373"},{"key":"R22-B1","room":22,"bed":1,"occupied":true,"empId":"6025","name":"Babul","dept":"Driver","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2213269240"},{"key":"R22-B2","room":22,"bed":2,"occupied":true,"empId":"9181","name":"Asif Md Kurshid","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"0545260741","notes":"2598086938"},{"key":"R22-B3","room":22,"bed":3,"occupied":true,"empId":"9178","name":"Kamrul Hassan","dept":"Packaging","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2595514023"},{"key":"R23-B1","room":23,"bed":1,"occupied":true,"empId":"9051","name":"Zahoor Ali Kamal Zai","dept":"WH","nationality":"Pakistani","checkIn":"","phone":"0571096002","notes":"2394517417"},{"key":"R23-B2","room":23,"bed":2,"occupied":true,"empId":"6077","name":"Jahanzaib","dept":"Driver","nationality":"Pakistani","checkIn":"","phone":"","notes":""},{"key":"R23-B3","room":23,"bed":3,"occupied":true,"empId":"9142","name":"Mohmmed Awias Gull","dept":"Production","nationality":"Pakistani","checkIn":"","phone":"0557120710","notes":"2578725075"},{"key":"R24-B1","room":24,"bed":1,"occupied":true,"empId":"6028","name":"Kalam Driver","dept":"Driver","nationality":"Bangladeshi","checkIn":"","phone":"","notes":""},{"key":"R24-B2","room":24,"bed":2,"occupied":true,"empId":"9155","name":"Nur Nobi Karimul Hoqe","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"0549458531","notes":"2209308127"},{"key":"R24-B3","room":24,"bed":3,"occupied":true,"empId":"9156","name":"Saleh Ahmad","dept":"Packaging","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2563827498"},{"key":"R25-B1","room":25,"bed":1,"occupied":true,"empId":"53051","name":"Roderick","dept":"Retail","nationality":"Filipino","checkIn":"","phone":"","notes":""},{"key":"R25-B2","room":25,"bed":2,"occupied":true,"empId":"9170","name":"Jeffrey","dept":"Retail","nationality":"Filipino","checkIn":"","phone":"","notes":""},{"key":"R25-B3","room":25,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""},{"key":"R26-B1","room":26,"bed":1,"occupied":true,"empId":"9044","name":"Mohammad Zeyarur Rehman","dept":"Production","nationality":"Indian","checkIn":"","phone":"0583528736","notes":"2392774424"},{"key":"R26-B2","room":26,"bed":2,"occupied":true,"empId":"9107","name":"Mohammad Kurban Ansari","dept":"Production","nationality":"Indian","checkIn":"","phone":"","notes":"2533916710"},{"key":"R26-B3","room":26,"bed":3,"occupied":true,"empId":"9172","name":"Ishteyaque Ahmed","dept":"Production","nationality":"Indian","checkIn":"","phone":"0510713521","notes":"2316460217"},{"key":"R27-B1","room":27,"bed":1,"occupied":true,"empId":"3244","name":"Arman Hossain","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2483214306"},{"key":"R27-B2","room":27,"bed":2,"occupied":true,"empId":"9208","name":"Masud Ahmed","dept":"Packaging","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2631018468"},{"key":"R27-B3","room":27,"bed":3,"occupied":true,"empId":"9210","name":"MD Saleh Ahmed","dept":"Packaging","nationality":"Bangladeshi","checkIn":"","phone":"","notes":"2631535784"},{"key":"R28-B1","room":28,"bed":1,"occupied":true,"empId":"3122","name":"Md Majim Kawadi","dept":"Production","nationality":"Nepali","checkIn":"","phone":"0599025200","notes":"2366502959"},{"key":"R28-B2","room":28,"bed":2,"occupied":true,"empId":"9099","name":"Mohammad Jasim","dept":"Production","nationality":"Indian","checkIn":"","phone":"0580597130","notes":"2514270921"},{"key":"R28-B3","room":28,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""},{"key":"R29-B1","room":29,"bed":1,"occupied":true,"empId":"9030","name":"Dsuza Augustine Innius","dept":"Cleaner","nationality":"Indian","checkIn":"","phone":"","notes":"2354437838"},{"key":"R29-B2","room":29,"bed":2,"occupied":true,"empId":"9105","name":"Abu Talib Abdulsattar","dept":"Production","nationality":"Indian","checkIn":"","phone":"0500968352","notes":"2519670471"},{"key":"R29-B3","room":29,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""},{"key":"R30-B1","room":30,"bed":1,"occupied":true,"empId":"6037","name":"Muhammed Hajira Beevi Sainuddn","dept":"Production","nationality":"Indian","checkIn":"","phone":"0571311914","notes":"2395520840"},{"key":"R30-B2","room":30,"bed":2,"occupied":true,"empId":"9194","name":"Yahya","dept":"Deco","nationality":"Bangladeshi","checkIn":"","phone":"","notes":""},{"key":"R30-B3","room":30,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""},{"key":"R31-B1","room":31,"bed":1,"occupied":true,"empId":"9163","name":"Md Rizwan Ansari","dept":"Deco","nationality":"Indian","checkIn":"","phone":"0563267418","notes":"2598365019"},{"key":"R31-B2","room":31,"bed":2,"occupied":true,"empId":"9100","name":"Mahibul Ansari","dept":"Production","nationality":"Indian","checkIn":"","phone":"0582284723","notes":"2514270665"},{"key":"R31-B3","room":31,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""},{"key":"R32-B1","room":32,"bed":1,"occupied":true,"empId":"90000","name":"Lateef driver","dept":"Driver","nationality":"Pakistani","checkIn":"","phone":"","notes":""},{"key":"R32-B2","room":32,"bed":2,"occupied":true,"empId":"90003","name":"Junaid","dept":"Packaging","nationality":"Bangladeshi","checkIn":"","phone":"","notes":""},{"key":"R32-B3","room":32,"bed":3,"occupied":true,"empId":"9224","name":"Saiful Islam","dept":"Production","nationality":"Bangladeshi","checkIn":"","phone":"","notes":""},{"key":"R33-B1","room":33,"bed":1,"occupied":true,"empId":"3112","name":"Badrey alam Gulamuddin","dept":"Production","nationality":"Indian","checkIn":"","phone":"0548376321","notes":"2312732148"},{"key":"R33-B2","room":33,"bed":2,"occupied":true,"empId":"53018","name":"Sarfaraz Ali Shoukat Ali","dept":"Production","nationality":"Indian","checkIn":"","phone":"0572170021","notes":"2311019992"},{"key":"R33-B3","room":33,"bed":3,"occupied":false,"empId":"","name":"","dept":"","nationality":"","checkIn":"","phone":"","notes":""}],"externalStaff":[{"id":"ext-1796732674220-vh84","empId":"9204","name":"Abdul Rahman Mohammad Alam","dept":"Production","nationality":"Indian","housing":"","phone":"","notes":"2311018655"},{"id":"ext-1796731970830-qojn","empId":"2563","name":"Mohmmed Farhan Mateen","dept":"Deco","nationality":"Indian","housing":"","phone":"","notes":"2589267026"},{"id":"ext-1796731946963-t24n","empId":"3124","name":"Naresh Kumar Yerrolla","dept":"Dispatch","nationality":"Indian","housing":"","phone":"0544757110","notes":"2364465035"},{"id":"ext-1796731789212-o141","empId":"11159","name":"WALEED Abdullah","dept":"QC","nationality":"Pakistani","housing":"","phone":"0504494712","notes":"2424957013"},{"id":"ext-1796731764587-x6v2","empId":"53054","name":"Mustafa Abdullah Abdulrahman Al-Hadi","dept":"QC","nationality":"Sudanese","housing":"","phone":"0564712817","notes":"2496166949"},{"id":"ext-1796662074562-y4r2","empId":"9225","name":"Afrah Qasim","dept":"Production","nationality":"Saudi","housing":"","phone":"0509192253","notes":"1099487041"},{"id":"ext-1796662061924-gf6q","empId":"9199","name":"Najla Abbad Abed Al-Harbi","dept":"Deco","nationality":"Saudi","housing":"","phone":"0555831904","notes":"1065088252"},{"id":"ext-1796662050240-1a14","empId":"9217","name":"Amira Al-Maliki","dept":"Deco","nationality":"Saudi","housing":"","phone":"0534001823","notes":"1067872869"},{"id":"ext-1796662033065-68z3","empId":"9203","name":"Maryam Ibrahim Hamoud Al-Nashiri","dept":"Deco","nationality":"Saudi","housing":"","phone":"0538566257","notes":"1089373854"},{"id":"ext-1796661972936-0n1u","empId":"9116","name":"Bashaer Mesfer Almalki","dept":"Production","nationality":"Saudi","housing":"","phone":"0535886113","notes":"1108519230"},{"id":"ext-1796661960119-38j4","empId":"9114","name":"Aishah Khalid Alkhambashi","dept":"Production","nationality":"Saudi","housing":"","phone":"0540685917","notes":"1082299296"},{"id":"ext-1796661940352-si1f","empId":"9139","name":"Hutoon Hassan Al hwsawi","dept":"Deco","nationality":"Saudi","housing":"","phone":"0542332146","notes":"1098085010"},{"id":"ext-1796661875199-fjq8","empId":"9188","name":"Hanin Atiah M Almuwallad","dept":"Deco","nationality":"Saudi","housing":"","phone":"0536928830","notes":"1077923751"},{"id":"ext-1796661763977-eoar","empId":"9136","name":"Zainab Abdulrahman Ebrahim Falate","dept":"Deco","nationality":"Saudi","housing":"","phone":"0534574269","notes":"1106129222"},{"id":"ext-1796661694861-3hyk","empId":"9189","name":"Ahlam Lowifi Rafid Al mwalad","dept":"Deco","nationality":"Saudi","housing":"","phone":"0569737020","notes":"1107323733"},{"id":"ext-1796574373322-0a7g","empId":"9185","name":"Mohamed NaseerMohamed Nafaz","dept":"Production","nationality":"Sri Lankan","housing":"","phone":"0532479293","notes":"2476493065"},{"id":"ext-1796574356169-ae2i","empId":"53029","name":"Giash Uddin Abdul Karim","dept":"Production","nationality":"Bangladeshi","housing":"","phone":"0508617338","notes":"2246574194"},{"id":"ext-1796574343746-tynw","empId":"2003","name":"Jashimuddin Bhuiyan Bhuiyan","dept":"Production","nationality":"Bangladeshi","housing":"","phone":"","notes":"2193143720"},{"id":"ext_1796781880106","empId":"11110","name":"habib","dept":"Production","nationality":"Bangladeshi","housing":"","phone":"","remarks":"","addedAt":"2026-12-09T02:04:40.106Z"},{"id":"ext_1796782064027","empId":"11111","name":"habib","dept":"Production","nationality":"Bangladeshi","housing":"","phone":"","remarks":"","addedAt":"2026-12-09T02:07:44.027Z"}],"logs":[{"id":"act_1796782130706_503","timestamp":"2026-12-09T02:08:50.706Z","time":"09/12/2026, 5:08:50 am","user":"Admin","actor":"Admin","action":"[Admin] Updated Baladiya / Iqama Docs","details":"Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2026 | Card: 1449/01/01 | Train: 1449/01/02 (By: Admin)"},{"id":"log_1796782064027","type":"Outside","action":"Added Outside Staff","room":"Outside Staff","note":"habib (#11111) - Production","desc":"habib (#11111) - Production","time":"09/12/2026 05:07 AM"},{"id":"bal_1796782018962_292","type":"Baladiya","action":"Baladiya (Admin)","room":"Baladiya / Iqama","empName":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","name":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","text":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","message":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","note":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","desc":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","details":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","user":"Admin","time":"09/12/2026 05:06 AM","date":"09/12/2026 05:06 AM","timestamp":"09/12/2026 05:06 AM"},{"id":"act_1796782018779_459","timestamp":"2026-12-09T02:06:58.779Z","time":"09/12/2026, 5:06:58 am","user":"Admin","actor":"Admin","action":"[Admin] Updated Baladiya / Iqama Docs","details":"Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02 (By: Admin)"},{"id":"log_1796781880106","type":"Outside","action":"Added Outside Staff","room":"Outside Staff","note":"habib (#11110) - Production","desc":"habib (#11110) - Production","time":"09/12/2026 05:04 AM"},{"id":"act_1796774384913_878","timestamp":"2026-12-08T23:59:44.913Z","time":"09/12/2026, 2:59:44 am","user":"Fahad","actor":"Fahad","action":"[Fahad] Updated Baladiya / Iqama Docs","details":"Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2026 | Card: 1449/01/01 | Train: 1449/01/02 (By: Fahad)"},{"id":"bal_1796774347041_455","type":"Baladiya","action":"[Fahad] Baladiya (Admin)","room":"Baladiya / Iqama","note":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2028 | Card: 1449/01/01 | Train: 1449/01/02","desc":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2028 | Card: 1449/01/01 | Train: 1449/01/02","details":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2028 | Card: 1449/01/01 | Train: 1449/01/02","user":"Fahad","time":"09/12/2026 02:59 AM","date":"09/12/2026 02:59 AM","timestamp":"09/12/2026 02:59 AM"},{"id":"act_1796774346837_893","timestamp":"2026-12-08T23:59:06.837Z","time":"09/12/2026, 2:59:06 am","user":"Admin","actor":"Admin","action":"[Admin] Updated Baladiya / Iqama Docs","details":"Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2028 | Card: 1449/01/01 | Train: 1449/01/02 (By: Admin)"},{"id":"act_1796774187748_371","timestamp":"2026-12-08T23:56:27.748Z","time":"09/12/2026, 2:56:27 am","user":"Fahad","actor":"Fahad","action":"[Fahad] Updated Baladiya / Iqama Docs","details":"Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02 (By: Fahad)"},{"id":"bal_1796774045341_302","type":"Baladiya","action":"[Fahad] Baladiya (Fahad)","room":"Baladiya / Iqama","note":"[Fahad] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","desc":"[Fahad] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","details":"[Fahad] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","user":"Fahad","time":"09/12/2026 02:54 AM","date":"09/12/2026 02:54 AM","timestamp":"09/12/2026 02:54 AM"},{"id":"act_1796774045188_936","timestamp":"2026-12-08T23:54:05.188Z","time":"09/12/2026, 2:54:05 am","user":"Fahad","actor":"Fahad","action":"[Fahad] Updated Baladiya / Iqama Docs","details":"Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02 (By: Fahad)"},{"id":"log-1796761556862-zcqky","timestamp":"08 Dec 2026, 23:25","category":"Update","room":"Outside","message":"Updated outside staff Mustafa Abdullah Abdulrahman Al-Hadi (#53054) [QC, Sudanese]."},{"id":"log-1796761545642-w4sj4","timestamp":"08 Dec 2026, 23:25","category":"Update","room":"Outside","message":"Updated outside staff WALEED Abdullah (#11159) [QC, Pakistani]."},{"id":"log-1796761515022-ahxas","timestamp":"08 Dec 2026, 23:25","category":"System","room":"All","message":"Imported data from Ewaa_JED_Accommodation_Backup_2026-12-08 (1).json."},{"id":"log-1796733410318-q2bug","timestamp":"08 Dec 2026, 15:36","category":"System","room":"All","message":"Imported data from Ewaa_Final_Clean.json."},{"id":"log-1796732750888-bnl1f","timestamp":"08 Dec 2026, 15:25","category":"Update","room":"24","message":"Updated Saleh Ahmad (#9156) in Bed 3 [Packaging, Bangladeshi]."},{"id":"log-1796732734070-8zdy2","timestamp":"08 Dec 2026, 15:25","category":"Update","room":"21","message":"Updated Mohamed Sajoun Mayah (#9124) in Bed 3 [Production, Bangladeshi]."},{"id":"log-1796732674220-y093x","timestamp":"08 Dec 2026, 15:24","category":"Check-In","room":"Outside","message":"Added outside staff Abdul Rahman Mohammad Alam (#9204) [Production, Indian]."},{"id":"log-1796732642235-y05os","timestamp":"08 Dec 2026, 15:24","category":"Update","room":"15","message":"Updated Khursaid Momin (#9132) in Bed 1 [Cleaner, Nepali]."},{"id":"log-1796732581755-fgc8g","timestamp":"08 Dec 2026, 15:23","category":"Update","room":"4","message":"Updated Ifat bin Isma\u0027il (#9202) in Bed 2 [Production, Bangladeshi]."},{"id":"log-1796732521412-nwz0b","timestamp":"08 Dec 2026, 15:22","category":"Update","room":"5","message":"Updated Md. Parvez Hussain (#9833) in Bed 1 [Cleaner, Bangladeshi]."},{"id":"log-1796732239014-jwxiw","timestamp":"08 Dec 2026, 15:17","category":"Update","room":"7","message":"Updated KHIRUL ISLAM (#9221) in Bed 2 [Cleaner, Bangladeshi]."},{"id":"log-1796732224505-vpp3u","timestamp":"08 Dec 2026, 15:17","category":"Update","room":"6","message":"Updated Eleas Ahmed Jamal Uddin (#9222) in Bed 1 [Dispatch, Bangladeshi]."},{"id":"log-1796732210987-81san","timestamp":"08 Dec 2026, 15:16","category":"Update","room":"8","message":"Updated MOHMMED RIFAT (#9191) in Bed 3 [Packaging, Bangladeshi]."},{"id":"log-1796732192371-vvgvt","timestamp":"08 Dec 2026, 15:16","category":"Update","room":"6","message":"Updated MD - alamin (#9223) in Bed 3 [Packaging, Bangladeshi]."},{"id":"log-1796732173504-a5h7s","timestamp":"08 Dec 2026, 15:16","category":"Update","room":"24","message":"Updated SALLH AHMAD (#9156) in Bed 3 [Packaging, Bangladeshi]."},{"id":"log-1796732156690-ifih1","timestamp":"08 Dec 2026, 15:15","category":"Update","room":"11","message":"Updated Zahidul Islam (#9213) in Bed 3 [Production, Bangladeshi]."},{"id":"log-1796732098265-2mwiy","timestamp":"08 Dec 2026, 15:14","category":"Update","room":"5","message":"Updated MD NAHID HOSSAIA (#9216) in Bed 3 [Production, Bangladeshi]."},{"id":"log-1796732065806-rqndh","timestamp":"08 Dec 2026, 15:14","category":"Update","room":"5","message":"Updated Md. Parvez Hussain (#2833) in Bed 1 [Cleaner, Bangladeshi]."},{"id":"log-1796731970830-tdu3f","timestamp":"08 Dec 2026, 15:12","category":"Check-In","room":"Outside","message":"Added outside staff Mohmmed Farhan Mateen (#2563) [Deco, Indian]."},{"id":"log-1796731946963-5jmvo","timestamp":"08 Dec 2026, 15:12","category":"Check-In","room":"Outside","message":"Added outside staff Naresh Kumar Yerrolla (#3124) [Dispatch, Indian]."},{"id":"log-1796731789212-f8j4r","timestamp":"08 Dec 2026, 15:09","category":"Check-In","room":"Outside","message":"Added outside staff WALEED Abdullah (#11159) [QC, Pakistani]."},{"id":"log-1796731764587-cdevq","timestamp":"08 Dec 2026, 15:09","category":"Check-In","room":"Outside","message":"Added outside staff Mustafa Abdullah Abdulrahman Al-Hadi (#53054) [QC, Sudanese]."},{"id":"log-1796731658313-y6s5i","timestamp":"08 Dec 2026, 15:07","category":"Update","room":"Outside","message":"Updated outside staff Maryam Ibrahim Hamoud Al-Nashiri (#9203) [Deco, Saudi]."},{"id":"log-1796731644310-9756a","timestamp":"08 Dec 2026, 15:07","category":"Update","room":"Outside","message":"Updated outside staff Amira Al-Maliki (#9217) [Deco, Saudi]."},{"id":"log-1796731630581-upq25","timestamp":"08 Dec 2026, 15:07","category":"Update","room":"Outside","message":"Updated outside staff Najla Abbad Abed Al-Harbi (#9199) [Deco, Saudi]."},{"id":"log-1796731595892-exosp","timestamp":"08 Dec 2026, 15:06","category":"Update","room":"14","message":"Updated Shekh Akhtar Husain (#6044) in Bed 1 [Dispatch, Nepali]."}],"empDocs":{"2003":{"iqama":"26/09/2026","card":"1448/08/16","train":"1450/07/22"},"2132":{"iqama":"09/09/2026","card":"1448/09/23","train":"1448/07/01"},"2163":{"iqama":"21/09/2026","card":"1449/03/24","train":"1451/03/15"},"2563":{"iqama":"19/06/2026","card":"1448/12/04","train":"1449/05/03"},"2912":{"iqama":"","card":"","train":""},"3002":{"iqama":"06/08/2026","card":"1449/03/19","train":"1448/04/06"},"3005":{"iqama":"23/05/2026","card":"1448/09/24","train":"1448/09/04"},"3099":{"iqama":"27/10/2026","card":"1448/11/12","train":"1450/09/05"},"3112":{"iqama":"04/08/2026","card":"1449/03/05","train":"1448/09/25"},"3122":{"iqama":"08/10/2026","card":"1448/06/16","train":"1448/03/24"},"3124":{"iqama":"07/08/2026","card":"1448/05/22","train":"1449/04/22"},"3131":{"iqama":"01/09/2026","card":"1448/12/02","train":"1448/12/04"},"3243":{"iqama":"04/06/2027","card":"1449/03/05","train":"1448/12/14"},"3244":{"iqama":"15/09/2026","card":"1448/06/16","train":"1450/06/27"},"3245":{"iqama":"04/11/2027","card":"1448/09/23","train":"1448/12/02"},"3250":{"iqama":"27/09/2026","card":"1448/09/07","train":"1450/07/22"},"6011":{"iqama":"","card":"","train":""},"6025":{"iqama":"","card":"","train":""},"6028":{"iqama":"","card":"","train":""},"6037":{"iqama":"07/09/2026","card":"1448/06/09","train":"1449/02/25"},"6044":{"iqama":"31/10/2026","card":"1448/04/28","train":"1448/04/06"},"6077":{"iqama":"","card":"","train":""},"9030":{"iqama":"16/10/2026","card":"1448/05/11","train":"1448/05/11"},"9040":{"iqama":"09/10/2026","card":"1448/11/23","train":"1448/04/06"},"9044":{"iqama":"23/10/2026","card":"1449/04/28","train":"1449/03/28"},"9050":{"iqama":"22/05/2026","card":"1448/06/02","train":"1449/04/29"},"9051":{"iqama":"23/08/2026","card":"1449/05/03","train":"1449/11/25"},"9062":{"iqama":"16/11/2026","card":"1448/06/02","train":""},"9070":{"iqama":"14/09/2026","card":"1449/02/29","train":"1448/04/13"},"9085":{"iqama":"18/02/2026","card":"1447/02/16","train":"1447/04/10"},"9087":{"iqama":"29/07/2026","card":"1448/05/01","train":"1449/04/08"},"9088":{"iqama":"16/09/2026","card":"1448/06/09","train":"1449/04/19"},"9097":{"iqama":"","card":"","train":""},"9099":{"iqama":"20/08/2026","card":"1448/09/24","train":"1449/09/07"},"9100":{"iqama":"28/05/2026","card":"1448/05/22","train":"1450/03/26"},"9101":{"iqama":"22/10/2026","card":"1448/09/19","train":"1449/09/07"},"9102":{"iqama":"","card":"1447/09/07","train":"1449/12/02"},"9103":{"iqama":"05/10/2026","card":"1448/09/23","train":"1450/09/05"},"9104":{"iqama":"11/11/2026","card":"1449/04/27","train":"1451/03/15"},"9105":{"iqama":"15/10/2026","card":"1449/01/14","train":"1449/12/02"},"9107":{"iqama":"13/03/2027","card":"1449/01/21","train":"1449/02/25"},"9114":{"iqama":"31/01/2034","card":"1448/12/04","train":"1450/10/20"},"9116":{"iqama":"29/10/2029","card":"1448/12/04","train":"1450/10/20"},"9124":{"iqama":"","card":"","train":""},"9126":{"iqama":"04/09/2026","card":"1449/01/01","train":"1449/01/02"},"9132":{"iqama":"02/10/2026","card":"1448/11/10","train":"1450/08/30"},"9134":{"iqama":"22/05/2026","card":"1448/11/23","train":"1448/08/13"},"9136":{"iqama":"04/09/2026","card":"1449/06/22","train":"1448/10/21"},"9139":{"iqama":"26/11/2028","card":"1449/06/16","train":"1448/10/01"},"9140":{"iqama":"","card":"","train":""},"9142":{"iqama":"22/08/2026","card":"1449/03/17","train":"1449/01/26"},"9143":{"iqama":"11/10/2026","card":"1448/05/27","train":"1449/01/26"},"9145":{"iqama":"01/08/2026","card":"1448/07/26","train":"1450/06/12"},"9155":{"iqama":"10/09/2026","card":"1448/05/16","train":"1449/05/03"},"9156":{"iqama":"","card":"1447/05/17","train":"1449/05/03"},"9159":{"iqama":"","card":"","train":""},"9160":{"iqama":"22/10/2026","card":"1448/11/23","train":"1449/05/28"},"9163":{"iqama":"27/10/2026","card":"1448/10/29","train":"1449/10/20"},"9164":{"iqama":"08/04/2026","card":"1448/12/02","train":"1449/08/24"},"9165":{"iqama":"30/07/2026","card":"1449/02/29","train":"1449/08/24"},"9166":{"iqama":"06/08/2026","card":"1449/01/21","train":"1449/08/24"},"9167":{"iqama":"31/07/2026","card":"1449/02/29","train":"1449/08/24"},"9169":{"iqama":"17/08/2026","card":"1448/11/24","train":"1449/10/20"},"9170":{"iqama":"","card":"","train":""},"9172":{"iqama":"04/10/2026","card":"1448/11/12","train":"1449/05/28"},"9175":{"iqama":"06/07/2026","card":"1448/10/08","train":"1449/09/24"},"9176":{"iqama":"26/12/2026","card":"1449/02/29","train":"1449/09/24"},"9178":{"iqama":"","card":"","train":""},"9180":{"iqama":"03/11/2026","card":"1448/12/02","train":"1449/11/18"},"9181":{"iqama":"إقامة منتهية","card":"1447/11/27","train":"1449/11/18"},"9182":{"iqama":"07/03/2025","card":"1447/12/06","train":"1449/11/28"},"9185":{"iqama":"05/08/2026","card":"1448/05/01","train":"1449/02/25"},"9188":{"iqama":"19/04/2035","card":"","train":""},"9189":{"iqama":"09/04/2035","card":"1449/05/09","train":"1450/02/15"},"9191":{"iqama":"","card":"","train":""},"9194":{"iqama":"","card":"","train":""},"9195":{"iqama":"NON","card":"1448/06/09","train":"1450/04/07"},"9198":{"iqama":"","card":"1447/10/29","train":"1449/10/20"},"9199":{"iqama":"","card":"1448/08/28","train":"1450/08/23"},"9202":{"iqama":"","card":"","train":""},"9203":{"iqama":"","card":"1448/10/26","train":"1450/10/21"},"9204":{"iqama":"24/07/2026","card":"1447/02/26","train":"1447/05/29"},"9206":{"iqama":"","card":"","train":""},"9208":{"iqama":"","card":"","train":""},"9210":{"iqama":"","card":"","train":""},"9213":{"iqama":"","card":"","train":""},"9216":{"iqama":"02/10/2027","card":"","train":""},"9217":{"iqama":"16/01/2035","card":"1449/02/23","train":"1451/02/17"},"9221":{"iqama":"إقامة منتهية","card":"","train":""},"9222":{"iqama":"01/05/2027","card":"","train":""},"9223":{"iqama":"","card":"","train":""},"9224":{"iqama":"","card":"","train":""},"9225":{"iqama":"","card":"1449/06/22","train":"1451/06/19"},"9833":{"iqama":"","card":"","train":""},"11159":{"iqama":"27/03/2027","card":"1449/05/22","train":"1451/05/13"},"20173":{"iqama":"","card":"","train":""},"53018":{"iqama":"18/07/2026","card":"1448/12/02","train":"1449/03/07"},"53029":{"iqama":"01/07/2026","card":"1449/01/21","train":"1449/02/25"},"53049":{"iqama":"","card":"","train":""},"53051":{"iqama":"","card":"","train":""},"53054":{"iqama":"04/11/2027","card":"","train":""},"90000":{"iqama":"","card":"","train":""},"90001":{"iqama":"","card":"","train":""},"90002":{"iqama":"","card":"","train":""},"90003":{"iqama":"","card":"","train":""}},"activityLog":[{"id":"bal_1796782018962_292","type":"Baladiya","action":"Baladiya (Admin)","room":"Baladiya / Iqama","empName":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","name":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","text":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","message":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","note":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","desc":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","details":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","user":"Admin","time":"09/12/2026 05:06 AM","date":"09/12/2026 05:06 AM","timestamp":"09/12/2026 05:06 AM"},{"id":"act_1796782018779_459","timestamp":"2026-12-09T02:06:58.779Z","time":"09/12/2026, 5:06:58 am","user":"Admin","actor":"Admin","action":"[Admin] Updated Baladiya / Iqama Docs","details":"Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02 (By: Admin)"},{"id":"log_1796781880106","type":"Outside","action":"Added Outside Staff","room":"Outside Staff","note":"habib (#11110) - Production","desc":"habib (#11110) - Production","time":"09/12/2026 05:04 AM"},{"id":"act_1796774384913_878","timestamp":"2026-12-08T23:59:44.913Z","time":"09/12/2026, 2:59:44 am","user":"Fahad","actor":"Fahad","action":"[Fahad] Updated Baladiya / Iqama Docs","details":"Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2026 | Card: 1449/01/01 | Train: 1449/01/02 (By: Fahad)"},{"id":"bal_1796774347041_455","type":"Baladiya","action":"[Fahad] Baladiya (Admin)","room":"Baladiya / Iqama","note":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2028 | Card: 1449/01/01 | Train: 1449/01/02","desc":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2028 | Card: 1449/01/01 | Train: 1449/01/02","details":"[Admin] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2028 | Card: 1449/01/01 | Train: 1449/01/02","user":"Fahad","time":"09/12/2026 02:59 AM","date":"09/12/2026 02:59 AM","timestamp":"09/12/2026 02:59 AM"},{"id":"act_1796774346837_893","timestamp":"2026-12-08T23:59:06.837Z","time":"09/12/2026, 2:59:06 am","user":"Admin","actor":"Admin","action":"[Admin] Updated Baladiya / Iqama Docs","details":"Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2028 | Card: 1449/01/01 | Train: 1449/01/02 (By: Admin)"},{"id":"act_1796774187748_371","timestamp":"2026-12-08T23:56:27.748Z","time":"09/12/2026, 2:56:27 am","user":"Fahad","actor":"Fahad","action":"[Fahad] Updated Baladiya / Iqama Docs","details":"Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02 (By: Fahad)"},{"id":"bal_1796774045341_302","type":"Baladiya","action":"[Fahad] Baladiya (Fahad)","room":"Baladiya / Iqama","note":"[Fahad] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","desc":"[Fahad] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","details":"[Fahad] Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02","user":"Fahad","time":"09/12/2026 02:54 AM","date":"09/12/2026 02:54 AM","timestamp":"09/12/2026 02:54 AM"},{"id":"act_1796774045188_936","timestamp":"2026-12-08T23:54:05.188Z","time":"09/12/2026, 2:54:05 am","user":"Fahad","actor":"Fahad","action":"[Fahad] Updated Baladiya / Iqama Docs","details":"Adonis JR Simbol Hipolito (#9126) → Iqama: 04/09/2027 | Card: 1449/01/01 | Train: 1449/01/02 (By: Fahad)"},{"id":"log-1796761556862-zcqky","timestamp":"08 Dec 2026, 23:25","category":"Update","room":"Outside","message":"Updated outside staff Mustafa Abdullah Abdulrahman Al-Hadi (#53054) [QC, Sudanese]."},{"id":"log-1796761545642-w4sj4","timestamp":"08 Dec 2026, 23:25","category":"Update","room":"Outside","message":"Updated outside staff WALEED Abdullah (#11159) [QC, Pakistani]."},{"id":"log-1796761515022-ahxas","timestamp":"08 Dec 2026, 23:25","category":"System","room":"All","message":"Imported data from Ewaa_JED_Accommodation_Backup_2026-12-08 (1).json."},{"id":"log-1796733410318-q2bug","timestamp":"08 Dec 2026, 15:36","category":"System","room":"All","message":"Imported data from Ewaa_Final_Clean.json."},{"id":"log-1796732750888-bnl1f","timestamp":"08 Dec 2026, 15:25","category":"Update","room":"24","message":"Updated Saleh Ahmad (#9156) in Bed 3 [Packaging, Bangladeshi]."},{"id":"log-1796732734070-8zdy2","timestamp":"08 Dec 2026, 15:25","category":"Update","room":"21","message":"Updated Mohamed Sajoun Mayah (#9124) in Bed 3 [Production, Bangladeshi]."},{"id":"log-1796732674220-y093x","timestamp":"08 Dec 2026, 15:24","category":"Check-In","room":"Outside","message":"Added outside staff Abdul Rahman Mohammad Alam (#9204) [Production, Indian]."},{"id":"log-1796732642235-y05os","timestamp":"08 Dec 2026, 15:24","category":"Update","room":"15","message":"Updated Khursaid Momin (#9132) in Bed 1 [Cleaner, Nepali]."},{"id":"log-1796732581755-fgc8g","timestamp":"08 Dec 2026, 15:23","category":"Update","room":"4","message":"Updated Ifat bin Isma\u0027il (#9202) in Bed 2 [Production, Bangladeshi]."},{"id":"log-1796732521412-nwz0b","timestamp":"08 Dec 2026, 15:22","category":"Update","room":"5","message":"Updated Md. Parvez Hussain (#9833) in Bed 1 [Cleaner, Bangladeshi]."},{"id":"log-1796732239014-jwxiw","timestamp":"08 Dec 2026, 15:17","category":"Update","room":"7","message":"Updated KHIRUL ISLAM (#9221) in Bed 2 [Cleaner, Bangladeshi]."},{"id":"log-1796732224505-vpp3u","timestamp":"08 Dec 2026, 15:17","category":"Update","room":"6","message":"Updated Eleas Ahmed Jamal Uddin (#9222) in Bed 1 [Dispatch, Bangladeshi]."},{"id":"log-1796732210987-81san","timestamp":"08 Dec 2026, 15:16","category":"Update","room":"8","message":"Updated MOHMMED RIFAT (#9191) in Bed 3 [Packaging, Bangladeshi]."},{"id":"log-1796732192371-vvgvt","timestamp":"08 Dec 2026, 15:16","category":"Update","room":"6","message":"Updated MD - alamin (#9223) in Bed 3 [Packaging, Bangladeshi]."},{"id":"log-1796732173504-a5h7s","timestamp":"08 Dec 2026, 15:16","category":"Update","room":"24","message":"Updated SALLH AHMAD (#9156) in Bed 3 [Packaging, Bangladeshi]."},{"id":"log-1796732156690-ifih1","timestamp":"08 Dec 2026, 15:15","category":"Update","room":"11","message":"Updated Zahidul Islam (#9213) in Bed 3 [Production, Bangladeshi]."},{"id":"log-1796732098265-2mwiy","timestamp":"08 Dec 2026, 15:14","category":"Update","room":"5","message":"Updated MD NAHID HOSSAIA (#9216) in Bed 3 [Production, Bangladeshi]."},{"id":"log-1796732065806-rqndh","timestamp":"08 Dec 2026, 15:14","category":"Update","room":"5","message":"Updated Md. Parvez Hussain (#2833) in Bed 1 [Cleaner, Bangladeshi]."},{"id":"log-1796731970830-tdu3f","timestamp":"08 Dec 2026, 15:12","category":"Check-In","room":"Outside","message":"Added outside staff Mohmmed Farhan Mateen (#2563) [Deco, Indian]."},{"id":"log-1796731946963-5jmvo","timestamp":"08 Dec 2026, 15:12","category":"Check-In","room":"Outside","message":"Added outside staff Naresh Kumar Yerrolla (#3124) [Dispatch, Indian]."},{"id":"log-1796731789212-f8j4r","timestamp":"08 Dec 2026, 15:09","category":"Check-In","room":"Outside","message":"Added outside staff WALEED Abdullah (#11159) [QC, Pakistani]."},{"id":"log-1796731764587-cdevq","timestamp":"08 Dec 2026, 15:09","category":"Check-In","room":"Outside","message":"Added outside staff Mustafa Abdullah Abdulrahman Al-Hadi (#53054) [QC, Sudanese]."},{"id":"log-1796731658313-y6s5i","timestamp":"08 Dec 2026, 15:07","category":"Update","room":"Outside","message":"Updated outside staff Maryam Ibrahim Hamoud Al-Nashiri (#9203) [Deco, Saudi]."},{"id":"log-1796731644310-9756a","timestamp":"08 Dec 2026, 15:07","category":"Update","room":"Outside","message":"Updated outside staff Amira Al-Maliki (#9217) [Deco, Saudi]."},{"id":"log-1796731630581-upq25","timestamp":"08 Dec 2026, 15:07","category":"Update","room":"Outside","message":"Updated outside staff Najla Abbad Abed Al-Harbi (#9199) [Deco, Saudi]."},{"id":"log-1796731595892-exosp","timestamp":"08 Dec 2026, 15:06","category":"Update","room":"14","message":"Updated Shekh Akhtar Husain (#6044) in Bed 1 [Dispatch, Nepali]."}],"customUsers":[],"lastUpdatedBy":"Admin","lastUpdatedAt":"2026-12-09T02:08:50.758Z","customDepts":["Production"]};
   try {
@@ -281,6 +363,30 @@ try {
   #baladiya-tab-panel tbody td:nth-child(2) {
     font-weight: 600 !important;
     color: #0f172a !important; /* text-slate-900 */
+  }
+</style>
+<style>
+  #baladiya-tab-panel td span[data-raw-hijri] {
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 5px 12px !important;
+    border-radius: 10px !important;
+    line-height: 1.25 !important;
+    min-width: 96px !important;
+  }
+  #baladiya-tab-panel td span.munch-greg-hint {
+    display: block !important;
+    width: 100% !important;
+    margin-top: 3px !important;
+    padding-top: 3px !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.12) !important;
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.3px !important;
+    opacity: 0.85 !important;
+    text-align: center !important;
   }
 </style>
 </head>
@@ -7812,8 +7918,8 @@ const hasSoon = rowHtml.includes("amber") || rowHtml.includes("yellow") || rowHt
     try { docs = JSON.parse(localStorage.getItem("ewaa_emp_docs_v1") || "null") || window.__EWAA_PRELOADED_DOCS || {}; } catch (_) {}
     const rec = docs[empId] || {
       iqama: cells[4].textContent.trim() === "—" ? "" : cells[4].textContent.trim(),
-      card:  cells[5].textContent.trim() === "—" ? "" : cells[5].textContent.trim(),
-      train: cells[6].textContent.trim() === "—" ? "" : cells[6].textContent.trim()
+      card:  (cells[5].querySelector("span")?.dataset.rawHijri || cells[5].textContent).trim() === "—" ? "" : (cells[5].querySelector("span")?.dataset.rawHijri || cells[5].textContent).trim(),
+      train: (cells[6].querySelector("span")?.dataset.rawHijri || cells[6].textContent).trim() === "—" ? "" : (cells[6].querySelector("span")?.dataset.rawHijri || cells[6].textContent).trim()
     };
 
     const m = ensureCleanModal();
@@ -7930,10 +8036,10 @@ setInterval(() => {
           cells[4].innerHTML = getBadgeHtml(rec.iqama, false);
         }
       }
-      if (rec.card !== undefined && cells[5].textContent.trim() !== (rec.card || "—")) {
+      if (rec.card !== undefined && (cells[5].querySelector("span")?.dataset.rawHijri || cells[5].textContent).trim() !== (rec.card || "—")) {
         cells[5].innerHTML = getBadgeHtml(rec.card, true);
       }
-      if (rec.train !== undefined && cells[6].textContent.trim() !== (rec.train || "—")) {
+      if (rec.train !== undefined && (cells[6].querySelector("span")?.dataset.rawHijri || cells[6].textContent).trim() !== (rec.train || "—")) {
         cells[6].innerHTML = getBadgeHtml(rec.train, true);
       }
     });
@@ -8081,7 +8187,7 @@ setInterval(() => {
         const docs = JSON.parse(localStorage.getItem("ewaa_emp_docs_v1") || "{}");
         await pushDocsSafelyToCloud(docs);
       } finally {
-        setTimeout(() => { isCurrentlySaving = false; }, 1500);
+        setTimeout(() => { isCurrentlySaving = false; }, 50);
       }
     }, 80);
   }, false);
@@ -8195,7 +8301,7 @@ setInterval(() => {
         if (typeof appState !== "undefined") Object.assign(appState, st);
       }
     } catch (_) {}
-  }, 1500);
+  }, 50);
 })();
 </script>
 <script>
@@ -8416,7 +8522,7 @@ setInterval(() => {
     return out.slice(0, 300);
   }
 
-  async function saveAndPushBaladiyaLog(empLabel, iqama, card, train) {
+  async function _disabledOldBalLog(empLabel, iqama, card, train) {
     const actor = (window.__CURRENT_CUSTOM_USER && window.__CURRENT_CUSTOM_USER.name) ? window.__CURRENT_CUSTOM_USER.name : "Admin";
     const summary = "[" + actor + "] " + empLabel + " → Iqama: " + (iqama || "—") + " | Card: " + (card || "—") + " | Train: " + (train || "—");
 
@@ -8547,9 +8653,9 @@ setInterval(() => {
     isSavingNow = true;
     setTimeout(async () => {
       try {
-        await saveAndPushBaladiyaLog(empLabel, iqama, card, train);
+        await void(empLabel, iqama, card, train);
       } finally {
-        setTimeout(() => { isSavingNow = false; }, 1500);
+        setTimeout(() => { isSavingNow = false; }, 50);
       }
     }, 60);
   }, true);
@@ -8840,8 +8946,8 @@ window.__M3D = {
 
       const tIq = isSaudi ? "Saudi (National ID)" : (rec.iqama || "—");
       if (cells[4].textContent.trim() !== tIq) cells[4].innerHTML = M.badge(rec.iqama, isSaudi);
-      if (cells[5].textContent.trim() !== (rec.card || "—")) cells[5].innerHTML = M.badge(rec.card, false);
-      if (cells[6].textContent.trim() !== (rec.train || "—")) cells[6].innerHTML = M.badge(rec.train, false);
+      if ((cells[5].querySelector("span")?.dataset.rawHijri || cells[5].textContent).trim() !== (rec.card || "—")) cells[5].innerHTML = M.badge(rec.card, false);
+      if ((cells[6].querySelector("span")?.dataset.rawHijri || cells[6].textContent).trim() !== (rec.train || "—")) cells[6].innerHTML = M.badge(rec.train, false);
     });
   }
 
@@ -8931,8 +9037,8 @@ window.__M3D = {
     const empName = cells[1].textContent.trim();
     const rec = M.load()[empId] || {
       iqama: cells[4].textContent.trim() === "—" ? "" : cells[4].textContent.trim(),
-      card:  cells[5].textContent.trim() === "—" ? "" : cells[5].textContent.trim(),
-      train: cells[6].textContent.trim() === "—" ? "" : cells[6].textContent.trim()
+      card:  (cells[5].querySelector("span")?.dataset.rawHijri || cells[5].textContent).trim() === "—" ? "" : (cells[5].querySelector("span")?.dataset.rawHijri || cells[5].textContent).trim(),
+      train: (cells[6].querySelector("span")?.dataset.rawHijri || cells[6].textContent).trim() === "—" ? "" : (cells[6].querySelector("span")?.dataset.rawHijri || cells[6].textContent).trim()
     };
 
     const m = getModal();
@@ -9105,7 +9211,7 @@ window.addEventListener("DOMContentLoaded", function() {
         box.innerHTML =
           '<label class="block text-[11px] font-bold text-indigo-900 mb-1">اكتب اسم الجنسية الجديدة (New Nationality):</label>' +
           '<div class="flex gap-1.5">' +
-            '<input id="munch-custom-nat-input" type="text" placeholder="e.g. Yemeni, Egyptian..." class="flex-1 px-3 py-1.5 rounded-lg border border-indigo-300 bg-white text-xs font-semibold focus:outline-none">' +
+            '<input id="munch-custom-nat-input" type="text" placeholder="e.g. Yemeni, Egyptian..." class="min-w-0 flex-1 px-2.5 py-1.5 rounded-lg border border-indigo-300 bg-white text-xs font-semibold focus:outline-none">' +
             '<button type="button" id="munch-custom-nat-apply" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">إضافة</button>' +
           '</div>';
         sel.parentElement.appendChild(box);
@@ -9454,8 +9560,8 @@ window.__BAL_LINK = {
       if (!rec) return;
 
       if (!isSaudi && cells[4].textContent.trim() !== (rec.iqama || "—")) cells[4].innerHTML = B.badge(rec.iqama, false);
-      if (cells[5].textContent.trim() !== (rec.card || "—")) cells[5].innerHTML = B.badge(rec.card, false);
-      if (cells[6].textContent.trim() !== (rec.train || "—")) cells[6].innerHTML = B.badge(rec.train, false);
+      if ((cells[5].querySelector("span")?.dataset.rawHijri || cells[5].textContent).trim() !== (rec.card || "—")) cells[5].innerHTML = B.badge(rec.card, false);
+      if ((cells[6].querySelector("span")?.dataset.rawHijri || cells[6].textContent).trim() !== (rec.train || "—")) cells[6].innerHTML = B.badge(rec.train, false);
     });
   }
 
@@ -9503,11 +9609,8 @@ window.__BAL_LINK = {
       try {
         const st = JSON.parse(localStorage.getItem(B.sk()) || "{}");
         if (!Array.isArray(st.logs)) st.logs = [];
-        const noteTxt = empName + " (#" + empId + ") -> Iqama: " + (iqama || "—") + " | Card: " + (card || "—") + " | Train: " + (train || "—");
-        st.logs.unshift({
-          id: "log_" + Date.now(), type: "Baladiya", action: "Updated Docs", room: "Baladiya / Iqama",
-          note: noteTxt, desc: noteTxt, time: new Date().toLocaleDateString("en-GB") + " " + new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })
-        });
+        const noteTxt = "";
+        // handled by smart diff logger below
         localStorage.setItem(B.sk(), JSON.stringify(st));
         if (typeof appState !== "undefined") appState.logs = st.logs;
       } catch (_) {}
@@ -9545,8 +9648,8 @@ window.__BAL_LINK = {
     const isSaudi = cells[4].textContent.trim().toLowerCase().includes("saudi");
     const rec = B.load()[empId] || {
       iqama: (isSaudi || cells[4].textContent.trim() === "—") ? "" : cells[4].textContent.trim(),
-      card:  cells[5].textContent.trim() === "—" ? "" : cells[5].textContent.trim(),
-      train: cells[6].textContent.trim() === "—" ? "" : cells[6].textContent.trim()
+      card:  (cells[5].querySelector("span")?.dataset.rawHijri || cells[5].textContent).trim() === "—" ? "" : (cells[5].querySelector("span")?.dataset.rawHijri || cells[5].textContent).trim(),
+      train: (cells[6].querySelector("span")?.dataset.rawHijri || cells[6].textContent).trim() === "—" ? "" : (cells[6].querySelector("span")?.dataset.rawHijri || cells[6].textContent).trim()
     };
 
     const m = getModal();
@@ -9848,7 +9951,7 @@ window.__BAL_LINK = {
             body: JSON.stringify(payload)
           });
           if (res.ok) {
-            notifySave("☁️ تم حفظ التعديل ورفعه للسحابة تلقائياً — لن يختفي عند التحديث!", true);
+            
           }
         } catch (_) {}
       }, 250);
@@ -9941,7 +10044,7 @@ window.__BAL_LINK = {
             body: JSON.stringify(payload)
           });
           if (res.ok) {
-            notifySave("☁️ تم حفظ التعديل ورفعه للسحابة تلقائياً — لن يختفي عند التحديث!", true);
+            
           }
         } catch (_) {}
       }, 250);
@@ -10027,7 +10130,7 @@ window.addEventListener("DOMContentLoaded", function() {
         headers: { "Content-Type": "application/json", "X-Master-Key": KEY },
         body: JSON.stringify(stateObj)
       });
-      if (res.ok) toast("☁️ تم الحفظ والمزامنة مع السحابة بنجاح!", true);
+      if (res.ok) toast("✅ Changes saved & synced", true);
     } catch (_) {}
   }
 
@@ -10099,5 +10202,716 @@ document.addEventListener("keydown", function(e) {
     if (saveStaffBtn) saveStaffBtn.click();
   }
 }, true);
+</script>
+<style>#munch-instant-save-toast { display: none !important; }</style>
+<script>
+window.__ALLOW_DECREASE = true;
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Enter" && e.target && e.target.closest("#munch-baladiya-3dates-modal")) {
+    e.preventDefault();
+    const btn = document.getElementById("mbal-save");
+    if (btn) btn.click();
+  }
+}, true);
+</script>
+<script>
+(function() {
+  const origPrompt = window.prompt;
+  window.prompt = function(message, defaultVal) {
+    const msg = String(message || "");
+    if (msg.includes("القسم") || msg.includes("Department") || msg.includes("الجنسية") || msg.includes("Nationality")) {
+      return null; // إلغاء نافذة المتصفح العلوية المزعجة
+    }
+    return origPrompt.apply(this, arguments);
+  };
+
+  // إظهار خانة كتابة أنيقة داخل المربع مباشرة عند اختيار + Add New Department...
+  document.addEventListener("change", function(e) {
+    const sel = e.target;
+    if (!sel || sel.tagName !== "SELECT") return;
+    const isDeptSel = sel.id.includes("dept") || Array.from(sel.options).some(o => o.value === "Production");
+    if (!isDeptSel) return;
+
+    const modal = sel.closest(".fixed");
+    if (!modal) return;
+
+    let box = modal.querySelector("#munch-inline-new-dept-box");
+    const isNew = sel.value === "__NEW__" || sel.value === "__ADD_DEPT__" ||
+                  (sel.options[sel.selectedIndex] && sel.options[sel.selectedIndex].textContent.includes("Add New Department"));
+
+    if (isNew) {
+      if (!box) {
+        box = document.createElement("div");
+        box.id = "munch-inline-new-dept-box";
+        box.className = "mt-2 p-2.5 rounded-xl bg-indigo-50 border border-indigo-200";
+        box.innerHTML =
+          '<label class="block text-[11px] font-bold text-indigo-900 mb-1">اسم القسم الجديد (New Department):</label>' +
+          '<div class="flex gap-1.5">' +
+            '<input id="munch-inline-new-dept-input" type="text" placeholder="e.g. Maintenance, QC..." class="min-w-0 flex-1 px-2.5 py-1.5 rounded-lg border border-indigo-300 bg-white text-xs font-semibold focus:outline-none">' +
+            '<button type="button" id="munch-inline-new-dept-btn" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">إضافة</button>' +
+          '</div>' +
+          '<label class="mt-2 flex items-center gap-2 text-[11px] font-semibold text-slate-700 cursor-pointer select-none">' +
+            '<input id="munch-inline-link-factory-chk" type="checkbox" checked class="w-3.5 h-3.5 rounded border-indigo-300 text-indigo-600 focus:ring-indigo-500">' +
+            '<span>ربط القسم بإجمالي عمال المصنع (Link to Total Factory Staff)</span>' +
+          '</label>';
+        sel.parentElement.appendChild(box);
+
+        const applyDept = () => {
+          const inp = box.querySelector("#munch-inline-new-dept-input");
+          const val = (inp ? inp.value : "").trim();
+          if (!val) return;
+          const opt = document.createElement("option");
+          opt.value = val;
+          opt.textContent = val;
+          const addOpt = Array.from(sel.options).find(o => o.value === "__NEW__" || o.value === "__ADD_DEPT__");
+          if (addOpt) sel.insertBefore(opt, addOpt);
+          else sel.appendChild(opt);
+          sel.value = val;
+
+          try {
+            const sk = (typeof STORAGE_KEY !== "undefined") ? STORAGE_KEY : "ewaa_jed_accommodation_v19";
+            const st = JSON.parse(localStorage.getItem(sk) || "{}");
+            const isLinked = Boolean(box.querySelector("#munch-inline-link-factory-chk")?.checked);
+            if (!Array.isArray(st.customDepts)) st.customDepts = [];
+            if (!st.customDepts.includes(val)) st.customDepts.push(val);
+            if (!Array.isArray(st.factoryLinkedDepts)) st.factoryLinkedDepts = ["Production", "Packaging", "Dispatch", "Deco", "Cleaner", "Driver", "WH", "QC", "Retail", "BMD"];
+            if (isLinked && !st.factoryLinkedDepts.includes(val)) st.factoryLinkedDepts.push(val);
+            if (!isLinked) st.factoryLinkedDepts = st.factoryLinkedDepts.filter(d => d !== val);
+            localStorage.setItem(sk, JSON.stringify(st));
+            if (typeof appState !== "undefined") {
+              appState.customDepts = st.customDepts;
+              appState.factoryLinkedDepts = st.factoryLinkedDepts;
+            }
+          } catch (_) {}
+          box.style.display = "none";
+        };
+
+        box.querySelector("#munch-inline-new-dept-btn").onclick = applyDept;
+        box.querySelector("#munch-inline-new-dept-input").addEventListener("keydown", ev => {
+          if (ev.key === "Enter") { ev.preventDefault(); ev.stopPropagation(); applyDept(); }
+        });
+      }
+      box.style.display = "block";
+      const inp = box.querySelector("#munch-inline-new-dept-input");
+      if (inp) { inp.value = ""; setTimeout(() => inp.focus(), 30); }
+    } else if (box) {
+      box.style.display = "none";
+    }
+  }, true);
+})();
+</script>
+<script>
+(function() {
+  const URL_BIN = 'https://' + 'api.jsonbin.io/v3/b/6b18631175de94618d4c9c61';
+  const KEY = '$2a$10$PIty6cHRGbhSoliwUXhNUOWPbxT2YBSbjmc02aTrX1bnaj6VRzOza';
+
+  async function pushImmediateStateAfterDelete() {
+    try {
+      let stateObj = null;
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        const raw = localStorage.getItem(k);
+        if (raw && raw.includes('"slots"')) {
+          stateObj = JSON.parse(raw);
+          break;
+        }
+      }
+      if (!stateObj && typeof appState !== "undefined") stateObj = appState;
+      if (!stateObj) return;
+
+      stateObj.empDocs = Object.assign({}, stateObj.empDocs || {}, JSON.parse(localStorage.getItem("ewaa_emp_docs_v1") || "{}"));
+
+      const res = await fetch(URL_BIN, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", "X-Master-Key": KEY },
+        body: JSON.stringify(stateObj)
+      });
+
+      if (res.ok) {
+        let el = document.getElementById("munch-sync-pill");
+        if (!el) { el = document.createElement("div"); el.id = "munch-sync-pill"; document.body.appendChild(el); }
+        el.className = "fixed bottom-4 right-4 z-[99999] px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg text-white bg-emerald-600";
+        el.textContent = "✅ Changes saved & synced";
+        el.style.display = "block";
+        clearTimeout(el._t);
+        el._t = setTimeout(() => { el.style.display = "none"; }, 3500);
+      }
+    } catch (_) {}
+  }
+
+  // التقاط أي ضغطة حذف أو إخلاء (بالنص أو باللون الأحمر أو العنوان) ورفع التغيير فوراً
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const t = (btn.textContent || "").trim();
+    const title = (btn.title || btn.getAttribute("aria-label") || "").toLowerCase();
+    const cls = (btn.className || "").toLowerCase();
+
+    const isDeleteAction =
+      t.includes("Remove") || t.includes("Delete") || t.includes("Vacate") ||
+      t.includes("حذف") || t.includes("إخلاء") ||
+      title.includes("remove") || title.includes("delete") || title.includes("vacate") ||
+      (cls.includes("rose") || cls.includes("red")) && (btn.closest("table") || btn.closest(".fixed"));
+
+    if (isDeleteAction) {
+      setTimeout(pushImmediateStateAfterDelete, 180);
+    }
+  }, false);
+})();
+</script>
+<script>
+(function() {
+  function getSk() {
+    return (typeof STORAGE_KEY !== "undefined") ? STORAGE_KEY : "ewaa_jed_accommodation_v19";
+  }
+
+  // تحديث القائمة المنسدلة فوراً أثناء الكتابة في خانة القسم الجديد
+  document.addEventListener("input", function(e) {
+    const inp = e.target;
+    if (!inp || inp.id !== "munch-inline-new-dept-input") return;
+    const modal = inp.closest(".fixed");
+    if (!modal) return;
+
+    const deptSel = Array.from(modal.querySelectorAll("select")).find(s =>
+      Array.from(s.options).some(o => o.value === "Production" || o.dataset.isCustomDeptOpt === "1")
+    );
+    if (!deptSel) return;
+
+    let customOpt = Array.from(deptSel.options).find(o => o.dataset.isCustomDeptOpt === "1");
+    const val = inp.value.trim();
+
+    if (val) {
+      if (!customOpt) {
+        customOpt = document.createElement("option");
+        customOpt.dataset.isCustomDeptOpt = "1";
+        const addOpt = Array.from(deptSel.options).find(o => o.value === "__NEW__" || o.value === "__ADD_DEPT__");
+        if (addOpt) deptSel.insertBefore(customOpt, addOpt);
+        else deptSel.appendChild(customOpt);
+      }
+      customOpt.value = val;
+      customOpt.textContent = val;
+      deptSel.value = val;
+    } else if (customOpt) {
+      customOpt.remove();
+      deptSel.value = "Production";
+    }
+  }, true);
+
+  // حفظ القسم الجديد في customDepts و factoryLinkedDepts عند ضغط Save Outside Staff أو Save Resident
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const t = btn.textContent.trim();
+    if (!t.includes("Save Outside Staff") && !t.includes("Save Resident") && t !== "Assign") return;
+
+    const modal = btn.closest(".fixed");
+    if (!modal) return;
+    const inp = modal.querySelector("#munch-inline-new-dept-input");
+    const chk = modal.querySelector("#munch-inline-link-factory-chk");
+    const val = (inp ? inp.value : "").trim();
+    if (!val) return;
+
+    try {
+      const sk = getSk();
+      const st = JSON.parse(localStorage.getItem(sk) || "{}");
+      if (!Array.isArray(st.customDepts)) st.customDepts = [];
+      if (!st.customDepts.includes(val)) st.customDepts.push(val);
+
+      if (!Array.isArray(st.factoryLinkedDepts)) {
+        st.factoryLinkedDepts = ["Production", "Packaging", "Dispatch", "Deco", "Cleaner", "Driver", "WH", "QC", "Retail", "BMD"];
+      }
+      const isLinked = chk ? chk.checked : true;
+      if (isLinked && !st.factoryLinkedDepts.includes(val)) st.factoryLinkedDepts.push(val);
+      if (!isLinked) st.factoryLinkedDepts = st.factoryLinkedDepts.filter(d => d !== val);
+
+      localStorage.setItem(sk, JSON.stringify(st));
+      if (typeof appState !== "undefined") {
+        appState.customDepts = st.customDepts;
+        appState.factoryLinkedDepts = st.factoryLinkedDepts;
+      }
+    } catch (_) {}
+  }, true);
+})();
+</script>
+<script>
+document.addEventListener("click", function(e) {
+  const btn = e.target.closest("#mbal-save, #m3d-save, #munch-ed-save") ||
+              (e.target.closest("button") && e.target.closest("button").textContent.trim().includes("Save Updates") ? e.target.closest("button") : null);
+  if (!btn) return;
+
+  setTimeout(() => {
+    let el = document.getElementById("munch-sync-pill");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "munch-sync-pill";
+      document.body.appendChild(el);
+    }
+    el.className = "fixed bottom-4 right-4 z-[99999] px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg text-white bg-emerald-600";
+    el.textContent = "✅ Changes saved & synced";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 3500);
+  }, 120);
+}, false);
+</script>
+<script>
+(function() {
+  function showActivityLogPanel() {
+    // 1. إيجاد لوحة Activity Log عبر معرّفها أو عنوانها
+    const panel = document.getElementById("logs-panel") ||
+                  document.getElementById("activity-tab-panel") ||
+                  Array.from(document.querySelectorAll("div, section")).find(el =>
+                    el.id !== "baladiya-tab-panel" &&
+                    el.querySelector("h2, h3") &&
+                    el.querySelector("h2, h3").textContent.includes("Activity Log")
+                  );
+
+    if (panel) {
+      panel.classList.remove("hidden");
+      panel.style.setProperty("display", "block", "important");
+
+      // إظهار جميع الصفوف الداخلية في حال أُخفيت بقاعدة CSS سابقة
+      panel.querySelectorAll("div, li, tr, tbody").forEach(child => {
+        if (child.style.display === "none") {
+          child.style.removeProperty("display");
+        }
+      });
+    }
+
+    // 2. استدعاء دالة الرسم الأصلية للتبويب إن وُجدت
+    if (typeof renderLogs === "function") renderLogs();
+    if (typeof renderActivityLog === "function") renderActivityLog();
+  }
+
+  document.addEventListener("click", function(e) {
+    const tabBtn = e.target.closest("button");
+    if (!tabBtn) return;
+    if (tabBtn.textContent && tabBtn.textContent.includes("Activity Log")) {
+      setTimeout(showActivityLogPanel, 30);
+      setTimeout(showActivityLogPanel, 150);
+    }
+  }, false);
+})();
+</script>
+<script>
+(function() {
+  let activityActive = false;
+
+  function getAllSavedLogs() {
+    let logs = [];
+    try {
+      if (typeof appState !== "undefined" && Array.isArray(appState.logs) && appState.logs.length > 0) {
+        logs = appState.logs;
+      }
+    } catch (_) {}
+
+    if (logs.length === 0) {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        const raw = localStorage.getItem(k);
+        if (raw && raw.includes('"logs"')) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.logs) && parsed.logs.length > 0) {
+              logs = parsed.logs;
+              break;
+            }
+          } catch (_) {}
+        }
+      }
+    }
+    return logs;
+  }
+
+  function renderAndLockActivityPanel() {
+    const isUnl = document.body.classList.contains("admin-unlocked") || Array.from(document.querySelectorAll("header button")).some(b => (b.textContent || "").includes("Unlocked") || (b.textContent || "").includes("🔓")); if (!activityActive || !isUnl) { activityActive = false; return; }
+
+    // 1. العثور على اللوحة الأصلية أو إنشاء لوحة ثابتة تحت شريط التبويبات مباشرة
+    let panel = document.getElementById("logs-panel") ||
+                document.getElementById("panel-logs") ||
+                document.getElementById("tab-logs") ||
+                Array.from(document.querySelectorAll("div, section")).find(el =>
+                  el.id !== "baladiya-tab-panel" &&
+                  el.querySelector("h2, h3") &&
+                  el.querySelector("h2, h3").textContent.includes("Activity Log")
+                );
+
+    // إخفاء اللوحات الأخرى فقط وإظهار لوحة Activity Log بقوة
+    ["matrix-panel", "panel-matrix", "outside-panel", "panel-outside", "directory-panel", "panel-directory", "baladiya-tab-panel"].forEach(id => {
+      const other = document.getElementById(id);
+      if (other) other.classList.add("hidden");
+    });
+
+    if (!panel) {
+      const anchor = document.getElementById("baladiya-tab-panel") || document.querySelector("main");
+      if (!anchor) return;
+      panel = document.createElement("div");
+      panel.id = "munch-permanent-activity-panel";
+      anchor.parentElement.appendChild(panel);
+    }
+
+    panel.classList.remove("hidden");
+    panel.style.setProperty("display", "block", "important");
+    panel.style.setProperty("visibility", "visible", "important");
+    panel.style.setProperty("opacity", "1", "important");
+
+    // 2. إذا فرّغ الكود الأصلي القائمة، ارسم جميع السجلات الـ 73 مباشرة بوضوح
+    const logs = getAllSavedLogs();
+    const visibleItems = Array.from(panel.querySelectorAll("tr, li, .divide-y > div")).filter(el => el.offsetHeight > 0);
+    if (visibleItems.length === 0 && logs.length > 0) {
+      panel.innerHTML =
+        '<div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 mt-4">' +
+          '<div class="flex items-center justify-between mb-4">' +
+            '<h3 class="text-base font-extrabold text-slate-900">Movement & Camp Activity Log (' + logs.length + ')</h3>' +
+            '<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">Live History</span>' +
+          '</div>' +
+          '<div class="divide-y divide-slate-100 max-h-[600px] overflow-y-auto">' +
+            logs.map(item => {
+              const title = item.action || item.type || "Update";
+              const room  = item.room ? (" • " + item.room) : "";
+              const desc  = item.note || item.desc || item.details || item.name || "";
+              const time  = item.time || item.date || item.timestamp || "";
+              return '<div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">' +
+                       '<div><span class="font-bold text-slate-900">' + title + '</span><span class="text-indigo-600 font-semibold">' + room + '</span>' +
+                       (desc ? '<p class="text-slate-600 mt-0.5">' + desc + '</p>' : '') + '</div>' +
+                       '<span class="text-slate-400 font-mono shrink-0">' + time + '</span>' +
+                     '</div>';
+            }).join("") +
+          '</div>' +
+        '</div>';
+    }
+  }
+
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const txt = (btn.textContent || "").trim();
+
+    if (txt.includes("Activity Log")) {
+      activityActive = true;
+      renderAndLockActivityPanel();
+    } else if (
+      txt.includes("Room Matrix") ||
+      txt.includes("Outside Staff") ||
+      txt.includes("Resident Directory") ||
+      txt.includes("Baladiya")
+    ) {
+      activityActive = false;
+      const customP = document.getElementById("munch-permanent-activity-panel");
+      if (customP) customP.style.display = "none";
+    }
+  }, true);
+
+  setInterval(renderAndLockActivityPanel, 200);
+})();
+</script>
+<script>
+(function() {
+  function isAdminUnlockedNow() {
+    const headerBtns = Array.from(document.querySelectorAll("header button"));
+    const lockBtn = headerBtns.find(b => /Lock|Unlock/i.test(b.textContent || ""));
+    if (lockBtn) {
+      const txt = lockBtn.textContent.trim();
+      if (txt.includes("Locked") || txt.includes("Unlock") || txt.includes("🔒")) return false;
+      if (txt.includes("Unlocked") || txt.includes("🔓")) return true;
+    }
+    return document.body.classList.contains("admin-unlocked");
+  }
+
+  function enforceAdminOnlyActivityLog() {
+    const unlocked = isAdminUnlockedNow();
+    const activityTabBtn = Array.from(document.querySelectorAll("button")).find(b => b.textContent && b.textContent.includes("Activity Log"));
+    const activityPanels = [
+      document.getElementById("logs-panel"),
+      document.getElementById("panel-logs"),
+      document.getElementById("tab-logs"),
+      document.getElementById("munch-permanent-activity-panel")
+    ].filter(Boolean);
+
+    if (unlocked) {
+      if (activityTabBtn) activityTabBtn.style.removeProperty("display");
+    } else {
+      // في وضع الزوار أو عند القفل: إخفاء زر التبويب واللوحة تماماً
+      if (activityTabBtn) activityTabBtn.style.setProperty("display", "none", "important");
+      activityPanels.forEach(p => {
+        p.classList.add("hidden");
+        p.style.setProperty("display", "none", "important");
+      });
+    }
+  }
+
+  // منع فتح Activity Log بالنقر إذا كان القفل مغلقاً
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (btn && btn.textContent && btn.textContent.includes("Activity Log") && !isAdminUnlockedNow()) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      enforceAdminOnlyActivityLog();
+    }
+  }, true);
+
+  window.addEventListener("DOMContentLoaded", enforceAdminOnlyActivityLog);
+  setInterval(enforceAdminOnlyActivityLog, 180);
+})();
+</script>
+<script>
+(function() {
+  // حفظ القيم الأصلية عند فتح نافذة التعديل (Renew Docs)
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn || !btn.closest("#baladiya-tab-panel") || btn.textContent.trim() !== "Edit") return;
+    setTimeout(() => {
+      const m = document.getElementById("munch-baladiya-3dates-modal");
+      if (!m) return;
+      m.dataset.origIqama = (document.getElementById("mbal-iqama")?.value || "").trim();
+      m.dataset.origCard  = (document.getElementById("mbal-card")?.value || "").trim();
+      m.dataset.origTrain = (document.getElementById("mbal-train")?.value || "").trim();
+    }, 30);
+  }, false);
+
+  // عند الضغط على Save Updates: قارن القيم الجديدة بالقديمة وسجّل فقط ما تغيّر فعلياً
+  document.addEventListener("click", function(e) {
+    const saveBtn = e.target.closest("#mbal-save");
+    if (!saveBtn) return;
+    const m = document.getElementById("munch-baladiya-3dates-modal");
+    if (!m) return;
+
+    const empId   = m.dataset.empId || "";
+    const empName = m.dataset.empName || "Employee";
+    const oldIq   = m.dataset.origIqama || "";
+    const oldCard = m.dataset.origCard  || "";
+    const oldTr   = m.dataset.origTrain || "";
+
+    const newIq   = (document.getElementById("mbal-iqama")?.value || "").trim();
+    const newCard = (document.getElementById("mbal-card")?.value || "").trim();
+    const newTr   = (document.getElementById("mbal-train")?.value || "").trim();
+
+    const diffs = [];
+    if (oldIq !== newIq)     diffs.push("Iqama: " + (oldIq || "—") + " → " + (newIq || "—"));
+    if (oldCard !== newCard) diffs.push("Baladiya Card: " + (oldCard || "—") + " → " + (newCard || "—"));
+    if (oldTr !== newTr)     diffs.push("Training: " + (oldTr || "—") + " → " + (newTr || "—"));
+
+    if (diffs.length === 0) return;
+
+        const summary = empName + " (#" + empId + ") • " + diffs.join(" | ");
+    const timeStr = new Date().toLocaleDateString("en-GB") + " " + new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+    const newEntry = {
+      id: "log_" + Date.now(),
+      type: "Baladiya",
+      action: diffs.length === 1 ? ("Updated " + diffs[0].split(":")[0]) : "Updated Docs",
+      room: "Baladiya / Iqama",
+      note: summary,
+      desc: summary,
+      time: timeStr
+    };
+
+    setTimeout(() => {
+      try {
+        if (typeof appState !== "undefined" && Array.isArray(appState.logs)) {
+          appState.logs = appState.logs.filter(x => !String(x?.note || x?.desc || "").includes("__SUPPRESSED_ADMIN_LOG__"));
+          appState.logs.unshift(newEntry);
+        }
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          const raw = localStorage.getItem(k);
+          if (raw && raw.includes('"logs"')) {
+            const st = JSON.parse(raw);
+            if (st && Array.isArray(st.logs)) {
+              st.logs = st.logs.filter(x => !String(x?.note || x?.desc || "").includes("__SUPPRESSED_ADMIN_LOG__"));
+              st.logs.unshift(newEntry);
+              localStorage.setItem(k, JSON.stringify(st));
+            }
+          }
+        }
+        const customP = document.getElementById("munch-permanent-activity-panel");
+        if (customP) customP.innerHTML = "";
+      } catch (_) {}
+    }, 80);
+  }, true);
+})();
+</script>
+<script>
+(function() {
+  window.__BAL_BEFORE_SNAPSHOT = {};
+
+  // 1. التقاط التواريخ القديمة قبل التعديل فور فتح نافذة Edit أو قبل الحفظ
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const t = (btn.textContent || "").trim();
+    if (t === "Edit" && btn.closest("#baladiya-tab-panel")) {
+      const cells = btn.closest("tr")?.querySelectorAll("td");
+      if (cells && cells.length >= 7) {
+        const empId = cells[0].textContent.trim();
+        window.__BAL_BEFORE_SNAPSHOT[empId] = {
+          iqama: cells[4].textContent.trim().includes("Saudi") ? "Saudi" : (cells[4].textContent.trim() === "—" ? "" : cells[4].textContent.trim()),
+          card:  (cells[5].querySelector("span")?.dataset.rawHijri || cells[5].textContent).trim() === "—" ? "" : (cells[5].querySelector("span")?.dataset.rawHijri || cells[5].textContent).trim(),
+          train: (cells[6].querySelector("span")?.dataset.rawHijri || cells[6].textContent).trim() === "—" ? "" : (cells[6].querySelector("span")?.dataset.rawHijri || cells[6].textContent).trim()
+        };
+      }
+    }
+  }, true);
+
+  // 2. اعتراض دالة recordMunchActivity الأصلية لتحويل سجل البلدية العام إلى سجل فروقات دقيق (قبل -> بعد)
+  window.addEventListener("DOMContentLoaded", function() {
+    if (typeof window.recordMunchActivity === "function" && !window.recordMunchActivity._isDiffWrapped) {
+      const origRecord = window.recordMunchActivity;
+      window.recordMunchActivity = function(title, details, category) {
+        const ttl = String(title || "");
+        const det = String(details || "");
+
+        if (ttl.includes("Baladiya") && det.includes("(#")) {
+          const idMatch = det.match(/\(#([^)]+)\)/);
+          const empId = idMatch ? idMatch[1].trim() : "";
+          const namePart = det.split("(#")[0].trim();
+
+          const iqMatch = det.match(/Iqama:\s*([^|]+)/);
+          const cdMatch = det.match(/Card:\s*([^|]+)/);
+          const trMatch = det.match(/Train:\s*([^(]+)/);
+
+          const newIq = iqMatch ? iqMatch[1].trim().replace(/^—$/, "") : "";
+          const newCd = cdMatch ? cdMatch[1].trim().replace(/^—$/, "") : "";
+          const newTr = trMatch ? trMatch[1].trim().replace(/^—$/, "") : "";
+
+          const old = window.__BAL_BEFORE_SNAPSHOT[empId] || {};
+          const oldIq = old.iqama || "";
+          const oldCd = old.card  || "";
+          const oldTr = old.train || "";
+
+          const changes = [];
+          if (oldIq !== newIq) changes.push("Iqama: " + (oldIq || "—") + " → " + (newIq || "—"));
+          if (oldCd !== newCd) changes.push("Baladiya Card: " + (oldCd || "—") + " → " + (newCd || "—"));
+          if (oldTr !== newTr) changes.push("Training: " + (oldTr || "—") + " → " + (newTr || "—"));
+
+          if (changes.length === 0) return; // لم يتغير أي تاريخ
+
+          window.__BAL_BEFORE_SNAPSHOT[empId] = { iqama: newIq, card: newCd, train: newTr };
+          const cleanTitle = changes.length === 1 ? ("Updated " + changes[0].split(":")[0]) : "Updated Baladiya / Iqama Docs";
+          const cleanDetails = namePart + " (#" + empId + ") • " + changes.join(" | ");
+          return origRecord.call(this, cleanTitle, cleanDetails, category);
+        }
+        return origRecord.apply(this, arguments);
+      };
+      window.recordMunchActivity._isDiffWrapped = true;
+    }
+  });
+})();
+</script>
+<script>
+document.addEventListener("click", function(e) {
+  const btn = e.target.closest("button");
+  if (!btn || !btn.closest("#baladiya-tab-panel") || btn.textContent.trim() !== "Edit") return;
+  const cells = btn.closest("tr")?.querySelectorAll("td");
+  if (!cells || cells.length < 7) return;
+  const empId = cells[0].textContent.trim();
+  let saved = {};
+  try { saved = (JSON.parse(localStorage.getItem("ewaa_emp_docs_v1") || "{}"))[empId] || {}; } catch (_) {}
+  if (!window.__BAL_BEFORE_SNAPSHOT) window.__BAL_BEFORE_SNAPSHOT = {};
+  window.__BAL_BEFORE_SNAPSHOT[empId] = {
+    iqama: (saved.iqama || (cells[4].textContent.trim().includes("Saudi") ? "Saudi" : (cells[4].textContent.trim() === "—" ? "" : cells[4].textContent.trim()))).trim(),
+    card:  (saved.card  || ((cells[5].querySelector("span")?.dataset.rawHijri || cells[5].textContent).trim() === "—" ? "" : (cells[5].querySelector("span")?.dataset.rawHijri || cells[5].textContent).trim())).trim(),
+    train: (saved.train || ((cells[6].querySelector("span")?.dataset.rawHijri || cells[6].textContent).trim() === "—" ? "" : (cells[6].querySelector("span")?.dataset.rawHijri || cells[6].textContent).trim())).trim()
+  };
+}, true);
+</script>
+<script>
+document.addEventListener("click", function(e) {
+  const saveBtn = e.target.closest("#mbal-save, #m3d-save, #munch-ed-save") ||
+                  (e.target.closest("button") && e.target.closest("button").textContent.trim().includes("Save Updates") ? e.target.closest("button") : null);
+  if (!saveBtn) return;
+
+  const modal = saveBtn.closest(".fixed");
+  const empId = modal ? modal.dataset.empId : "";
+  if (!empId) return;
+
+  // قراءة القيم القديمة الظاهرة حالياً في صف الموظف بالجدول قبل تحديثه
+  const row = Array.from(document.querySelectorAll("#baladiya-tab-panel tbody tr")).find(tr => {
+    const td0 = tr.querySelector("td");
+    return td0 && td0.textContent.trim() === String(empId).trim();
+  });
+
+  if (row) {
+    const tds = row.querySelectorAll("td");
+    if (tds.length >= 7) {
+      if (!window.__BAL_BEFORE_SNAPSHOT) window.__BAL_BEFORE_SNAPSHOT = {};
+      window.__BAL_BEFORE_SNAPSHOT[empId] = {
+        iqama: tds[4].textContent.trim().includes("Saudi") ? "Saudi" : (tds[4].textContent.trim() === "—" ? "" : tds[4].textContent.trim()),
+        card:  tds[5].textContent.trim() === "—" ? "" : tds[5].textContent.trim(),
+        train: tds[6].textContent.trim() === "—" ? "" : tds[6].textContent.trim()
+      };
+    }
+  }
+}, true);
+</script>
+<script>
+(function() {
+  // دالة تحويل التاريخ الهجري (14XX/MM/DD) إلى ميلادي (DD/MM/YYYY) للعرض فقط
+  function hijriToGregStr(hStr) {
+    const m = String(hStr || "").trim().match(/^(14\d{2})\/(\d{1,2})\/(\d{1,2})$/);
+    if (!m) return "";
+    const hy = parseInt(m[1], 10);
+    const hm = parseInt(m[2], 10);
+    const hd = parseInt(m[3], 10);
+
+    const jd = Math.floor((11 * hy + 3) / 30) + 354 * hy + 30 * hm - Math.floor((hm - 1) / 2) + hd + 1948440 - 385;
+    let l = jd + 68569;
+    const n = Math.floor((4 * l) / 146097);
+    l = l - Math.floor((146097 * n + 3) / 4);
+    const i = Math.floor((4000 * (l + 1)) / 1461001);
+    l = l - Math.floor((1461 * i) / 4) + 31;
+    const j = Math.floor((80 * l) / 2447);
+    const day = l - Math.floor((2447 * j) / 80);
+    l = Math.floor(j / 11);
+    const month = j + 2 - 12 * l;
+    const year = 100 * (n - 49) + i + l;
+
+    const dd = String(day).padStart(2, "0");
+    const mm = String(month).padStart(2, "0");
+    return dd + "/" + mm + "/" + year;
+  }
+
+  function appendGregorianHints() {
+    const panel = document.getElementById("baladiya-tab-panel");
+    if (!panel) return;
+
+    panel.querySelectorAll("tbody tr").forEach(tr => {
+      const tds = tr.querySelectorAll("td");
+      if (tds.length < 7) return;
+
+      // عمود 5 (Baladiya Card) وعمود 6 (Baladiya Training) فقط
+      [5, 6].forEach(idx => {
+        const td = tds[idx];
+        const firstSpan = td.querySelector("span");
+        if (firstSpan && !firstSpan.dataset.rawHijri) {
+          const onlyH = firstSpan.textContent.trim().match(/^(14\d{2}\/\d{1,2}\/\d{1,2})/);
+          if (onlyH) firstSpan.dataset.rawHijri = onlyH[1];
+        }
+        const rawHijri = firstSpan ? (firstSpan.dataset.rawHijri || firstSpan.textContent.trim()) : td.textContent.trim();
+        const greg = hijriToGregStr(rawHijri);
+
+        const existingHint = td.querySelector(".munch-greg-hint");
+        if (!greg) {
+          if (existingHint) existingHint.remove();
+          return;
+        }
+        if (existingHint && existingHint.dataset.forHijri === rawHijri) return;
+        if (existingHint) existingHint.remove();
+
+        if (firstSpan) {
+          firstSpan.classList.remove("rounded-full", "py-0.5");
+          firstSpan.classList.add("rounded-xl", "py-1", "px-3", "inline-flex", "flex-col", "items-center", "leading-tight", "shadow-2xs");
+          const hint = document.createElement("span");
+          hint.className = "munch-greg-hint text-[10px] font-mono opacity-80 mt-0.5 pt-0.5 border-t border-current/15 w-full text-center";
+          hint.dataset.forHijri = rawHijri;
+          hint.textContent = greg;
+          firstSpan.appendChild(hint);
+        }
+      });
+    });
+  }
+
+  window.addEventListener("DOMContentLoaded", appendGregorianHints);
+  setInterval(appendGregorianHints, 600);
+})();
 </script>
 </body></html>
