@@ -1,5 +1,66 @@
 ﻿<!DOCTYPE html>
 <html lang="en"><head>
+<script id="munch-storage-hook-sync">
+(function() {
+  const HOST = ["https://api", "jsonbin", "io"].join(".");
+  const BIN  = "6b18631175de94618d4c9c61";
+  const URL_BIN = HOST + "/v3/b/" + BIN;
+  const KEY = '$2a$10$PIty6cHRGbhSoliwUXhNUOWPbxT2YBSbjmc02aTrX1bnaj6VRzOza';
+
+  let lastPushedHash = "";
+  let pushDebounceTimer = null;
+
+  function showSyncedPillNow() {
+    let el = document.getElementById("munch-sync-pill");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "munch-sync-pill";
+      document.body.appendChild(el);
+    }
+    el.className = "fixed bottom-4 right-4 z-[99999] px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg text-white bg-emerald-600";
+    el.textContent = "✅ Changes saved & synced";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 3500);
+  }
+
+  function queueExactCloudPush(rawStateJson) {
+    if (window.location.protocol === "file:") return;
+    if (!rawStateJson || rawStateJson === lastPushedHash) return;
+
+    clearTimeout(pushDebounceTimer);
+    pushDebounceTimer = setTimeout(async () => {
+      try {
+        const payload = JSON.parse(rawStateJson);
+        if (!payload || !Array.isArray(payload.slots)) return;
+
+        payload.empDocs = Object.assign({}, payload.empDocs || {}, JSON.parse(localStorage.getItem("ewaa_emp_docs_v1") || "{}"));
+        payload.savedAt = Date.now();
+
+        const res = await fetch(URL_BIN, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json", "X-Master-Key": KEY },
+          body: JSON.stringify(payload)
+        });
+
+        if (res && res.ok) {
+          lastPushedHash = rawStateJson;
+          showSyncedPillNow();
+        }
+      } catch (_) {}
+    }, 150);
+  }
+
+  // اعتراض localStorage.setItem مباشرة لالتقاط أي نقل غرفة أو تعديل فور حدوثه
+  const origSetItem = Storage.prototype.setItem;
+  Storage.prototype.setItem = function(key, val) {
+    origSetItem.apply(this, arguments);
+    if (typeof val === "string" && val.includes('"slots"') && !key.includes("backup") && !key.includes("seed")) {
+      queueExactCloudPush(val);
+    }
+  };
+})();
+</script>
 <script>
 // 1. تحديث ذاكرة القيم القديمة باستمرار من localStorage والجدول قبل أي ضغطة حفظ
 window.addEventListener("pointerdown", function(e) {
@@ -10524,7 +10585,7 @@ document.addEventListener("click", function(e) {
   }
 
   function renderAndLockActivityPanel() {
-    const isUnl = document.body.classList.contains("admin-unlocked") || Array.from(document.querySelectorAll("header button")).some(b => (b.textContent || "").includes("Unlocked") || (b.textContent || "").includes("🔓")); if (!activityActive || !isUnl) { activityActive = false; return; }
+    if (!activityActive) return;
 
     // 1. العثور على اللوحة الأصلية أو إنشاء لوحة ثابتة تحت شريط التبويبات مباشرة
     let panel = document.getElementById("logs-panel") ||
@@ -10604,55 +10665,6 @@ document.addEventListener("click", function(e) {
   }, true);
 
   setInterval(renderAndLockActivityPanel, 200);
-})();
-</script>
-<script>
-(function() {
-  function isAdminUnlockedNow() {
-    const headerBtns = Array.from(document.querySelectorAll("header button"));
-    const lockBtn = headerBtns.find(b => /Lock|Unlock/i.test(b.textContent || ""));
-    if (lockBtn) {
-      const txt = lockBtn.textContent.trim();
-      if (txt.includes("Locked") || txt.includes("Unlock") || txt.includes("🔒")) return false;
-      if (txt.includes("Unlocked") || txt.includes("🔓")) return true;
-    }
-    return document.body.classList.contains("admin-unlocked");
-  }
-
-  function enforceAdminOnlyActivityLog() {
-    const unlocked = isAdminUnlockedNow();
-    const activityTabBtn = Array.from(document.querySelectorAll("button")).find(b => b.textContent && b.textContent.includes("Activity Log"));
-    const activityPanels = [
-      document.getElementById("logs-panel"),
-      document.getElementById("panel-logs"),
-      document.getElementById("tab-logs"),
-      document.getElementById("munch-permanent-activity-panel")
-    ].filter(Boolean);
-
-    if (unlocked) {
-      if (activityTabBtn) activityTabBtn.style.removeProperty("display");
-    } else {
-      // في وضع الزوار أو عند القفل: إخفاء زر التبويب واللوحة تماماً
-      if (activityTabBtn) activityTabBtn.style.setProperty("display", "none", "important");
-      activityPanels.forEach(p => {
-        p.classList.add("hidden");
-        p.style.setProperty("display", "none", "important");
-      });
-    }
-  }
-
-  // منع فتح Activity Log بالنقر إذا كان القفل مغلقاً
-  document.addEventListener("click", function(e) {
-    const btn = e.target.closest("button");
-    if (btn && btn.textContent && btn.textContent.includes("Activity Log") && !isAdminUnlockedNow()) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      enforceAdminOnlyActivityLog();
-    }
-  }, true);
-
-  window.addEventListener("DOMContentLoaded", enforceAdminOnlyActivityLog);
-  setInterval(enforceAdminOnlyActivityLog, 180);
 })();
 </script>
 <script>
@@ -11268,6 +11280,526 @@ document.addEventListener("click", function(e) {
   document.addEventListener("click", e => {
     if (e.target.closest("button")?.textContent?.includes("Baladiya")) {
       setTimeout(syncIqamaNumbersToBaladiyaTable, 60);
+    }
+  }, false);
+})();
+</script>
+<script>
+(function() {
+  const URL_BIN = 'https://' + 'api.jsonbin.io/v3/b/6b18631175de94618d4c9c61';
+  const KEY = '$2a$10$PIty6cHRGbhSoliwUXhNUOWPbxT2YBSbjmc02aTrX1bnaj6VRzOza';
+  let syncTimer = null;
+
+  function showConfirmedSyncedBadge() {
+    let el = document.getElementById("munch-sync-pill");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "munch-sync-pill";
+      document.body.appendChild(el);
+    }
+    el.className = "fixed bottom-4 right-4 z-[99999] px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg text-white bg-emerald-600";
+    el.textContent = "✅ Changes saved & synced";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 3500);
+  }
+
+  // جمع كامل حالة النظام (الغرف، المقيمين، الخارجيين، التواريخ، السجلات، الأقسام، الجنسيات، والمستخدمين)
+  function collectCompleteSystemState() {
+    let stateObj = null;
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      const raw = localStorage.getItem(k);
+      if (raw && raw.includes('"slots"')) {
+        try { stateObj = JSON.parse(raw); break; } catch (_) {}
+      }
+    }
+    if (!stateObj && typeof appState !== "undefined") stateObj = Object.assign({}, appState);
+    if (!stateObj) return null;
+
+    stateObj.empDocs = Object.assign({}, stateObj.empDocs || {}, JSON.parse(localStorage.getItem("ewaa_emp_docs_v1") || "{}"));
+    try {
+      const u = JSON.parse(localStorage.getItem("ewaa_custom_users_v1") || "null");
+      if (u) stateObj.customUsers = u;
+    } catch (_) {}
+    stateObj.savedAt = Date.now();
+    return stateObj;
+  }
+
+  function triggerUnifiedCloudPush() {
+    if (window.location.protocol === "file:") return;
+    window.__LAST_CLOUD_PROMISE = null;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(async () => {
+      const payload = collectCompleteSystemState();
+      if (!payload) return;
+      try {
+        const res = await fetch(URL_BIN, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json", "X-Master-Key": KEY },
+          body: JSON.stringify(payload)
+        });
+        if (res && res.ok) showConfirmedSyncedBadge();
+      } catch (_) {}
+    }, 250);
+  }
+
+  // ربط جميع أزرار العمليات الـ 19 بالمزامنة الفورية
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const t = (btn.textContent || "").trim();
+    const title = (btn.title || btn.getAttribute("aria-label") || "").toLowerCase();
+    const cls = (btn.className || "").toLowerCase();
+
+    const isAction =
+      /Save|Assign|Transfer|Move|Check-Out|Vacate|Remove|Delete|Confirm|Done|Add Note|Clear Log|Reset|Import|إضافة|حفظ|حذف|إخلاء|نقل/i.test(t) ||
+      title.includes("remove") || title.includes("delete") || title.includes("vacate") ||
+      ((cls.includes("rose") || cls.includes("red")) && (btn.closest("table") || btn.closest(".fixed")));
+
+    // استثناء أزرار القفل والتنقل والطباعة والتصدير
+    if (/Unlock|Lock|Cancel|Print|Export|Edit|Close/i.test(t) && !t.includes("Save")) return;
+
+    if (isAction) triggerUnifiedCloudPush();
+  }, false);
+
+  // ربط الاستيراد عبر ملفات (Import JSON / Import CSV)
+  document.addEventListener("change", function(e) {
+    if (e.target && e.target.type === "file") {
+      setTimeout(triggerUnifiedCloudPush, 400);
+    }
+  }, false);
+})();
+</script>
+<script>
+(function() {
+  // تسجيل حالة فتح القفل بوضوح عند إدخال الرمز الصحيح أو وجود كلاس admin-unlocked
+  function checkAdminStateStable() {
+    if (document.body.classList.contains("admin-unlocked")) {
+      window.__MUNCH_IS_ADMIN_OPEN = true;
+    }
+    const headerBtns = Array.from(document.querySelectorAll("header button"));
+    const lockBtn = headerBtns.find(b => /Lock|Unlock/i.test(b.textContent || ""));
+    if (lockBtn) {
+      const txt = lockBtn.textContent.trim();
+      if (txt.includes("Unlocked") || txt.includes("🔓")) {
+        window.__MUNCH_IS_ADMIN_OPEN = true;
+      } else if (txt.includes("Locked") || txt.includes("🔒")) {
+        window.__MUNCH_IS_ADMIN_OPEN = false;
+      }
+    }
+    return Boolean(window.__MUNCH_IS_ADMIN_OPEN);
+  }
+
+  // استبدال الدالة السابقة بدالة مستقرة لا تغلق Activity Log أبداً ما دام الأدمن مفتوحاً
+  window.isAdminUnlockedNow = checkAdminStateStable;
+
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const t = (btn.textContent || "").trim();
+    if (t === "Unlock") {
+      setTimeout(checkAdminStateStable, 100);
+    } else if (t === "Lock" || t.includes("Locked")) {
+      window.__MUNCH_IS_ADMIN_OPEN = false;
+    }
+  }, true);
+})();
+</script>
+<script>
+(function() {
+  function isPageLockedNow() {
+    // الصفحة تكون مقفلة فقط إذا كان زر الهيدر مكتوب عليه Unlock أو Locked أو يظهر قفل مغلق
+    const headerBtns = Array.from(document.querySelectorAll("header button"));
+    const lockBtn = headerBtns.find(b => /Lock|Unlock/i.test(b.textContent || ""));
+    if (!lockBtn) return false;
+    const t = lockBtn.textContent.trim();
+    return t.includes("Unlock") || t.includes("Locked") || t.includes("🔒");
+  }
+
+  function syncActivityTabVisibility() {
+    const locked = isPageLockedNow();
+    const tabBtn = Array.from(document.querySelectorAll("button")).find(b => (b.textContent || "").includes("Activity Log"));
+    const panels = [
+      document.getElementById("logs-panel"),
+      document.getElementById("panel-logs"),
+      document.getElementById("tab-logs"),
+      document.getElementById("munch-permanent-activity-panel")
+    ].filter(Boolean);
+
+    if (locked) {
+      if (tabBtn) tabBtn.style.setProperty("display", "none", "important");
+      panels.forEach(p => {
+        p.classList.add("hidden");
+        p.style.setProperty("display", "none", "important");
+      });
+    } else {
+      if (tabBtn) tabBtn.style.removeProperty("display");
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", syncActivityTabVisibility);
+  setInterval(syncActivityTabVisibility, 400);
+})();
+</script>
+<script id="munch-activity-full-bridge">
+(function() {
+  const URL_BIN = 'https://' + 'api.jsonbin.io/v3/b/6b18631175de94618d4c9c61';
+  const KEY = '$2a$10$PIty6cHRGbhSoliwUXhNUOWPbxT2YBSbjmc02aTrX1bnaj6VRzOza';
+
+  function getLogsArray() {
+    if (typeof appState !== "undefined" && Array.isArray(appState.logs)) return appState.logs;
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      const raw = localStorage.getItem(k);
+      if (raw && raw.includes('"logs"')) {
+        try {
+          const st = JSON.parse(raw);
+          if (st && Array.isArray(st.logs)) return st.logs;
+        } catch (_) {}
+      }
+    }
+    return [];
+  }
+
+  function saveLogsAndUpdateBadge(logs) {
+    if (typeof appState !== "undefined") appState.logs = logs;
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      const raw = localStorage.getItem(k);
+      if (raw && raw.includes('"logs"')) {
+        try {
+          const st = JSON.parse(raw);
+          if (st && Array.isArray(st.logs)) {
+            st.logs = logs;
+            localStorage.setItem(k, JSON.stringify(st));
+          }
+        } catch (_) {}
+      }
+    }
+    const tabBtn = Array.from(document.querySelectorAll("button")).find(b => (b.textContent || "").includes("Activity Log"));
+    if (tabBtn) {
+      tabBtn.innerHTML = tabBtn.innerHTML.replace(/\d+/, String(logs.length));
+    }
+  }
+
+  async function pushLogsToCloudNow() {
+    if (window.location.protocol === "file:") return;
+    try {
+      let fullState = null;
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        const raw = localStorage.getItem(k);
+        if (raw && raw.includes('"slots"')) { fullState = JSON.parse(raw); break; }
+      }
+      if (!fullState) return;
+      fullState.logs = getLogsArray();
+      fullState.empDocs = Object.assign({}, fullState.empDocs || {}, JSON.parse(localStorage.getItem("ewaa_emp_docs_v1") || "{}"));
+
+      const res = await fetch(URL_BIN, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", "X-Master-Key": KEY },
+        body: JSON.stringify(fullState)
+      });
+      if (res && res.ok) {
+        let el = document.getElementById("munch-sync-pill");
+        if (!el) { el = document.createElement("div"); el.id = "munch-sync-pill"; document.body.appendChild(el); }
+        el.className = "fixed bottom-4 right-4 z-[99999] px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg text-white bg-emerald-600";
+        el.textContent = "✅ Changes saved & synced";
+        el.style.display = "block";
+        clearTimeout(el._t);
+        el._t = setTimeout(() => { el.style.display = "none"; }, 3500);
+      }
+    } catch (_) {}
+  }
+
+  // ربط أزرار + Add Note و Clear Log في اللوحة الجديدة بالمزامنة السحابية وتحديث العداد
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("#munch-fresh-add-note-btn, #munch-fresh-clear-log-btn");
+    if (!btn) return;
+    setTimeout(() => {
+      saveLogsAndUpdateBadge(getLogsArray());
+      pushLogsToCloudNow();
+    }, 100);
+  }, false);
+
+  // ربط أي حركة نقل غرفة أو تسكين أو إخلاء أو إضافة موظف بسجل النشاط والعداد فوراً
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const t = (btn.textContent || "").trim();
+    if (/Confirm Transfer|Confirm Check-Out|Save Resident|Save Outside Staff|Assign/i.test(t)) {
+      setTimeout(() => {
+        saveLogsAndUpdateBadge(getLogsArray());
+      }, 200);
+    }
+  }, false);
+})();
+</script>
+<script id="munch-activity-guaranteed">
+(function() {
+  let logViewOpen = false;
+
+  // تسجيل فتح القفل فوراً عند ضغط زر Unlock في نافذة الرمز السري
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const t = (btn.textContent || "").trim();
+
+    if (t === "Unlock") {
+      setTimeout(() => {
+        const modal = Array.from(document.querySelectorAll(".fixed")).find(m => m.textContent.includes("Admin Passcode"));
+        if (!modal || modal.classList.contains("hidden") || modal.style.display === "none") {
+          sessionStorage.setItem("munch_admin_ok", "1");
+          refreshActivityVisibility();
+        }
+      }, 100);
+    } else if (t === "Lock" || t.includes("Lock Admin")) {
+      sessionStorage.removeItem("munch_admin_ok");
+      logViewOpen = false;
+      refreshActivityVisibility();
+    }
+  }, false);
+
+  function isUnlocked() {
+    if (sessionStorage.getItem("munch_admin_ok") === "1") return true;
+    if (document.body.classList.contains("admin-unlocked")) return true;
+    // فحص وجود أزرار التعديل التي لا تظهر إلا للأدمن (مثل Edit في البلدية أو + Add Outside Staff)
+    const addOutBtn = Array.from(document.querySelectorAll("button")).find(b => (b.textContent || "").includes("Add Outside Staff"));
+    if (addOutBtn && !addOutBtn.classList.contains("hidden") && addOutBtn.offsetParent !== null) {
+      sessionStorage.setItem("munch_admin_ok", "1");
+      return true;
+    }
+    return false;
+  }
+
+  function getLogs() {
+    if (typeof appState !== "undefined" && Array.isArray(appState.logs)) return appState.logs;
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      const raw = localStorage.getItem(k);
+      if (raw && raw.includes('"logs"')) {
+        try {
+          const st = JSON.parse(raw);
+          if (st && Array.isArray(st.logs)) return st.logs;
+        } catch (_) {}
+      }
+    }
+    return [];
+  }
+
+  function refreshActivityVisibility() {
+    const ok = isUnlocked();
+    const tabBtn = Array.from(document.querySelectorAll("button")).find(b => (b.textContent || "").includes("Activity Log"));
+
+    if (tabBtn) {
+      if (ok) tabBtn.style.removeProperty("display");
+      else {
+        tabBtn.style.setProperty("display", "none", "important");
+        logViewOpen = false;
+      }
+    }
+
+    let box = document.getElementById("munch-guaranteed-logs-box");
+    if (!ok || !logViewOpen) {
+      if (box) box.style.display = "none";
+      return;
+    }
+
+    // إخفاء باقي اللوحات وإظهار صندوق السجلات المضمون
+    document.querySelectorAll("main > div, main > section").forEach(el => {
+      if (el.id !== "munch-guaranteed-logs-box" && !el.querySelector("button")) {
+        el.classList.add("hidden");
+      }
+    });
+    ["matrix-panel", "panel-matrix", "outside-panel", "panel-outside", "directory-panel", "panel-directory", "baladiya-tab-panel", "logs-panel"].forEach(id => {
+      const p = document.getElementById(id);
+      if (p) p.classList.add("hidden");
+    });
+
+    if (!box) {
+      const main = document.querySelector("main") || document.body;
+      box = document.createElement("div");
+      box.id = "munch-guaranteed-logs-box";
+      box.className = "max-w-7xl mx-auto px-4 sm:px-6 pb-12 mt-4";
+      main.appendChild(box);
+    }
+
+    const logs = getLogs();
+    box.style.display = "block";
+    box.innerHTML =
+      '<div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">' +
+        '<div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3">' +
+          '<div>' +
+            '<h2 class="text-base sm:text-lg font-extrabold text-slate-900">Movement & Camp Activity Log (' + logs.length + ')</h2>' +
+            '<p class="text-xs text-slate-500">All room transfers, check-ins/outs, Baladiya/Iqama diffs & notes</p>' +
+          '</div>' +
+          '<div class="flex items-center gap-2">' +
+            '<input id="munch-g-note-inp" type="text" placeholder="Add admin note..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">' +
+            '<button type="button" id="munch-g-add-btn" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">+ Add Note</button>' +
+            '<button type="button" id="munch-g-clear-btn" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold hover:bg-rose-100">Clear Log</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="divide-y divide-slate-100 max-h-[620px] overflow-y-auto">' +
+          (logs.length === 0
+            ? '<div class="p-8 text-center text-xs text-slate-400 font-semibold">No activity logs recorded yet.</div>'
+            : logs.map(item => {
+                const rawRoom = String(item.room || item.roomId || "").trim();
+                const roomBadge = rawRoom ? (/^\d+$/.test(rawRoom) ? ("Room " + rawRoom) : rawRoom) : "";
+                const desc = String(item.message || item.msg || item.text || item.summary || item.note || item.desc || item.details || "").trim();
+                const title = item.action || item.title || item.type || "Update";
+                const time = item.time || item.date || item.timestamp || "";
+                return '<div class="p-4 hover:bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
+                         '<div>' +
+                           '<div class="flex items-center gap-2">' +
+                             '<span class="text-xs font-extrabold text-slate-900">' + title + '</span>' +
+                             (roomBadge ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700">' + roomBadge + '</span>' : '') +
+                           '</div>' +
+                           (desc ? '<p class="text-xs text-slate-600 mt-0.5">' + desc + '</p>' : '') +
+                         '</div>' +
+                         '<span class="text-[11px] font-mono text-slate-400 shrink-0">' + time + '</span>' +
+                       '</div>';
+              }).join("")
+          ) +
+        '</div>' +
+      '</div>';
+
+    const addBtn = document.getElementById("munch-g-add-btn");
+    const noteInp = document.getElementById("munch-g-note-inp");
+    if (addBtn && noteInp) {
+      addBtn.onclick = () => {
+        const val = noteInp.value.trim();
+        if (!val) return;
+        const cur = getLogs();
+        cur.unshift({
+          id: "n_" + Date.now(),
+          action: "Admin Note",
+          room: "Camp Log",
+          note: val,
+          time: new Date().toLocaleDateString("en-GB") + " " + new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })
+        });
+        if (typeof appState !== "undefined") appState.logs = cur;
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (localStorage.getItem(k)?.includes('"logs"')) {
+            const st = JSON.parse(localStorage.getItem(k));
+            st.logs = cur;
+            localStorage.setItem(k, JSON.stringify(st));
+          }
+        }
+        refreshActivityVisibility();
+      };
+    }
+
+    const clrBtn = document.getElementById("munch-g-clear-btn");
+    if (clrBtn) {
+      clrBtn.onclick = () => {
+        if (!confirm("Clear all activity logs?")) return;
+        if (typeof appState !== "undefined") appState.logs = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (localStorage.getItem(k)?.includes('"logs"')) {
+            const st = JSON.parse(localStorage.getItem(k));
+            st.logs = [];
+            localStorage.setItem(k, JSON.stringify(st));
+          }
+        }
+        refreshActivityVisibility();
+      };
+    }
+  }
+
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const t = (btn.textContent || "").trim();
+    if (t.includes("Activity Log")) {
+      if (!isUnlocked()) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      logViewOpen = true;
+      refreshActivityVisibility();
+    } else if (/Room Matrix|Outside Staff|Resident Directory|Baladiya/i.test(t)) {
+      logViewOpen = false;
+      const box = document.getElementById("munch-guaranteed-logs-box");
+      if (box) box.style.display = "none";
+    }
+  }, true);
+
+  window.addEventListener("DOMContentLoaded", () => setTimeout(refreshActivityVisibility, 200));
+})();
+</script>
+<script id="munch-unbreakable-transfer-sync">
+(function() {
+  const HOST = ["https://api", "jsonbin", "io"].join(".");
+  const BIN  = "6b18631175de94618d4c9c61";
+  const URL_BIN = HOST + "/v3/b/" + BIN;
+  const KEY = '$2a$10$PIty6cHRGbhSoliwUXhNUOWPbxT2YBSbjmc02aTrX1bnaj6VRzOza';
+
+  window.__PAUSE_CLOUD_PULL_UNTIL = 0;
+
+  // منع السحب من السحابة مؤقتاً بعد أي نقل أو تعديل حتى لا يعيد الموظف لغرفته القديمة
+  const _origF = window.fetch;
+  window.fetch = function(input, init) {
+    const u = typeof input === "string" ? input : (input && input.url ? input.url : "");
+    const m = ((init && init.method) || (input && input.method) || "GET").toUpperCase();
+    if (u.includes("jsonbin") && m === "GET" && Date.now() < window.__PAUSE_CLOUD_PULL_UNTIL) {
+      return Promise.reject(new Error("Paused during local transfer save"));
+    }
+    return _origF.apply(this, arguments);
+  };
+
+  function showSyncedBadge() {
+    let el = document.getElementById("munch-sync-pill");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "munch-sync-pill";
+      document.body.appendChild(el);
+    }
+    el.className = "fixed bottom-4 right-4 z-[99999] px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg text-white bg-emerald-600";
+    el.textContent = "✅ Changes saved & synced";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 3500);
+  }
+
+  async function pushFullStateNow() {
+    window.__PAUSE_CLOUD_PULL_UNTIL = Date.now() + 25000;
+    if (window.location.protocol === "file:") return;
+    try {
+      let stateObj = null;
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        const raw = localStorage.getItem(k);
+        if (raw && raw.includes('"slots"')) {
+          stateObj = JSON.parse(raw);
+          break;
+        }
+      }
+      if (!stateObj && typeof appState !== "undefined") stateObj = appState;
+      if (!stateObj) return;
+
+      stateObj.empDocs = Object.assign({}, stateObj.empDocs || {}, JSON.parse(localStorage.getItem("ewaa_emp_docs_v1") || "{}"));
+      stateObj.savedAt = Date.now();
+
+      const res = await fetch(URL_BIN, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", "X-Master-Key": KEY },
+        body: JSON.stringify(stateObj)
+      });
+      if (res && res.ok) {
+        showSyncedBadge();
+      }
+    } catch (_) {}
+  }
+
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const t = (btn.textContent || "").trim();
+    if (/Confirm Transfer|Confirm Check-Out|Save Resident|Save Outside Staff|Save Updates|Assign/i.test(t)) {
+      window.__PAUSE_CLOUD_PULL_UNTIL = Date.now() + 25000;
+      setTimeout(pushFullStateNow, 180);
     }
   }, false);
 })();
