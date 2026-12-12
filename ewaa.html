@@ -23,8 +23,8 @@ window.addEventListener("pointerdown", function(e) {
         if (id && !window.__BAL_BEFORE_SNAPSHOT[id]) {
           window.__BAL_BEFORE_SNAPSHOT[id] = {
             iqama: tds[4].textContent.trim().includes("Saudi") ? "Saudi" : (tds[4].textContent.trim() === "—" ? "" : tds[4].textContent.trim()),
-            card:  tds[5].textContent.trim() === "—" ? "" : tds[5].textContent.trim(),
-            train: tds[6].textContent.trim() === "—" ? "" : tds[6].textContent.trim()
+            card:  (tds[5].querySelector("span")?.dataset.rawHijri || tds[5].textContent).trim() === "—" ? "" : (tds[5].querySelector("span")?.dataset.rawHijri || tds[5].textContent).trim(),
+            train: (tds[6].querySelector("span")?.dataset.rawHijri || tds[6].textContent).trim() === "—" ? "" : (tds[6].querySelector("span")?.dataset.rawHijri || tds[6].textContent).trim()
           };
         }
       }
@@ -9881,7 +9881,7 @@ window.__BAL_LINK = {
     const btn = e.target.closest("button");
     if (!btn) return;
     const t = btn.textContent.trim();
-    if (t.includes("Save") || t.includes("Assign") || t.includes("Vacate") || t.includes("Remove") || t.includes("Delete") || t.includes("Confirm")) {
+    if (t.includes("Save") || t.includes("Assign") || t.includes("Vacate") || t.includes("Remove") || t.includes("Delete") || t.includes("Transfer") || t.includes("Move") || t.includes("Confirm") || t.includes("Swap") || t.includes("نقل") || t.includes("Confirm")) {
       setTimeout(saveToVault, 100);
       setTimeout(saveToVault, 400);
     }
@@ -9940,7 +9940,7 @@ window.__BAL_LINK = {
     const btn = e.target.closest("button");
     if (!btn) return;
     const t = btn.textContent.trim();
-    if (t.includes("Save") || t.includes("Assign") || t.includes("Vacate") || t.includes("Remove") || t.includes("Delete")) {
+    if (t.includes("Save") || t.includes("Assign") || t.includes("Vacate") || t.includes("Remove") || t.includes("Delete") || t.includes("Transfer") || t.includes("Move") || t.includes("Confirm") || t.includes("Swap") || t.includes("نقل")) {
       setTimeout(async () => {
         const payload = getCurrentFullState();
         if (!payload) return;
@@ -10033,7 +10033,7 @@ window.__BAL_LINK = {
     const btn = e.target.closest("button");
     if (!btn) return;
     const t = btn.textContent.trim();
-    if (t.includes("Save") || t.includes("Assign") || t.includes("Vacate") || t.includes("Remove") || t.includes("Delete")) {
+    if (t.includes("Save") || t.includes("Assign") || t.includes("Vacate") || t.includes("Remove") || t.includes("Delete") || t.includes("Transfer") || t.includes("Move") || t.includes("Confirm") || t.includes("Swap") || t.includes("نقل")) {
       setTimeout(async () => {
         const payload = getCurrentFullState();
         if (!payload) return;
@@ -10138,7 +10138,7 @@ window.addEventListener("DOMContentLoaded", function() {
     const btn = e.target.closest("button");
     if (!btn) return;
     const t = btn.textContent.trim();
-    if (t.includes("Save") || t.includes("Assign") || t.includes("Vacate") || t.includes("Remove") || t.includes("Delete")) {
+    if (t.includes("Save") || t.includes("Assign") || t.includes("Vacate") || t.includes("Remove") || t.includes("Delete") || t.includes("Transfer") || t.includes("Move") || t.includes("Confirm") || t.includes("Swap") || t.includes("نقل")) {
       setTimeout(pushLatestState, 400);
     }
   }, false);
@@ -10567,9 +10567,10 @@ document.addEventListener("click", function(e) {
           '</div>' +
           '<div class="divide-y divide-slate-100 max-h-[600px] overflow-y-auto">' +
             logs.map(item => {
-              const title = item.action || item.type || "Update";
-              const room  = item.room ? (" • " + item.room) : "";
-              const desc  = item.note || item.desc || item.details || item.name || "";
+              const rawRoom = String(item.room || item.roomId || "").trim();
+              const roomLabel = rawRoom ? (/^\d+$/.test(rawRoom) ? (" • Room " + rawRoom) : (" • " + rawRoom)) : "";
+              const desc  = String(item.message || item.msg || item.text || item.summary || item.note || item.desc || item.details || item.info || "").trim();
+              const title = item.action || item.title || item.type || (desc.toLowerCase().includes("transfer") || desc.toLowerCase().includes("moved") ? "Room Transfer" : "Room / Staff Update");
               const time  = item.time || item.date || item.timestamp || "";
               return '<div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">' +
                        '<div><span class="font-bold text-slate-900">' + title + '</span><span class="text-indigo-600 font-semibold">' + room + '</span>' +
@@ -10836,8 +10837,8 @@ document.addEventListener("click", function(e) {
       if (!window.__BAL_BEFORE_SNAPSHOT) window.__BAL_BEFORE_SNAPSHOT = {};
       window.__BAL_BEFORE_SNAPSHOT[empId] = {
         iqama: tds[4].textContent.trim().includes("Saudi") ? "Saudi" : (tds[4].textContent.trim() === "—" ? "" : tds[4].textContent.trim()),
-        card:  tds[5].textContent.trim() === "—" ? "" : tds[5].textContent.trim(),
-        train: tds[6].textContent.trim() === "—" ? "" : tds[6].textContent.trim()
+        card:  (tds[5].querySelector("span")?.dataset.rawHijri || tds[5].textContent).trim() === "—" ? "" : (tds[5].querySelector("span")?.dataset.rawHijri || tds[5].textContent).trim(),
+        train: (tds[6].querySelector("span")?.dataset.rawHijri || tds[6].textContent).trim() === "—" ? "" : (tds[6].querySelector("span")?.dataset.rawHijri || tds[6].textContent).trim()
       };
     }
   }
@@ -10912,6 +10913,363 @@ document.addEventListener("click", function(e) {
 
   window.addEventListener("DOMContentLoaded", appendGregorianHints);
   setInterval(appendGregorianHints, 600);
+})();
+</script>
+<script>
+document.addEventListener("click", function(e) {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  const t = (btn.textContent || "").trim();
+  if (/Transfer|Move|Confirm|Assign|Vacate|Swap|نقل/i.test(t)) {
+    window.__LAST_CLOUD_PROMISE = null;
+    setTimeout(async () => {
+      try {
+        let stateObj = null;
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          const raw = localStorage.getItem(k);
+          if (raw && raw.includes('"slots"')) { stateObj = JSON.parse(raw); break; }
+        }
+        if (!stateObj && typeof appState !== "undefined") stateObj = appState;
+        if (!stateObj) return;
+
+        stateObj.empDocs = Object.assign({}, stateObj.empDocs || {}, JSON.parse(localStorage.getItem("ewaa_emp_docs_v1") || "{}"));
+        const res = await fetch('https://jsonbin.io', {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Master-Key": '$2a$10$PIty6cHRGbhSoliwUXhNUOWPbxT2YBSbjmc02aTrX1bnaj6VRzOza'
+          },
+          body: JSON.stringify(stateObj)
+        });
+        if (res.ok) {
+          let el = document.getElementById("munch-sync-pill");
+          if (!el) { el = document.createElement("div"); el.id = "munch-sync-pill"; document.body.appendChild(el); }
+          el.className = "fixed bottom-4 right-4 z-[99999] px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg text-white bg-emerald-600";
+          el.textContent = "✅ Changes saved & synced";
+          el.style.display = "block";
+          clearTimeout(el._t);
+          el._t = setTimeout(() => { el.style.display = "none"; }, 3500);
+        }
+      } catch (_) {}
+    }, 250);
+  }
+}, false);
+</script>
+<script>
+(function() {
+  let currentBalStatus = "ALL";
+
+  function applyBaladiyaSearchAndFilters() {
+    const panel = document.getElementById("baladiya-tab-panel");
+    if (!panel) return;
+
+    const searchInp = panel.querySelector("input[type='text'], input[type='search'], input[placeholder*='Search'], input[placeholder*='بحث']");
+    const q = (searchInp ? searchInp.value : "").trim().toLowerCase();
+
+    panel.querySelectorAll("tbody tr").forEach(tr => {
+      const text = tr.textContent.toLowerCase();
+      const matchesSearch = !q || text.includes(q);
+
+      let matchesStatus = true;
+      if (currentBalStatus === "EXPIRED") {
+        matchesStatus = tr.querySelector(".bg-rose-100") !== null;
+      } else if (currentBalStatus === "SOON") {
+        matchesStatus = tr.querySelector(".bg-amber-100") !== null;
+      } else if (currentBalStatus === "VALID") {
+        matchesStatus = tr.querySelector(".bg-emerald-100, .bg-sky-100") !== null && !tr.querySelector(".bg-rose-100, .bg-amber-100");
+      }
+
+      tr.style.display = (matchesSearch && matchesStatus) ? "" : "none";
+    });
+  }
+
+  // تفعيل البحث الفوري أثناء الكتابة داخل قسم البلدية
+  document.addEventListener("input", function(e) {
+    if (e.target && e.target.closest("#baladiya-tab-panel")) {
+      applyBaladiyaSearchAndFilters();
+    }
+  }, true);
+
+  // ربط أزرار الفلترة (All / Valid / Expired / Expiring Soon) في قسم البلدية
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn || !btn.closest("#baladiya-tab-panel")) return;
+    const t = btn.textContent.trim();
+    if (t.startsWith("All")) currentBalStatus = "ALL";
+    else if (t.startsWith("Valid")) currentBalStatus = "VALID";
+    else if (t.startsWith("Expired")) currentBalStatus = "EXPIRED";
+    else if (t.includes("Expiring Soon")) currentBalStatus = "SOON";
+    else return;
+
+    setTimeout(applyBaladiyaSearchAndFilters, 20);
+  }, true);
+
+  // stopped duplicate interval
+})();
+</script>
+<script>
+(function() {
+  function filterBaladiyaByGlobalBar() {
+    const panel = document.getElementById("baladiya-tab-panel");
+    if (!panel || panel.classList.contains("hidden")) return;
+
+    // 1. قراءة نص البحث من شريط البحث العلوي العام أو بحث البلدية الداخلي
+    const globalSearchInp = Array.from(document.querySelectorAll("input[type='text'], input[type='search']")).find(inp =>
+      !inp.closest(".fixed") &&
+      !inp.closest("#baladiya-tab-panel") &&
+      (inp.placeholder || "").toLowerCase().includes("search")
+    );
+    const localSearchInp = panel.querySelector("input[type='text'], input[type='search']");
+
+    const gQuery = (globalSearchInp ? globalSearchInp.value : "").trim().toLowerCase();
+    const lQuery = (localSearchInp ? localSearchInp.value : "").trim().toLowerCase();
+    const query = gQuery || lQuery;
+
+    // 2. قراءة فلاتر القسم والجنسية العلوية إن وُجدت
+    const deptSel = document.getElementById("filter-dept") ||
+      Array.from(document.querySelectorAll("select")).find(s => !s.closest(".fixed") && Array.from(s.options).some(o => o.value === "ALL") && Array.from(s.options).some(o => o.value === "Production"));
+    const natSel = document.getElementById("filter-nat") ||
+      Array.from(document.querySelectorAll("select")).find(s => !s.closest(".fixed") && Array.from(s.options).some(o => o.value === "ALL") && Array.from(s.options).some(o => o.value === "Bangladeshi"));
+
+    const selDept = (deptSel && deptSel.value !== "ALL") ? deptSel.value.trim().toLowerCase() : "";
+    const selNat  = (natSel && natSel.value !== "ALL") ? natSel.value.trim().toLowerCase() : "";
+
+    panel.querySelectorAll("tbody tr").forEach(tr => {
+      const tds = tr.querySelectorAll("td");
+      if (tds.length < 4) return;
+
+      const rowText = tr.textContent.toLowerCase();
+      const rowDept = (tds[2]?.textContent || "").trim().toLowerCase();
+      const rowNat  = (tds[3]?.textContent || "").trim().toLowerCase();
+
+      const okQuery = !query || rowText.includes(query);
+      const okDept  = !selDept || rowDept === selDept;
+      const okNat   = !selNat  || rowNat === selNat;
+
+      if (okQuery && okDept && okNat) {
+        tr.style.removeProperty("display");
+      } else {
+        tr.style.setProperty("display", "none", "important");
+      }
+    });
+  }
+
+  document.addEventListener("input", function(e) {
+    if (e.target && e.target.tagName === "INPUT" && !e.target.closest(".fixed")) {
+      filterBaladiyaByGlobalBar();
+    }
+  }, true);
+
+  document.addEventListener("change", function(e) {
+    if (e.target && e.target.tagName === "SELECT" && !e.target.closest(".fixed")) {
+      setTimeout(filterBaladiyaByGlobalBar, 30);
+    }
+  }, true);
+
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (btn && btn.textContent && (btn.textContent.includes("Baladiya") || btn.textContent.includes("Reset"))) {
+      setTimeout(filterBaladiyaByGlobalBar, 40);
+    }
+  }, true);
+
+  // stopped duplicate interval
+})();
+</script>
+<script>
+(function() {
+  window.__BAL_STATUS_MODE = "ALL";
+
+  function runSingleCalmBaladiyaFilter() {
+    const panel = document.getElementById("baladiya-tab-panel");
+    if (!panel) return;
+
+    const globalInp = Array.from(document.querySelectorAll("input[type='text'], input[type='search']")).find(inp =>
+      !inp.closest(".fixed") && !inp.closest("#baladiya-tab-panel") && (inp.placeholder || "").toLowerCase().includes("search")
+    );
+    const localInp = panel.querySelector("input[type='text'], input[type='search']");
+    const q = ((globalInp?.value || "") + " " + (localInp?.value || "")).trim().toLowerCase();
+
+    const deptSel = document.getElementById("filter-dept") ||
+      Array.from(document.querySelectorAll("select")).find(s => !s.closest(".fixed") && Array.from(s.options).some(o => o.value === "Production"));
+    const natSel = document.getElementById("filter-nat") ||
+      Array.from(document.querySelectorAll("select")).find(s => !s.closest(".fixed") && Array.from(s.options).some(o => o.value === "Bangladeshi"));
+
+    const selDept = (deptSel && deptSel.value !== "ALL") ? deptSel.value.trim().toLowerCase() : "";
+    const selNat  = (natSel && natSel.value !== "ALL") ? natSel.value.trim().toLowerCase() : "";
+    const mode = window.__BAL_STATUS_MODE || "ALL";
+
+    panel.querySelectorAll("tbody tr").forEach(tr => {
+      const tds = tr.querySelectorAll("td");
+      if (tds.length < 7) return;
+
+      const text = tr.textContent.toLowerCase();
+      const rowDept = (tds[2]?.textContent || "").trim().toLowerCase();
+      const rowNat  = (tds[3]?.textContent || "").trim().toLowerCase();
+
+      const okQ = !q || text.includes(q);
+      const okD = !selDept || rowDept === selDept;
+      const okN = !selNat  || rowNat === selNat;
+
+      let okS = true;
+      if (mode === "EXPIRED") okS = tr.querySelector(".bg-rose-100") !== null;
+      else if (mode === "SOON") okS = tr.querySelector(".bg-amber-100") !== null;
+      else if (mode === "VALID") okS = tr.querySelector(".bg-emerald-100, .bg-sky-100") !== null && !tr.querySelector(".bg-rose-100, .bg-amber-100");
+
+      const shouldShow = okQ && okD && okN && okS;
+      if (shouldShow) {
+        if (tr.style.display === "none") tr.style.removeProperty("display");
+      } else {
+        if (tr.style.display !== "none") tr.style.setProperty("display", "none", "important");
+      }
+    });
+  }
+
+  document.addEventListener("input", e => {
+    if (e.target && e.target.tagName === "INPUT" && !e.target.closest(".fixed")) runSingleCalmBaladiyaFilter();
+  }, false);
+
+  document.addEventListener("change", e => {
+    if (e.target && e.target.tagName === "SELECT" && !e.target.closest(".fixed")) setTimeout(runSingleCalmBaladiyaFilter, 30);
+  }, false);
+
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const t = btn.textContent.trim();
+    if (btn.closest("#baladiya-tab-panel")) {
+      if (t.startsWith("All")) window.__BAL_STATUS_MODE = "ALL";
+      else if (t.startsWith("Valid")) window.__BAL_STATUS_MODE = "VALID";
+      else if (t.startsWith("Expired")) window.__BAL_STATUS_MODE = "EXPIRED";
+      else if (t.includes("Expiring Soon")) window.__BAL_STATUS_MODE = "SOON";
+    }
+    if (t.includes("Reset")) window.__BAL_STATUS_MODE = "ALL";
+    if (t.includes("Baladiya") || t.includes("Reset") || btn.closest("#baladiya-tab-panel")) {
+      setTimeout(runSingleCalmBaladiyaFilter, 40);
+    }
+  }, false);
+})();
+</script>
+<script>
+(function() {
+  function getSk() {
+    return (typeof STORAGE_KEY !== "undefined") ? STORAGE_KEY : "ewaa_jed_accommodation_v19";
+  }
+
+  // 1. عند حفظ أي موظف جديد (مقيم أو خارجي)، اربط خانة Iqama / ID مباشرة ببيانات البلدية
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const t = (btn.textContent || "").trim();
+    if (!t.includes("Save Outside Staff") && !t.includes("Save Resident") && t !== "Assign") return;
+
+    const modal = btn.closest(".fixed");
+    if (!modal) return;
+
+    const getByLabel = (lblText) => {
+      const lbl = Array.from(modal.querySelectorAll("label")).find(l => (l.textContent || "").includes(lblText));
+      return lbl && lbl.parentElement ? lbl.parentElement.querySelector("input") : null;
+    };
+
+    const empIdInp = getByLabel("Employee ID");
+    const iqamaInp = getByLabel("Iqama");
+    const empId = (empIdInp ? empIdInp.value : "").replace("#", "").trim();
+    const iqamaVal = (iqamaInp ? iqamaInp.value : "").trim();
+    if (!empId || !iqamaVal) return;
+
+    try {
+      const docs = JSON.parse(localStorage.getItem("ewaa_emp_docs_v1") || "{}");
+      const cur = docs[empId] || { iqama: "", card: "", train: "" };
+
+      // إذا كان المدخل تاريخاً (DD/MM/YYYY) ضعه في انتهاء الإقامة، وإلا ضعه كرقم إقامة/هوية
+      if (/^\d{2}\/\d{2}\/20\d{2}$/.test(iqamaVal)) {
+        cur.iqama = iqamaVal;
+      } else {
+        cur.iqamaNo = iqamaVal;
+      }
+      docs[empId] = cur;
+      localStorage.setItem("ewaa_emp_docs_v1", JSON.stringify(docs));
+      window.__EWAA_PRELOADED_DOCS = docs;
+
+      const sk = getSk();
+      const st = JSON.parse(localStorage.getItem(sk) || "{}");
+      st.empDocs = docs;
+      (st.slots || []).forEach(s => {
+        if (s && String(s.empId).replace("#", "").trim() === empId) {
+          s.remarks = iqamaVal;
+          s.iqamaNo = iqamaVal;
+        }
+      });
+      (st.externalStaff || []).forEach(emp => {
+        if (emp && String(emp.empId).replace("#", "").trim() === empId) {
+          emp.remarks = iqamaVal;
+          emp.iqamaNo = iqamaVal;
+        }
+      });
+      localStorage.setItem(sk, JSON.stringify(st));
+      if (typeof appState !== "undefined") Object.assign(appState, st);
+    } catch (_) {}
+
+    setTimeout(syncIqamaNumbersToBaladiyaTable, 120);
+  }, true);
+
+  // 2. إظهار رقم الإقامة/الهوية تلقائياً في جدول Baladiya / Iqama لكل موظف مسجّل
+  function syncIqamaNumbersToBaladiyaTable() {
+    const panel = document.getElementById("baladiya-tab-panel");
+    if (!panel) return;
+
+    let docs = {};
+    const idMap = new Map();
+    try { docs = JSON.parse(localStorage.getItem("ewaa_emp_docs_v1") || "{}"); } catch (_) {}
+    Object.keys(docs).forEach(k => {
+      if (docs[k] && docs[k].iqamaNo) idMap.set(String(k).replace("#", "").trim(), docs[k].iqamaNo);
+    });
+
+    try {
+      const st = JSON.parse(localStorage.getItem(getSk()) || "{}");
+      (st.slots || []).forEach(s => {
+        if (s && s.empId && (s.iqamaNo || s.remarks)) {
+          const val = String(s.iqamaNo || s.remarks).trim();
+          if (val && val !== "—") idMap.set(String(s.empId).replace("#", "").trim(), val);
+        }
+      });
+      (st.externalStaff || []).forEach(emp => {
+        if (emp && emp.empId && (emp.iqamaNo || emp.remarks)) {
+          const val = String(emp.iqamaNo || emp.remarks).trim();
+          if (val && val !== "—") idMap.set(String(emp.empId).replace("#", "").trim(), val);
+        }
+      });
+    } catch (_) {}
+
+    if (idMap.size === 0) return;
+
+    // تحديد عمود IQAMA / ID في رأس الجدول ديناميكياً
+    const headers = Array.from(panel.querySelectorAll("thead th")).map(th => th.textContent.trim().toLowerCase());
+    let idColIdx = headers.findIndex(h => h.includes("iqama") && (h.includes("id") || h.includes("no") || h.includes("number")));
+    if (idColIdx === -1) idColIdx = 3;
+
+    panel.querySelectorAll("tbody tr").forEach(tr => {
+      const tds = tr.querySelectorAll("td");
+      if (tds.length <= idColIdx) return;
+      const empId = tds[0].textContent.replace("#", "").trim();
+      const savedNo = idMap.get(empId);
+      if (!savedNo) return;
+
+      const cell = tds[idColIdx];
+      const curTxt = cell.textContent.trim();
+      if (curTxt === "—" || curTxt === "") {
+        cell.textContent = savedNo;
+      }
+    });
+  }
+
+  window.addEventListener("DOMContentLoaded", () => setTimeout(syncIqamaNumbersToBaladiyaTable, 250));
+  document.addEventListener("click", e => {
+    if (e.target.closest("button")?.textContent?.includes("Baladiya")) {
+      setTimeout(syncIqamaNumbersToBaladiyaTable, 60);
+    }
+  }, false);
 })();
 </script>
 </body></html>
