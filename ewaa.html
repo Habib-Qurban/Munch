@@ -11433,7 +11433,7 @@ document.addEventListener("click", function(e) {
         el.classList.add("hidden");
       }
     });
-    ["matrix-panel", "panel-matrix", "outside-panel", "panel-outside", "directory-panel", "panel-directory", "baladiya-tab-panel", "logs-panel"].forEach(id => {
+    ["matrix-panel", "panel-matrix", "outside-panel", "panel-outside", "directory-panel", "panel-directory", "baladiya-tab-panel", "logs-panel"].forEach(id => { const el2 = document.getElementById(id); if (el2) { el2.classList.add("hidden"); el2.style.setProperty("display", "none", "important"); } }); [].forEach(id => {
       const p = document.getElementById(id);
       if (p) p.classList.add("hidden");
     });
@@ -11538,6 +11538,18 @@ document.addEventListener("click", function(e) {
       if (!isUnlocked()) return;
       e.preventDefault();
       e.stopImmediatePropagation();
+
+      // نقل الإطار الأبيض واللون النشط من تبويب البلدية (أو أي تبويب آخر) إلى زر Activity Log
+      const tabBar = btn.parentElement;
+      if (tabBar) {
+        tabBar.querySelectorAll("button").forEach(b => {
+          b.classList.remove("bg-white", "text-indigo-700", "text-indigo-600", "shadow-xs", "shadow-sm");
+          b.classList.add("text-slate-600");
+        });
+      }
+      btn.classList.remove("text-slate-600", "hover:text-slate-900");
+      btn.classList.add("bg-white", "text-indigo-700", "shadow-xs");
+
       logViewOpen = true;
       refreshActivityVisibility();
     } else if (/Room Matrix|Outside Staff|Resident Directory|Baladiya/i.test(t)) {
